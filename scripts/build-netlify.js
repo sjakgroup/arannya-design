@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SCREENS = path.join(ROOT, 'screens');
 
-const EXCLUDE_DIRS = new Set(['node_modules', 'dist', 'database', 'migrations', 'netlify', '.git', '.netlify']);
+const EXCLUDE_DIRS = new Set(['node_modules', 'dist', 'database', 'migrations', 'netlify', 'functions', '.git', '.netlify', '.agents']);
 const EXCLUDE_FILES = new Set(['server.js', 'package.json', 'package-lock.json', 'netlify.toml']);
 
 function copyDir(src, dest) {
@@ -36,4 +36,8 @@ function composeDashboard() {
 fs.rmSync(DIST, { recursive: true, force: true });
 copyDir(ROOT, DIST);
 fs.writeFileSync(path.join(DIST, 'dashboard.html'), composeDashboard());
-console.log('Build complete: dist/ ready for Netlify');
+
+// Cloudflare Pages: serve the composed dashboard at the site root
+fs.writeFileSync(path.join(DIST, '_redirects'), '/ /dashboard.html 200\n');
+
+console.log('Build complete: dist/ ready for Netlify/Cloudflare Pages');
