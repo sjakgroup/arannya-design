@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Your Company - ERO</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/data/company-registration.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .form-input:focus {
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+            border-color: #6366f1;
+        }
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl w-full space-y-8 bg-white p-8 rounded-lg shadow-md">
+            <div>
+                <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                    Register Your Company
+                </h2>
+                <p class="mt-2 text-center text-sm text-gray-600">
+                    Fill in your company details and admin information to get started
+                </p>
+            </div>
+            
+            <form id="registrationForm" class="mt-8 space-y-6">
+                <!-- Company Information -->
+                <div class="bg-gray-50 p-6 rounded-lg mb-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Company Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="companyName" class="block text-sm font-medium text-gray-700">Company Name *</label>
+                            <input id="companyName" name="companyName" type="text" required 
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="industry" class="block text-sm font-medium text-gray-700">Industry *</label>
+                            <input id="industry" name="industry" type="text" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="companyEmail" class="block text-sm font-medium text-gray-700">Company Email</label>
+                            <input id="companyEmail" name="companyEmail" type="email"
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="companyPhone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                            <input id="companyPhone" name="companyPhone" type="tel"
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="address" class="block text-sm font-medium text-gray-700">Address</label>
+                            <input id="address" name="address" type="text"
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="city" class="block text-sm font-medium text-gray-700">City</label>
+                            <input id="city" name="city" type="text"
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="state" class="block text-sm font-medium text-gray-700">State</label>
+                            <input id="state" name="state" type="text"
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="pincode" class="block text-sm font-medium text-gray-700">Pincode</label>
+                            <input id="pincode" name="pincode" type="text"
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="gstNumber" class="block text-sm font-medium text-gray-700">GST Number</label>
+                            <input id="gstNumber" name="gstNumber" type="text"
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin User Information -->
+                <div class="bg-gray-50 p-6 rounded-lg mb-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Admin Account</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="firstName" class="block text-sm font-medium text-gray-700">First Name *</label>
+                            <input id="firstName" name="firstName" type="text" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="lastName" class="block text-sm font-medium text-gray-700">Last Name *</label>
+                            <input id="lastName" name="lastName" type="text" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email Address *</label>
+                            <input id="email" name="email" type="email" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number *</label>
+                            <input id="phone" name="phone" type="tel" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password *</label>
+                            <input id="password" name="password" type="password" required minlength="8"
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                   placeholder="At least 8 characters">
+                        </div>
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm Password *</label>
+                            <input id="confirmPassword" name="confirmPassword" type="password" required minlength="8"
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="flex items-center">
+                    <input id="terms" name="terms" type="checkbox" required
+                           class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                    <label for="terms" class="ml-2 block text-sm text-gray-700">
+                        I agree to the <a href="#" class="text-indigo-600 hover:text-indigo-500">Terms of Service</a> and 
+                        <a href="#" class="text-indigo-600 hover:text-indigo-500">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit"
+                            class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Register Company
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Message (initially hidden) -->
+            <div id="successMessage" class="hidden p-4 mb-4 text-sm text-green-700 bg-green-100 rounded-lg">
+                <p class="font-bold">Registration Successful!</p>
+                <p>Your company has been registered successfully. You will be redirected to the dashboard shortly.</p>
+            </div>
+
+            <!-- Error Message (initially hidden) -->
+            <div id="errorMessage" class="hidden p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg">
+                <p class="font-bold">Error!</p>
+                <p id="errorText">An error occurred during registration. Please try again.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the Supabase client and registration handler -->
+    <script src="js/config/supabase.js"></script>
+    <script src="js/debug/registration-debug.js"></script>
+    <script type="module">
+        import RegistrationHandler from './js/registration-handler.js';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('registrationForm');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Validate passwords match
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    showError("Passwords do not match");
+                    return;
+                }
+
+                // Prepare company data
+                const companyData = {
+                    name: document.getElementById('companyName').value,
+                    industry: document.getElementById('industry').value,
+                    email: document.getElementById('companyEmail').value,
+                    phone: document.getElementById('companyPhone').value,
+                    address: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    state: document.getElementById('state').value,
+                    pincode: document.getElementById('pincode').value,
+                    gst_number: document.getElementById('gstNumber').value
+                };
+
+                // Prepare admin user data
+                const adminUserData = {
+                    first_name: document.getElementById('firstName').value,
+                    last_name: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value
+                };
+
+                try {
+                    // Show loading state
+                    const submitButton = form.querySelector('button[type="submit"]');
+                    const originalButtonText = submitButton.textContent;
+                    submitButton.disabled = true;
+                    submitButton.innerHTML = 'Registering...';
+                    
+                    // Call the registration handler
+                    const result = await RegistrationHandler.registerCompany(
+                        companyData,
+                        adminUserData,
+                        password
+                    );
+
+                    // Show success message
+                    showSuccess();
+                    
+                    // Redirect to dashboard after 3 seconds
+                    setTimeout(() => {
+                        window.location.href = '/dashboard.html';
+                    }, 3000);
+                    
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    showError(error.message || 'An error occurred during registration');
+                    
+                    // Reset button state
+                    const submitButton = form.querySelector('button[type="submit"]');
+                    submitButton.disabled = false;
+                    submitButton.textContent = originalButtonText;
+                }
+            });
+
+            function showError(message) {
+                errorText.textContent = message;
+                errorMessage.classList.remove('hidden');
+                successMessage.classList.add('hidden');
+            }
+
+            function showSuccess() {
+                errorMessage.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
+
+<div class="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-4xl">
+        <div class="bg-white py-8 px-6 shadow rounded-lg sm:px-10">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-extrabold text-gray-900">Register Your Company</h2>
+                <p class="mt-2 text-sm text-gray-600">Create your company account to get started</p>
+            </div>
+
+            <form id="registrationForm" class="space-y-6">
+                <!-- Company Information -->
+                <div class="border-b border-gray-200 pb-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Company Information</h3>
+                    <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
+                        <div class="sm:col-span-2">
+                            <label for="companyName" class="block text-sm font-medium text-gray-700">Company Name <span class="text-red-500">*</span></label>
+                            <div class="mt-1">
+                                <input type="text" id="companyName" name="companyName" required
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="industry" class="block text-sm font-medium text-gray-700">Industry</label>
+                            <div class="mt-1">
+                                <input type="text" id="industry" name="industry"
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="gstNumber" class="block text-sm font-medium text-gray-700">GST Number</label>
+                            <div class="mt-1">
+                                <input type="text" id="gstNumber" name="gstNumber"
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                    placeholder="e.g. 22AAAAA0000A1Z5">
+                                <p class="mt-1 text-xs text-gray-500">Format: 22AAAAA0000A1Z5</p>
+                            </div>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label for="address" class="block text-sm font-medium text-gray-700">Address <span class="text-red-500">*</span></label>
+                            <div class="mt-1">
+                                <input type="text" id="address" name="address" required
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="city" class="block text-sm font-medium text-gray-700">City <span class="text-red-500">*</span></label>
+                            <div class="mt-1">
+                                <input type="text" id="city" name="city" required
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="state" class="block text-sm font-medium text-gray-700">State <span class="text-red-500">*</span></label>
+                            <div class="mt-1">
+                                <input type="text" id="state" name="state" required
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="pincode" class="block text-sm font-medium text-gray-700">Pincode <span class="text-red-500">*</span></label>
+                            <div class="mt-1">
+                                <input type="text" id="pincode" name="pincode" required
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Information -->
+                <div class="border-b border-gray-200 pb-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Admin Account</h3>
+                    <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
+                        <div>
+                            <label for="firstName" class="block text-sm font-medium text-gray-700">First Name <span class="text-red-500">*</span></label>
+                            <div class="mt-1">
+                                <input type="text" id="firstName" name="firstName" required
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="lastName" class="block text-sm font-medium text-gray-700">Last Name <span class="text-red-500">*</span></label>
+                            <div class="mt-1">
+                                <input type="text" id="lastName" name="lastName" required
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email <span class="text-red-500">*</span></label>
+                            <div class="mt-1">
+                                <input type="email" id="email" name="email" required
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700">Phone <span class="text-red-500">*</span></label>
+                            <div class="mt-1">
+                                <div class="flex rounded-md shadow-sm">
+                                    <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">+91</span>
+                                    <input type="tel" id="phone" name="phone" required
+                                        class="form-input flex-1 block w-full rounded-none rounded-r-md border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                        placeholder="9876543210">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password <span class="text-red-500">*</span></label>
+                            <div class="mt-1 relative">
+                                <input type="password" id="password" name="password" required
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                    minlength="8">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <i class="far fa-eye-slash text-gray-400 hover:text-gray-500 cursor-pointer" id="togglePassword"></i>
+                                </div>
+                            </div>
+                            <p class="mt-1 text-xs text-gray-500">Minimum 8 characters with at least one uppercase, one lowercase, one number, and one special character</p>
+                        </div>
+
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirm Password <span class="text-red-500">*</span></label>
+                            <div class="mt-1 relative">
+                                <input type="password" id="confirmPassword" name="confirmPassword" required
+                                    class="form-input block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <i class="far fa-eye-slash text-gray-400 hover:text-gray-500 cursor-pointer" id="toggleConfirmPassword"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="text-sm">
+                        <a href="login.html" class="font-medium text-indigo-600 hover:text-indigo-500">Already have an account? Sign in</a>
+                    </div>
+                    <button type="submit" class="btn-primary inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Register Company
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="fixed z-50 inset-0 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+        <div class="inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+            <div class="sm:flex sm:items-start">
+                <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 sm:mx-0 sm:h-10 sm:w-10">
+                    <svg class="h-6 w-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">Registration Successful!</h3>
+                    <div class="mt-4">
+                        <p class="text-sm text-gray-500">Your company has been registered successfully. Please save your secret key securely as it will be required for API access.</p>
+                        
+                        <div class="mt-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Your Secret Key:</label>
+                            <div class="mt-1 flex rounded-md shadow-sm">
+                                <input type="text" id="secretKey" readonly 
+                                    class="flex-1 min-w-0 block w-full px-3 py-2 rounded-none rounded-l-md border border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm font-mono">
+                                <button type="button" id="copySecretKey" 
+                                    class="inline-flex items-center px-3 py-2 border border-l-0 border-gray-300 rounded-r-md bg-gray-50 text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="mt-2 text-xs text-gray-500">This key will not be shown again. Please copy and store it securely.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
+                <a href="/dashboard.html" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:ml-3 sm:w-auto sm:text-sm">
+                    Go to Dashboard
+                </a>
+                <button type="button" id="closeModal" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { supabase } from './js/config.js';
+    import { showNotification } from './js/utils/notifications.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('registrationForm');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const successModal = document.getElementById('successModal');
+        const closeModal = document.getElementById('closeModal');
+        const copyBtn = document.getElementById('copySecretKey');
+        const secretKeyInput = document.getElementById('secretKey');
+        const togglePassword = document.getElementById('togglePassword');
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+
+        // Toggle password visibility
+        const togglePasswordVisibility = (input, icon) => {
+            const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+            input.setAttribute('type', type);
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+        };
+
+        togglePassword?.addEventListener('click', () => {
+            togglePasswordVisibility(passwordInput, togglePassword);
+        });
+
+        toggleConfirmPassword?.addEventListener('click', () => {
+            togglePasswordVisibility(confirmPasswordInput, toggleConfirmPassword);
+        });
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Show loading state
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Registering...
+            `;
+
+            try {
+                if (!window.companyRegistrationData?.registerCompany) {
+                    throw new Error('Company registration service is unavailable. Please refresh and try again.');
+                }
+                window.supabaseClient = supabase;
+                await window.companyRegistrationData.registerCompany({
+                    email: data.email.trim(),
+                    password: data.password,
+                    firstName: data.firstName.trim(),
+                    lastName: data.lastName.trim(),
+                    phone: data.phone.replace(/\D/g, ''),
+                    companyName: data.companyName.trim(),
+                    industry: data.industry.trim(),
+                    companyEmail: data.companyEmail.trim(),
+                    companyPhone: data.companyPhone.trim(),
+                    companyAddress: data.address.trim(),
+                    city: data.city.trim(),
+                    state: data.state.trim(),
+                    pincode: data.pincode.trim(),
+                    gstNumber: data.gstNumber.trim()
+                });
+                const successMessage = 'Registration submitted. Supervisor approval is required before login.';
+                form.reset();
+                window.location.replace(`/index.html?success=${encodeURIComponent(successMessage)}`);
+            } catch (error) {
+                console.error('Registration error:', error);
+                showNotification(error.message || 'An unexpected error occurred', 'error');
+            } finally {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+
+        // Close modal
+        closeModal?.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        });
+
+        // Copy to clipboard
+        copyBtn?.addEventListener('click', () => {
+            secretKeyInput.select();
+            document.execCommand('copy');
+            
+            // Show copied feedback
+            const originalText = copyBtn.innerHTML;
+            copyBtn.innerHTML = `
+                <svg class="h-5 w-5 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            `;
+            
+            setTimeout(() => {
+                copyBtn.innerHTML = originalText;
+            }, 2000);
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        });
+    });
+</script>
+</body>
+</html>

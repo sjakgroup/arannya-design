@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SJAK - Sign In</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/factory-selector.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="left-content">
+        <div class="logo">
+          <h1>SJAK</h1>
+          <p>Industrial Engineering</p>
+        </div>
+        
+        <div class="features">
+          <div class="feature-item">
+            <i class="fas fa-chart-line"></i>
+            <div>
+              <h3>Real-time Analytics</h3>
+              <p>Track your production metrics in real-time</p>
+            </div>
+          </div>
+          
+          <div class="feature-item">
+            <i class="fas fa-tachometer-alt"></i>
+            <div>
+              <h3>Performance Dashboard</h3>
+              <p>Monitor key performance indicators at a glance</p>
+            </div>
+          </div>
+          
+          <div class="feature-item">
+            <i class="fas fa-robot"></i>
+            <div>
+              <h3>Smart Automation</h3>
+              <p>Automate repetitive tasks and workflows</p>
+            </div>
+          </div>
+          
+          <div class="feature-item">
+            <i class="fas fa-users"></i>
+            <div>
+              <h3>Team Collaboration</h3>
+              <p>Seamless communication across teams</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial">
+          <div class="quote">
+            <i class="fas fa-quote-left"></i>
+            <p>"This system has transformed our production process. Highly recommended for any garment manufacturing business."</p>
+          </div>
+          <div class="author">
+            <div class="author-info">
+              <h4>Shashi Mishra</h4>
+              <p>CEO & FOUNDER, SJAK Industrial Engineering</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <div class="login-container">
+        <div class="login-header">
+          <h1>Welcome Back</h1>
+          <p>Sign in to your account</p>
+        </div>
+        
+        <div class="login-form">
+          <h2>Login to Your Account</h2>
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <div class="password-input">
+                <input type="password" id="loginPassword" placeholder="••••••••" required>
+                <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <a href="/forgot-password.html" class="forgot-password">Forgot password?</a>
+                <button type="button" id="resendVerification" class="resend-verification" style="display: none; background: none; border: none; color: #3b82f6; cursor: pointer; font-size: 14px; padding: 0;">
+                  <i class="fas fa-paper-plane"></i> Resend Verification
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+            <p class="switch-form">
+              Don't have an account? <a href="#" id="showRegisterForm">Register</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Registration Form Modal -->
+  <div id="registrationModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create your account</h2>
+        <p>Start your journey to better workforce management</p>
+        <span class="close-modal">&times;</span>
+      </div>
+      
+      <form id="registrationForm" class="registration-form">
+        <!-- User Details -->
+        <div class="form-section">
+          <h3>Create Your Account</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <div class="phone-input">
+                <span class="phone-prefix">+91</span>
+                <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" title="Please enter a valid 10-digit phone number">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="password">Password *</label>
+              <div class="password-container">
+                <input 
+                  type="password" 
+                  id="password" 
+                  name="password" 
+                  required
+                  autocomplete="new-password"
+                  minlength="8"
+                  pattern="^(?=.*[A-Za-z])(?=.*\d).{8,}$"
+                  title="Must contain at least 8 characters, including at least one letter and one number"
+                >
+                <button type="button" class="toggle-password" onclick="togglePassword('password')" aria-label="Show password">
+                  <i class="fas fa-eye-slash"></i>
+                </button>
+              </div>
+              <div class="password-hint">Minimum 8 characters with at least 1 letter and 1 number</div>
+            </div>
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password *</label>
+              <div class="password-container">
+                <input 
+                  type="password" 
+                  id="confirmPassword" 
+                  name="confirmPassword" 
+                  required
+                  autocomplete="new-password"
+                  minlength="8"
+                >
+                <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')" aria-label="Show password">
+                  <i class="fas fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Company Details -->
+        <div class="form-section">
+          <h3>Company Information</h3>
+          <p class="form-subtitle">Tell us about your company</p>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="companyName">Company Name *</label>
+              <input type="text" id="companyName" name="companyName" required>
+            </div>
+            <div class="form-group">
+              <label for="industry">Industry *</label>
+              <select id="industry" name="industry" required>
+                <option value="">Select industry</option>
+                <option value="manufacturing">Manufacturing</option>
+                <option value="retail">Retail</option>
+                <option value="technology">Technology</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gstNumber">GST Number (Optional)</label>
+              <input type="text" id="gstNumber" name="gstNumber" 
+                     title="GST number is optional">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="companyEmail">Business Email</label>
+              <input type="email" id="companyEmail" name="companyEmail">
+            </div>
+            <div class="form-group">
+              <label for="companyPhone">Business Phone</label>
+              <div class="phone-input">
+                <span class="phone-prefix">+91</span>
+                <input type="tel" id="companyPhone" name="companyPhone" pattern="[0-9]{10}">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="companyAddress">Company Address</label>
+              <input type="text" id="companyAddress" name="companyAddress">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city">
+            </div>
+            <div class="form-group">
+              <label for="state">State</label>
+              <input type="text" id="state" name="state">
+            </div>
+            <div class="form-group">
+              <label for="pincode">Pincode</label>
+              <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" title="6-digit pincode">
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Load Supabase from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- Load our config and scripts as modules -->
+  <script src="/js/data/company-registration.js"></script>
+  <script type="module" src="/js/config.js"></script>
+  <script type="module" src="/js/context/FactoryContext.vanilla.js"></script>
+  <script type="module" src="/js/components/FactorySelector.js"></script>
+  <script type="module" src="/js/script.js"></script>
+  
+  <!-- Add a link to the new registration page -->
+  <div class="register-link">
+    <p>Don't have an account? <a href="/register-company.html">Register your company</a></p>
+  </div>
+  
+  <style>
+    .register-link {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f8f9fa;
+      border-radius: 5px;
+    }
+    .register-link a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</body>
+</html>

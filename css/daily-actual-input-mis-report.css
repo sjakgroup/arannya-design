@@ -1,0 +1,522 @@
+.daily-actual-mis {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  color: #111827;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.daily-actual-mis *,
+.daily-actual-mis *::before,
+.daily-actual-mis *::after {
+  box-sizing: border-box;
+}
+
+.daily-actual-mis .dam-card {
+  min-width: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.daily-actual-mis .dam-header {
+  padding: 12px 14px;
+}
+
+.daily-actual-mis .dam-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.daily-actual-mis .dam-breadcrumb b {
+  color: #d1d5db;
+  font-weight: 500;
+}
+
+.daily-actual-mis .dam-breadcrumb strong {
+  color: #111827;
+}
+
+.daily-actual-mis .dam-header-main,
+.daily-actual-mis .dam-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.daily-actual-mis .dam-header-main {
+  padding-top: 10px;
+}
+
+.daily-actual-mis h1,
+.daily-actual-mis h2,
+.daily-actual-mis p {
+  margin: 0;
+}
+
+.daily-actual-mis h1 {
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.daily-actual-mis h2 {
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.daily-actual-mis .dam-header-main p,
+.daily-actual-mis .dam-card-head p {
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.daily-actual-mis .dam-filters,
+.daily-actual-mis .dam-actions,
+.daily-actual-mis .dam-mode,
+.daily-actual-mis .dam-hourly-head,
+.daily-actual-mis .dam-hourly-head > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.daily-actual-mis .dam-filters label,
+.daily-actual-mis .dam-hourly-head label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #6b7280;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.daily-actual-mis input,
+.daily-actual-mis select,
+.daily-actual-mis button {
+  font: inherit;
+}
+
+.daily-actual-mis input[type="date"],
+.daily-actual-mis select,
+.daily-actual-mis input[type="number"] {
+  min-width: 0;
+  min-height: 29px;
+  padding: 4px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-actual-mis input:focus-visible,
+.daily-actual-mis select:focus-visible,
+.daily-actual-mis button:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 1px;
+}
+
+.daily-actual-mis .dam-button {
+  min-height: 29px;
+  padding: 5px 9px;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.daily-actual-mis .dam-button:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+.daily-actual-mis .dam-button--primary,
+.daily-actual-mis .dam-button.is-active {
+  border-color: #111827;
+  background: #111827;
+  color: #ffffff;
+}
+
+.daily-actual-mis .dam-button--primary:hover:not(:disabled),
+.daily-actual-mis .dam-button.is-active:hover {
+  background: #1f2937;
+}
+
+.daily-actual-mis .dam-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.daily-actual-mis .dam-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.daily-actual-mis .dam-kpis article {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+}
+
+.daily-actual-mis .dam-kpis span {
+  color: #6b7280;
+  font-size: 10px;
+}
+
+.daily-actual-mis .dam-kpis strong {
+  color: #111827;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-actual-mis .dam-kpis small {
+  color: #4b5563;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-actual-mis .dam-positive {
+  color: #047857;
+}
+
+.daily-actual-mis .dam-negative {
+  color: #b91c1c;
+}
+
+.daily-actual-mis [data-dam-diff].is-positive {
+  color: #047857;
+}
+
+.daily-actual-mis [data-dam-diff].is-negative {
+  color: #b91c1c;
+}
+
+.daily-actual-mis .dam-entry,
+.daily-actual-mis .dam-report {
+  overflow: hidden;
+}
+
+.daily-actual-mis .dam-card-head {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.daily-actual-mis .dam-mode {
+  padding: 2px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+}
+
+.daily-actual-mis .dam-mode button {
+  min-height: 25px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #4b5563;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.daily-actual-mis .dam-mode button.is-active {
+  background: #111827;
+  color: #ffffff;
+}
+
+.daily-actual-mis .dam-table-scroll {
+  max-width: 100%;
+  overflow: auto;
+  scrollbar-color: #9ca3af #f9fafb;
+  scrollbar-width: thin;
+}
+
+.daily-actual-mis .dam-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #111827;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.daily-actual-mis .dam-table th,
+.daily-actual-mis .dam-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: right;
+  vertical-align: middle;
+}
+
+.daily-actual-mis .dam-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f9fafb;
+  color: #4b5563;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.daily-actual-mis .dam-table th:first-child,
+.daily-actual-mis .dam-table td:first-child,
+.daily-actual-mis .dam-table th:nth-child(2),
+.daily-actual-mis .dam-table td:nth-child(2) {
+  text-align: left;
+}
+
+.daily-actual-mis .dam-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.daily-actual-mis .dam-table td strong,
+.daily-actual-mis .dam-table td small {
+  display: block;
+}
+
+.daily-actual-mis .dam-table td small {
+  margin-top: 3px;
+  color: #6b7280;
+  font-size: 9px;
+  font-weight: 450;
+}
+
+.daily-actual-mis .dam-input-table {
+  min-width: 1080px;
+}
+
+.daily-actual-mis .dam-input-table td input {
+  width: 74px;
+  text-align: center;
+}
+
+.daily-actual-mis .dam-input-table td select {
+  min-width: 68px;
+}
+
+.daily-actual-mis .dam-input-table td:nth-child(8) {
+  background: #fffbeb;
+}
+
+.daily-actual-mis .dam-hourly-head {
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.daily-actual-mis .dam-hourly-table {
+  min-width: 950px;
+  text-align: center;
+}
+
+.daily-actual-mis .dam-hourly-table th,
+.daily-actual-mis .dam-hourly-table td {
+  text-align: center;
+}
+
+.daily-actual-mis .dam-hourly-table th:first-child,
+.daily-actual-mis .dam-hourly-table td:first-child {
+  min-width: 140px;
+  text-align: left;
+}
+
+.daily-actual-mis .dam-hourly-table input {
+  width: 48px;
+  text-align: center;
+}
+
+.daily-actual-mis .dam-report-table {
+  min-width: 1550px;
+}
+
+.daily-actual-mis .dam-report-table .dam-group-head th {
+  background: #f3f4f6;
+  color: #374151;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.daily-actual-mis .dam-report-table tbody td:nth-child(4),
+.daily-actual-mis .dam-report-table tbody td:nth-child(5),
+.daily-actual-mis .dam-report-table tbody td:nth-child(14),
+.daily-actual-mis .dam-report-table tbody td:nth-child(15),
+.daily-actual-mis .dam-report-table tbody td:nth-child(16),
+.daily-actual-mis .dam-report-table tbody td:nth-child(17),
+.daily-actual-mis .dam-report-table tbody td:nth-child(18) {
+  background: #fcfcfd;
+}
+
+.daily-actual-mis .dam-report-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  border-top: 2px solid #111827;
+  background: #f9fafb;
+  font-weight: 750;
+}
+
+.daily-actual-mis .dam-empty {
+  padding: 18px !important;
+  color: #6b7280;
+  text-align: center !important;
+}
+
+.daily-actual-mis .dam-date-pill {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-actual-mis .dam-warning {
+  padding: 9px 11px;
+  border: 1px solid #fca5a5;
+  border-radius: 7px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 11px;
+}
+
+.daily-actual-mis .dam-sop-inline {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.daily-actual-mis .dam-sop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.daily-actual-mis .dam-sop-inline h3 {
+  margin: 0 0 6px;
+  color: #374151;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.daily-actual-mis .dam-sop-table {
+  min-width: 0;
+}
+
+.daily-actual-mis .dam-sop-table th,
+.daily-actual-mis .dam-sop-table td {
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+.daily-actual-mis .dam-sop-table td:first-child {
+  width: 34%;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.daily-actual-mis .dam-sop-table code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9.5px;
+  color: #111827;
+  white-space: normal;
+}
+
+.daily-actual-mis .dam-sop-cautions ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+}
+
+.daily-actual-mis .dam-sop-cautions li {
+  color: #374151;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.daily-actual-mis .dam-sop-cautions code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 9.5px;
+  color: #111827;
+}
+
+@media (max-width: 900px) {
+  .daily-actual-mis .dam-sop-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.daily-actual-mis .dam-warning[hidden],
+.daily-actual-mis [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .daily-actual-mis .dam-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .daily-actual-mis {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .daily-actual-mis .dam-header {
+    padding: 9px;
+  }
+
+  .daily-actual-mis .dam-filters,
+  .daily-actual-mis .dam-actions {
+    width: 100%;
+  }
+
+  .daily-actual-mis .dam-filters > label {
+    flex: 1 1 135px;
+    justify-content: space-between;
+  }
+
+  .daily-actual-mis .dam-filters > label select,
+  .daily-actual-mis .dam-filters > label input {
+    max-width: 180px;
+    flex: 1;
+  }
+
+  .daily-actual-mis .dam-actions > button {
+    flex: 1 1 auto;
+  }
+
+  .daily-actual-mis .dam-kpis {
+    gap: 6px;
+  }
+
+  .daily-actual-mis .dam-kpis article {
+    padding: 8px;
+  }
+
+  .daily-actual-mis .dam-card-head {
+    align-items: flex-start;
+  }
+}

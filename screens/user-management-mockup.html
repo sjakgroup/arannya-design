@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARANNYA V3.0 Enterprise — User Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Configure Tailwind font families for clean enterprise UI & tabular monospace figures
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fafafa;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4d4d8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a1a1aa;
+    }
+
+    .user-table th {
+      background-color: #fafafa;
+      border-bottom: 1px solid #e5e7eb;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #6b7280;
+    }
+
+    .user-table td {
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#111827] antialiased flex flex-col lg:flex-row">
+
+  <!-- Mobile backdrop for slide-out navigation drawer -->
+  <div id="mobile-nav-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-neutral-900/30 z-40 hidden lg:hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT ENTERPRISE SIDEBAR (14 MODULES)                                  -->
+  <!-- ===================================================================== -->
+  <aside id="enterprise-sidebar" class="fixed lg:sticky top-0 left-0 z-50 lg:z-auto w-64 shrink-0 border-r border-[#e5e7eb] bg-[#fafafa] flex flex-col justify-between h-screen select-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    <div class="flex flex-col min-h-0">
+      <!-- Brand Header -->
+      <div class="h-16 px-4 border-b border-[#e5e7eb] bg-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg border border-[#e5e7eb] bg-[#111827] text-white font-semibold text-xs flex items-center justify-center shrink-0">
+            SG
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold tracking-wide text-[#111827] truncate">SJAK GROUP</div>
+            <div class="text-[10px] font-medium uppercase tracking-[0.08em] text-[#6b7280] truncate">
+              ARANNYA • V3.0
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg border border-[#e5e7eb] text-[#6b7280] hover:text-[#111827] cursor-pointer" aria-label="Close navigation">
+          ✕
+        </button>
+      </div>
+
+      <!-- Navigation List -->
+      <nav aria-label="Primary Navigation" class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        <!-- Operations & Planning -->
+        <div class="space-y-1">
+          <div class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9ca3af]">
+            Operations &amp; Planning
+          </div>
+
+          <a href="#" onclick="showToast('Navigated to Home')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+              <path d="M9.5 20v-6h5v6" />
+            </svg>
+            <span class="truncate">Home</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to Management Desk')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="12" rx="2" />
+              <path d="M7 20h10" />
+              <path d="M12 16v4" />
+              <path d="M7.5 11.5 10.5 8.5l2.5 2 3.5-3.5" />
+            </svg>
+            <span class="truncate">Management Desk</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to Style Orders V2')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z" />
+            </svg>
+            <span class="truncate">Style Orders V2</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to Capacity Planner')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3.5 2" />
+              <path d="M16.5 4.5 19 2" />
+            </svg>
+            <span class="truncate">Capacity Planner</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to T&A Tracker')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span class="truncate">T&amp;A Tracker</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to Production Plan Vs Allocation')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 20V9l5 3V9l5 3V4h10v16H2Z" />
+              <path d="M16 14h2" />
+              <path d="M16 10h2" />
+            </svg>
+            <span class="truncate">Production Plan Vs Allocation</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to Documentation Shipping')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1" />
+              <path d="M4 18l-1-5h18l-2 5" />
+              <path d="M6 13V6a1 1 0 0 1 1-1h6l3 3v5" />
+            </svg>
+            <span class="truncate">Documentation Shipping</span>
+          </a>
+        </div>
+
+        <!-- Data & Insights -->
+        <div class="space-y-1 pt-2 border-t border-[#e5e7eb]">
+          <div class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9ca3af]">
+            Data &amp; Insights
+          </div>
+
+          <a href="#" onclick="showToast('Navigated to Customers')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <path d="M9 7h2" />
+              <path d="M13 7h2" />
+              <path d="M9 11h2" />
+              <path d="M13 11h2" />
+              <path d="M9 15h6" />
+              <path d="M10 21v-3h4v3" />
+            </svg>
+            <span class="truncate">Customers</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to Masters')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+              <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+            </svg>
+            <span class="truncate">Masters</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to Reports')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" />
+              <rect x="7" y="12" width="3" height="6" rx="0.5" />
+              <rect x="12" y="8" width="3" height="10" rx="0.5" />
+              <rect x="17" y="5" width="3" height="13" rx="0.5" />
+            </svg>
+            <span class="truncate">Reports</span>
+          </a>
+        </div>
+
+        <!-- Administration -->
+        <div class="space-y-1 pt-2 border-t border-[#e5e7eb]">
+          <div class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9ca3af]">
+            Administration
+          </div>
+
+          <!-- User Management (Active) -->
+          <a href="#" onclick="closeUserForm()" aria-current="page" class="flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-semibold bg-[#111827] text-white shadow-xs">
+            <svg class="w-[18px] h-[18px] text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="8" r="4" />
+              <path d="M3 20c0-3.3 3.1-6 7-6" />
+              <circle cx="17.5" cy="16.5" r="2.5" />
+              <path d="M17.5 12.5v1.5" />
+              <path d="M17.5 19v1.5" />
+              <path d="M13.5 16.5H15" />
+              <path d="M20 16.5h1.5" />
+            </svg>
+            <span class="truncate">User Management</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to Teams')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="8" r="3.5" />
+              <circle cx="16.5" cy="9.5" r="2.5" />
+              <path d="M2.5 19.5c0-3 2.9-5.5 6.5-5.5s6.5 2.5 6.5 5.5" />
+              <path d="M16 14.5c2.5 0 4.5 1.8 4.5 4" />
+            </svg>
+            <span class="truncate">Teams</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to Role Management')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span class="truncate">Role Management</span>
+          </a>
+
+          <a href="#" onclick="showToast('Navigated to Audit Logs')" class="group flex items-center gap-3 px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#4b5563] hover:text-[#111827] hover:bg-white transition-colors">
+            <svg class="w-[18px] h-[18px] text-[#6b7280] group-hover:text-[#111827] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+              <path d="M14 2v6h6" />
+              <circle cx="11.5" cy="14.5" r="2.5" />
+              <path d="m13.5 16.5 2 2" />
+            </svg>
+            <span class="truncate">Audit Logs</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- User Footer -->
+    <div class="p-3 border-t border-[#e5e7eb] bg-white flex items-center justify-between gap-2.5 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full bg-[#111827] text-white text-xs font-semibold flex items-center justify-center shrink-0">
+          PP
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-[#111827] truncate">System Admin</div>
+          <div class="text-[11px] text-[#6b7280] truncate">Sjak Group • IT</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- RIGHT MAIN CONTENT WORKSPACE                                          -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- STICKY TOP HEADER -->
+    <header class="bg-white border-b border-[#e5e7eb] sticky top-0 z-30 w-full">
+      <div class="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onclick="toggleMobileSidebar(true)"
+            class="lg:hidden p-2 rounded-lg border border-[#e5e7eb] bg-[#fafafa] text-[#111827] hover:bg-neutral-100 cursor-pointer"
+            aria-label="Open menu"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div class="min-w-0">
+            <div class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] truncate">
+              ADMINISTRATION • ARANNYA V3.0
+            </div>
+            <h1 class="text-base sm:text-[19px] font-semibold tracking-tight text-[#111827] truncate">
+              User Management
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#fafafa] border border-[#e5e7eb] text-[#374151]">
+            Sjak Group
+          </span>
+
+          <button
+            type="button"
+            onclick="showToast('3 pending user access review notifications')"
+            class="relative p-2 rounded-lg border border-[#e5e7eb] bg-white hover:bg-[#fafafa] text-[#111827] transition-colors cursor-pointer"
+            aria-label="Notifications"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-semibold flex items-center justify-center tabular-nums">
+              3
+            </span>
+          </button>
+
+          <div class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full border border-[#e5e7eb] bg-[#fafafa]">
+            <div class="w-7 h-7 rounded-full bg-[#111827] text-white text-[11px] font-semibold flex items-center justify-center">
+              PP
+            </div>
+            <span class="hidden sm:inline text-xs font-medium text-[#111827]">Admin</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="w-full flex-1 px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5 sm:space-y-6">
+
+      <!-- Toast Message Banner -->
+      <div id="toast-banner" class="hidden px-4 py-3 rounded-xl border border-[#e5e7eb] bg-[#fafafa] text-xs font-medium text-[#111827] flex items-center justify-between gap-3">
+        <span id="toast-message"></span>
+        <button type="button" onclick="hideToast()" class="text-[#6b7280] hover:text-[#111827] cursor-pointer">✕</button>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 1: USER MANAGEMENT OVERVIEW                                  -->
+      <!-- ================================================================= -->
+      <div id="user-overview-view" class="space-y-6">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm text-[#6b7280]">
+            Manage company users, department assignments, factory access, and system permissions.
+          </p>
+          <button
+            type="button"
+            onclick="openUserForm()"
+            class="self-start sm:self-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#111827] hover:bg-neutral-800 text-white text-xs sm:text-[13px] font-medium transition-colors cursor-pointer shrink-0"
+          >
+            <span>+ Add User</span>
+          </button>
+        </div>
+
+        <!-- 5 KPI CARDS -->
+        <section aria-label="User Statistics" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 tabular-nums">
+          <div class="p-4 sm:p-5 rounded-xl bg-white border border-[#e5e7eb] hover:border-[#111827]/40 transition-colors flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280]">TOTAL USERS</div>
+              <div id="stat-total-users" class="text-2xl sm:text-[26px] font-semibold text-[#111827] tracking-tight">2</div>
+              <div class="text-[11px] text-[#6b7280]">Registered accounts</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#fafafa] border border-[#e5e7eb] text-[#111827] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="9" cy="8" r="3.5" />
+                <circle cx="16.5" cy="9.5" r="2.5" />
+                <path d="M2.5 19.5c0-3 2.9-5.5 6.5-5.5s6.5 2.5 6.5 5.5" />
+                <path d="M16 14.5c2.5 0 4.5 1.8 4.5 4" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-white border border-[#e5e7eb] hover:border-emerald-300 transition-colors flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280]">ACTIVE USERS</div>
+              <div id="stat-active-users" class="text-2xl sm:text-[26px] font-semibold text-emerald-600 tracking-tight">2</div>
+              <div class="text-[11px] text-[#6b7280]">Currently enabled</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="m16 11 2 2 4-4" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-white border border-[#e5e7eb] hover:border-amber-300 transition-colors flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280]">INACTIVE USERS</div>
+              <div id="stat-inactive-users" class="text-2xl sm:text-[26px] font-semibold text-amber-600 tracking-tight">0</div>
+              <div class="text-[11px] text-[#6b7280]">Suspended access</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="10" cy="8" r="4" />
+                <path d="M3 20c0-3.3 3.1-6 7-6" />
+                <circle cx="17.5" cy="17.5" r="3.5" />
+                <path d="M17.5 16v1.5l1 1" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-white border border-[#e5e7eb] hover:border-rose-300 transition-colors flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280]">DELETED USERS</div>
+              <div class="text-2xl sm:text-[26px] font-semibold text-rose-600 tracking-tight">0</div>
+              <div class="text-[11px] text-[#6b7280]">Archived records</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="m17 8 5 5M22 8l-5 5" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-white border border-[#e5e7eb] hover:border-[#111827]/40 transition-colors flex items-center justify-between gap-4 sm:col-span-2 md:col-span-1">
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6b7280]">ROLES</div>
+              <div class="text-2xl sm:text-[26px] font-semibold text-[#111827] tracking-tight">3</div>
+              <div class="text-[11px] text-[#6b7280]">Admin • Merch • User</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#fafafa] border border-[#e5e7eb] text-[#111827] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEARCH, FILTER & EXPORT BAR -->
+        <section aria-label="Search and Filters" class="bg-white border border-[#e5e7eb] rounded-xl p-4 space-y-3.5">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative flex-1">
+              <input
+                id="user-search-input"
+                type="text"
+                oninput="renderUsers()"
+                placeholder="Search users by name, email, department, or phone..."
+                class="w-full h-10 pl-9 pr-3.5 rounded-lg bg-[#fafafa] focus:bg-white border border-[#e5e7eb] focus:border-[#111827] text-[13px] text-[#111827] placeholder-[#9ca3af] focus:outline-none"
+              />
+              <svg class="w-4 h-4 text-[#9ca3af] absolute left-3 top-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </div>
+            <button
+              type="button"
+              onclick="renderUsers()"
+              class="h-10 px-4 rounded-lg bg-[#111827] hover:bg-neutral-800 text-white text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Search</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1 max-w-2xl">
+              <select id="filter-role" onchange="renderUsers()" class="h-9 px-3 rounded-lg bg-[#fafafa] border border-[#e5e7eb] focus:border-[#111827] text-xs font-medium text-[#111827] focus:outline-none cursor-pointer">
+                <option value="ALL">All Roles</option>
+                <option value="Admin">Admin</option>
+                <option value="User">User</option>
+                <option value="Manager">Manager</option>
+              </select>
+
+              <select id="filter-dept" onchange="renderUsers()" class="h-9 px-3 rounded-lg bg-[#fafafa] border border-[#e5e7eb] focus:border-[#111827] text-xs font-medium text-[#111827] focus:outline-none cursor-pointer">
+                <option value="ALL">All Departments</option>
+                <option value="Merchandising">Merchandising</option>
+                <option value="IT">IT</option>
+                <option value="Production">Production</option>
+                <option value="Shipping">Shipping</option>
+              </select>
+
+              <select id="filter-status" onchange="syncStatusTabFromSelect()" class="h-9 px-3 rounded-lg bg-[#fafafa] border border-[#e5e7eb] focus:border-[#111827] text-xs font-medium text-[#111827] focus:outline-none cursor-pointer">
+                <option value="ALL">All Status</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="showToast('Exported Organization Users to Excel (.xlsx)')"
+                class="h-9 px-3.5 rounded-lg border border-[#e5e7eb] bg-white hover:bg-[#fafafa] text-xs font-medium text-[#111827] transition-colors cursor-pointer"
+              >
+                Export Excel
+              </button>
+              <button
+                type="button"
+                onclick="showToast('Exported Organization Users to PDF')"
+                class="h-9 px-3.5 rounded-lg border border-[#e5e7eb] bg-white hover:bg-[#fafafa] text-xs font-medium text-[#111827] transition-colors cursor-pointer"
+              >
+                Export PDF
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ORGANIZATION USERS DIRECTORY -->
+        <section aria-label="Organization Users" class="bg-white border border-[#e5e7eb] rounded-xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-[#e5e7eb] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold text-[#111827]">Organization Users</h2>
+              <p class="text-xs text-[#6b7280] mt-0.5">Review user accounts, roles, departments, factory access, and status.</p>
+            </div>
+            <button
+              type="button"
+              onclick="openUserForm()"
+              class="self-start sm:self-auto px-3.5 py-2 rounded-lg bg-[#111827] hover:bg-neutral-800 text-white text-xs font-medium transition-colors cursor-pointer"
+            >
+              + Add User
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 border-b border-[#e5e7eb] bg-[#fafafa] tabular-nums">
+            <button
+              type="button"
+              id="tab-active-users"
+              onclick="switchUserTab('Active')"
+              class="py-3 px-4 text-xs sm:text-[13px] font-semibold border-b-2 border-[#111827] bg-white text-[#111827] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <span>Active</span>
+              <span id="badge-active-count" class="px-2 py-0.5 rounded-full text-[11px] bg-neutral-100 text-[#111827]">2</span>
+            </button>
+
+            <button
+              type="button"
+              id="tab-inactive-users"
+              onclick="switchUserTab('Inactive')"
+              class="py-3 px-4 text-xs sm:text-[13px] font-medium border-b-2 border-transparent text-[#6b7280] hover:text-[#111827] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <span>Inactive</span>
+              <span id="badge-inactive-count" class="px-2 py-0.5 rounded-full text-[11px] bg-white border border-[#e5e7eb] text-[#6b7280]">0</span>
+            </button>
+          </div>
+
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse user-table tabular-nums">
+              <thead>
+                <tr>
+                  <th class="py-3.5 px-5">Name</th>
+                  <th class="py-3.5 px-5">Email</th>
+                  <th class="py-3.5 px-5">Role</th>
+                  <th class="py-3.5 px-5">Department &amp; Title</th>
+                  <th class="py-3.5 px-5">Phone</th>
+                  <th class="py-3.5 px-5">Location Access</th>
+                  <th class="py-3.5 px-5 text-right">Status &amp; Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+          </div>
+
+          <div id="users-mobile-cards" class="md:hidden divide-y divide-[#e5e7eb]"></div>
+        </section>
+
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 2: DEDICATED FULL-WIDTH 4-STEP ADD / EDIT USER FORM          -->
+      <!-- ================================================================= -->
+      <section id="user-form-view" aria-label="Add or Edit User" class="hidden">
+        <div class="bg-white border border-[#e5e7eb] rounded-xl overflow-hidden">
+
+          <div class="px-6 py-5 border-b border-[#e5e7eb] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-[#fafafa] border border-[#e5e7eb] text-[#111827] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M19 8v6M22 11h-6" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-[11px] font-medium text-[#6b7280]">
+                  User Management <span class="mx-1">&gt;</span> <span id="form-breadcrumb-label" class="text-[#111827] font-semibold">Create Account</span>
+                </div>
+                <h2 id="form-main-title" class="text-lg font-semibold text-[#111827]">
+                  Add New User
+                </h2>
+                <p class="text-xs text-[#6b7280] mt-0.5">Create a user account and configure organization access.</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="closeUserForm()"
+              class="self-start sm:self-auto px-3.5 py-2 rounded-lg border border-[#e5e7eb] bg-white hover:bg-[#fafafa] text-xs font-medium text-[#111827] transition-colors cursor-pointer"
+            >
+              ✕ Cancel
+            </button>
+          </div>
+
+          <form id="user-account-form" onsubmit="handleSaveUser(event)" class="w-full p-6 sm:p-8 space-y-8">
+
+            <!-- Step 1: Personal Information -->
+            <div class="space-y-4">
+              <div class="pb-3 border-b border-[#e5e7eb]">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-md bg-[#fafafa] border border-[#e5e7eb] text-[#111827] text-xs font-semibold flex items-center justify-center shrink-0">
+                    1
+                  </span>
+                  <h3 class="text-sm font-semibold text-[#111827]">Personal Information</h3>
+                </div>
+                <p class="text-xs text-[#6b7280] mt-1 pl-8">Basic identity and contact details for the user.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
+                <div class="space-y-1.5">
+                  <label for="inp-first-name" class="block text-xs font-medium text-[#111827]">
+                    First Name <span class="text-rose-600">*</span>
+                  </label>
+                  <input id="inp-first-name" type="text" required placeholder="Enter first name" class="w-full h-10 px-3.5 rounded-lg bg-white border border-[#e5e7eb] focus:border-[#111827] text-[13px] text-[#111827] placeholder-[#9ca3af] focus:outline-none" />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="inp-last-name" class="block text-xs font-medium text-[#111827]">
+                    Last Name <span class="text-rose-600">*</span>
+                  </label>
+                  <input id="inp-last-name" type="text" required placeholder="Enter last name" class="w-full h-10 px-3.5 rounded-lg bg-white border border-[#e5e7eb] focus:border-[#111827] text-[13px] text-[#111827] placeholder-[#9ca3af] focus:outline-none" />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="inp-email" class="block text-xs font-medium text-[#111827]">
+                    Email <span class="text-rose-600">*</span>
+                  </label>
+                  <input id="inp-email" type="email" required placeholder="name@company.com" class="w-full h-10 px-3.5 rounded-lg bg-white border border-[#e5e7eb] focus:border-[#111827] text-[13px] text-[#111827] placeholder-[#9ca3af] focus:outline-none" />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="inp-phone" class="block text-xs font-medium text-[#111827]">Phone Number</label>
+                  <div class="flex items-center">
+                    <span class="h-10 px-3.5 rounded-l-lg bg-[#fafafa] border border-r-0 border-[#e5e7eb] text-xs font-mono font-medium text-[#6b7280] flex items-center select-none">+91</span>
+                    <input id="inp-phone" type="tel" placeholder="Enter phone number" class="w-full h-10 px-3.5 rounded-r-lg bg-white border border-[#e5e7eb] focus:border-[#111827] font-mono text-[13px] text-[#111827] placeholder-[#9ca3af] focus:outline-none" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Professional Information & Role -->
+            <div class="space-y-4">
+              <div class="pb-3 border-b border-[#e5e7eb]">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-md bg-[#fafafa] border border-[#e5e7eb] text-[#111827] text-xs font-semibold flex items-center justify-center shrink-0">
+                    2
+                  </span>
+                  <h3 class="text-sm font-semibold text-[#111827]">Professional Information &amp; Role</h3>
+                </div>
+                <p class="text-xs text-[#6b7280] mt-1 pl-8">Department assignment, designation, and system access.</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
+                <div class="space-y-1.5">
+                  <label for="inp-dept" class="block text-xs font-medium text-[#111827]">Department</label>
+                  <select id="inp-dept" class="w-full h-10 px-3.5 rounded-lg bg-white border border-[#e5e7eb] focus:border-[#111827] text-[13px] text-[#111827] focus:outline-none cursor-pointer">
+                    <option value="">Select Department</option>
+                    <option value="Merchandising">Merchandising</option>
+                    <option value="IT">IT</option>
+                    <option value="Production">Production</option>
+                    <option value="Shipping">Shipping &amp; Documentation</option>
+                    <option value="Quality">Quality Assurance</option>
+                  </select>
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="inp-title" class="block text-xs font-medium text-[#111827]">Job Title</label>
+                  <input id="inp-title" type="text" placeholder="Enter job title" class="w-full h-10 px-3.5 rounded-lg bg-white border border-[#e5e7eb] focus:border-[#111827] text-[13px] text-[#111827] placeholder-[#9ca3af] focus:outline-none" />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="inp-role" class="block text-xs font-medium text-[#111827]">
+                    System Role <span class="text-rose-600">*</span>
+                  </label>
+                  <select id="inp-role" required class="w-full h-10 px-3.5 rounded-lg bg-white border border-[#e5e7eb] focus:border-[#111827] text-[13px] text-[#111827] focus:outline-none cursor-pointer">
+                    <option value="">Select Role</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Manager">Manager</option>
+                    <option value="User">User</option>
+                  </select>
+                  <p class="text-[11px] text-[#6b7280]">Determines module and approval permissions.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Factory Access -->
+            <div class="space-y-4">
+              <div class="pb-3 border-b border-[#e5e7eb]">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-md bg-[#fafafa] border border-[#e5e7eb] text-[#111827] text-xs font-semibold flex items-center justify-center shrink-0">
+                    3
+                  </span>
+                  <h3 class="text-sm font-semibold text-[#111827]">Factory Access</h3>
+                </div>
+                <p class="text-xs text-[#6b7280] mt-1 pl-8">Select the factories this user can access.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-1">
+                <label class="flex items-center justify-between p-3.5 rounded-lg border border-[#e5e7eb] bg-[#fafafa] hover:bg-white cursor-pointer transition-colors">
+                  <div>
+                    <div class="text-xs font-semibold text-[#111827]">Noida-A Unit</div>
+                    <div class="text-[11px] text-[#6b7280]">Stitching &amp; Export HQ</div>
+                  </div>
+                  <input type="checkbox" value="Noida-A" class="factory-checkbox w-4 h-4 accent-[#111827] rounded cursor-pointer" checked />
+                </label>
+
+                <label class="flex items-center justify-between p-3.5 rounded-lg border border-[#e5e7eb] bg-[#fafafa] hover:bg-white cursor-pointer transition-colors">
+                  <div>
+                    <div class="text-xs font-semibold text-[#111827]">Faridabad-A Unit</div>
+                    <div class="text-[11px] text-[#6b7280]">Garmenting Floor A</div>
+                  </div>
+                  <input type="checkbox" value="Faridabad-A" class="factory-checkbox w-4 h-4 accent-[#111827] rounded cursor-pointer" />
+                </label>
+
+                <label class="flex items-center justify-between p-3.5 rounded-lg border border-[#e5e7eb] bg-[#fafafa] hover:bg-white cursor-pointer transition-colors">
+                  <div>
+                    <div class="text-xs font-semibold text-[#111827]">Noida-B Unit</div>
+                    <div class="text-[11px] text-[#6b7280]">Sampling &amp; Finishing</div>
+                  </div>
+                  <input type="checkbox" value="Noida-B" class="factory-checkbox w-4 h-4 accent-[#111827] rounded cursor-pointer" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 4: Security & Credentials -->
+            <div class="space-y-4">
+              <div class="pb-3 border-b border-[#e5e7eb]">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-md bg-[#fafafa] border border-[#e5e7eb] text-[#111827] text-xs font-semibold flex items-center justify-center shrink-0">
+                    4
+                  </span>
+                  <h3 class="text-sm font-semibold text-[#111827]">Security &amp; Credentials</h3>
+                </div>
+                <p class="text-xs text-[#6b7280] mt-1 pl-8">Set the initial password for the new user.</p>
+              </div>
+
+              <div class="max-w-lg space-y-2 pt-1">
+                <div class="flex items-center justify-between">
+                  <label for="inp-password" class="block text-xs font-medium text-[#111827]">
+                    Temporary Password <span class="text-rose-600">*</span>
+                  </label>
+                  <button type="button" onclick="autoGeneratePassword()" class="text-xs font-medium text-[#111827] underline underline-offset-2 hover:text-neutral-600 cursor-pointer">
+                    Auto-Generate
+                  </button>
+                </div>
+
+                <div class="relative">
+                  <input id="inp-password" type="password" required minlength="8" placeholder="Minimum 8 characters" class="w-full h-10 pl-3.5 pr-16 rounded-lg bg-white border border-[#e5e7eb] focus:border-[#111827] font-mono text-[13px] text-[#111827] placeholder-[#9ca3af] focus:outline-none" />
+                  <button type="button" id="btn-toggle-pwd" onclick="togglePasswordVisibility()" class="absolute right-2.5 top-2 px-2 py-1 rounded text-[11px] font-medium text-[#6b7280] hover:text-[#111827] cursor-pointer">
+                    Show
+                  </button>
+                </div>
+                <p class="text-[11px] text-[#6b7280]">At least 8 characters. Use a mix of character types for a stronger password.</p>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-[#e5e7eb] flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3">
+              <button type="button" onclick="closeUserForm()" class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-[#e5e7eb] bg-white hover:bg-[#fafafa] text-xs sm:text-[13px] font-medium text-[#111827] transition-colors cursor-pointer">
+                Cancel
+              </button>
+              <button type="submit" id="btn-submit-user" class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#111827] hover:bg-neutral-800 text-white text-xs sm:text-[13px] font-medium transition-colors cursor-pointer">
+                ✓ Create User
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Initial sample accounts for ARANNYA V3.0 User Management
+    let usersList = [
+      {
+        id: 'u-1',
+        firstName: 'SHASHI',
+        lastName: 'mishra',
+        email: 'meeting.poojaintl@gmail.com',
+        role: 'User',
+        department: 'Merchandising',
+        jobTitle: 'Merchandiser',
+        phone: '999999999',
+        locations: ['Noida-A'],
+        status: 'Active'
+      },
+      {
+        id: 'u-2',
+        firstName: 'Prod',
+        lastName: 'Admin',
+        displayName: 'prod.poojaintl@gmail.com',
+        email: 'prod.poojaintl@gmail.com',
+        role: 'Admin',
+        department: 'IT',
+        jobTitle: 'System Administrator',
+        phone: '',
+        locations: ['Noida-A', 'Faridabad-A', 'Noida-B'],
+        status: 'Active'
+      }
+    ];
+
+    let activeTab = 'Active';
+    let editingUserId = null;
+
+    function toggleMobileSidebar(open) {
+      try {
+        const sidebar = document.getElementById('enterprise-sidebar');
+        const backdrop = document.getElementById('mobile-nav-backdrop');
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      } catch (err) {
+        console.error('Sidebar toggle error:', err);
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-message');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toast-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function switchUserTab(tab) {
+      activeTab = tab;
+      const tabActive = document.getElementById('tab-active-users');
+      const tabInactive = document.getElementById('tab-inactive-users');
+      if (tab === 'Active') {
+        tabActive.className = 'py-3 px-4 text-xs sm:text-[13px] font-semibold border-b-2 border-[#111827] bg-white text-[#111827] flex items-center justify-center gap-2 transition-colors cursor-pointer';
+        tabInactive.className = 'py-3 px-4 text-xs sm:text-[13px] font-medium border-b-2 border-transparent text-[#6b7280] hover:text-[#111827] flex items-center justify-center gap-2 transition-colors cursor-pointer';
+      } else {
+        tabInactive.className = 'py-3 px-4 text-xs sm:text-[13px] font-semibold border-b-2 border-[#111827] bg-white text-[#111827] flex items-center justify-center gap-2 transition-colors cursor-pointer';
+        tabActive.className = 'py-3 px-4 text-xs sm:text-[13px] font-medium border-b-2 border-transparent text-[#6b7280] hover:text-[#111827] flex items-center justify-center gap-2 transition-colors cursor-pointer';
+      }
+      renderUsers();
+    }
+
+    function syncStatusTabFromSelect() {
+      const val = document.getElementById('filter-status').value;
+      if (val === 'Active' || val === 'Inactive') switchUserTab(val);
+      else renderUsers();
+    }
+
+    function updateCounters() {
+      const activeCount = usersList.filter(u => u.status === 'Active').length;
+      const inactiveCount = usersList.filter(u => u.status === 'Inactive').length;
+      document.getElementById('stat-total-users').textContent = String(usersList.length);
+      document.getElementById('stat-active-users').textContent = String(activeCount);
+      document.getElementById('stat-inactive-users').textContent = String(inactiveCount);
+      document.getElementById('badge-active-count').textContent = String(activeCount);
+      document.getElementById('badge-inactive-count').textContent = String(inactiveCount);
+    }
+
+    function renderUsers() {
+      try {
+        updateCounters();
+        const q = (document.getElementById('user-search-input')?.value || '').trim().toLowerCase();
+        const roleFilter = document.getElementById('filter-role')?.value || 'ALL';
+        const deptFilter = document.getElementById('filter-dept')?.value || 'ALL';
+
+        const filtered = usersList.filter(u => {
+          if (u.status !== activeTab) return false;
+          if (roleFilter !== 'ALL' && u.role !== roleFilter) return false;
+          if (deptFilter !== 'ALL' && u.department !== deptFilter) return false;
+          if (q) {
+            const fullName = u.displayName || `${u.firstName} ${u.lastName}`;
+            const hay = [fullName, u.email, u.role, u.department, u.jobTitle, u.phone].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const tbody = document.getElementById('users-table-body');
+        const mobileContainer = document.getElementById('users-mobile-cards');
+
+        if (!filtered.length) {
+          const emptyMsg = `<div class="p-8 text-center text-xs text-[#6b7280]">No ${activeTab.toLowerCase()} users match your current filter criteria.</div>`;
+          tbody.innerHTML = `<tr><td colspan="7">${emptyMsg}</td></tr>`;
+          mobileContainer.innerHTML = emptyMsg;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(u => {
+          const fullName = u.displayName || `${u.firstName} ${u.lastName}`.trim();
+          const roleBadge = u.role === 'Admin'
+            ? 'bg-[#111827] text-white border-[#111827]'
+            : 'bg-[#fafafa] text-[#111827] border-[#e5e7eb]';
+          const locText = (u.locations && u.locations.length) ? u.locations.join(', ') : 'N/A';
+
+          return `
+            <tr class="bg-white hover:bg-[#fafafa] transition-colors">
+              <td class="py-4 px-5 font-semibold text-[#111827]">${fullName}</td>
+              <td class="py-4 px-5 text-[#374151]">${u.email}</td>
+              <td class="py-4 px-5"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium border ${roleBadge}">${u.role}</span></td>
+              <td class="py-4 px-5">
+                <div class="font-medium text-[#111827]">${u.jobTitle || '—'}</div>
+                <div class="text-xs text-[#6b7280]">${u.department || 'Unassigned'}</div>
+              </td>
+              <td class="py-4 px-5 font-mono text-xs text-[#111827]">${u.phone || 'N/A'}</td>
+              <td class="py-4 px-5 text-xs text-[#6b7280]">${locText}</td>
+              <td class="py-4 px-5 text-right">
+                <div class="inline-flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-medium ${u.status === 'Active' ? 'text-emerald-700' : 'text-amber-700'} mr-1">
+                    <span class="w-1.5 h-1.5 rounded-full ${u.status === 'Active' ? 'bg-emerald-600' : 'bg-amber-500'}"></span>
+                    ${u.status}
+                  </span>
+                  <button type="button" onclick="editUser('${u.id}')" class="px-2.5 py-1.5 rounded-lg border border-[#e5e7eb] bg-white hover:bg-[#fafafa] text-xs font-medium text-[#111827] cursor-pointer">Edit</button>
+                  <button type="button" onclick="toggleUserStatus('${u.id}')" class="px-2.5 py-1.5 rounded-lg border border-[#e5e7eb] bg-white hover:bg-neutral-100 text-xs font-medium text-[#374151] cursor-pointer">${u.status === 'Active' ? 'Deactivate' : 'Activate'}</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        mobileContainer.innerHTML = filtered.map(u => {
+          const fullName = u.displayName || `${u.firstName} ${u.lastName}`.trim();
+          const locText = (u.locations && u.locations.length) ? u.locations.join(', ') : 'N/A';
+
+          return `
+            <div class="p-4 space-y-3 bg-white">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-[#111827] truncate">${fullName}</div>
+                  <div class="text-xs text-[#6b7280] truncate">${u.email}</div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e7eb] bg-[#fafafa] text-[#111827] shrink-0">${u.role}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs bg-[#fafafa] p-3 rounded-lg border border-[#e5e7eb]">
+                <div>
+                  <span class="text-[#6b7280] block text-[11px]">Department / Title</span>
+                  <span class="font-medium text-[#111827]">${u.jobTitle || '—'} (${u.department || '—'})</span>
+                </div>
+                <div>
+                  <span class="text-[#6b7280] block text-[11px]">Phone &amp; Unit</span>
+                  <span class="font-mono text-[#111827]">${u.phone || 'N/A'} • ${locText}</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium ${u.status === 'Active' ? 'text-emerald-700' : 'text-amber-700'}">
+                  <span class="w-1.5 h-1.5 rounded-full ${u.status === 'Active' ? 'bg-emerald-600' : 'bg-amber-500'}"></span>
+                  ${u.status}
+                </span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="editUser('${u.id}')" class="px-3 py-1.5 rounded-lg border border-[#e5e7eb] bg-white text-xs font-medium text-[#111827] cursor-pointer">Edit</button>
+                  <button type="button" onclick="toggleUserStatus('${u.id}')" class="px-3 py-1.5 rounded-lg border border-[#e5e7eb] bg-[#fafafa] text-xs font-medium text-[#111827] cursor-pointer">${u.status === 'Active' ? 'Deactivate' : 'Activate'}</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error('Render users error:', err);
+      }
+    }
+
+    function openUserForm(userObj = null) {
+      document.getElementById('user-overview-view').classList.add('hidden');
+      document.getElementById('user-form-view').classList.remove('hidden');
+      document.getElementById('user-account-form').reset();
+
+      if (userObj) {
+        editingUserId = userObj.id;
+        document.getElementById('form-breadcrumb-label').textContent = 'Edit Account';
+        document.getElementById('form-main-title').textContent = `Edit User — ${userObj.displayName || userObj.firstName}`;
+        document.getElementById('btn-submit-user').textContent = '✓ Save Changes';
+        document.getElementById('inp-first-name').value = userObj.firstName || '';
+        document.getElementById('inp-last-name').value = userObj.lastName || '';
+        document.getElementById('inp-email').value = userObj.email || '';
+        document.getElementById('inp-phone').value = userObj.phone || '';
+        document.getElementById('inp-dept').value = userObj.department || '';
+        document.getElementById('inp-title').value = userObj.jobTitle || '';
+        document.getElementById('inp-role').value = userObj.role || 'User';
+        document.getElementById('inp-password').value = 'Arannya@2026';
+        document.querySelectorAll('.factory-checkbox').forEach(cb => {
+          cb.checked = (userObj.locations || []).includes(cb.value);
+        });
+      } else {
+        editingUserId = null;
+        document.getElementById('form-breadcrumb-label').textContent = 'Create Account';
+        document.getElementById('form-main-title').textContent = 'Add New User';
+        document.getElementById('btn-submit-user').textContent = '✓ Create User';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeUserForm() {
+      document.getElementById('user-form-view').classList.add('hidden');
+      document.getElementById('user-overview-view').classList.remove('hidden');
+      editingUserId = null;
+    }
+
+    function editUser(id) {
+      const user = usersList.find(u => u.id === id);
+      if (user) openUserForm(user);
+    }
+
+    function toggleUserStatus(id) {
+      const user = usersList.find(u => u.id === id);
+      if (!user) return;
+      user.status = user.status === 'Active' ? 'Inactive' : 'Active';
+      renderUsers();
+      showToast(`Updated status for ${user.email} to ${user.status}`);
+    }
+
+    function autoGeneratePassword() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@#';
+      let pwd = 'Sjak@';
+      for (let i = 0; i < 6; i++) pwd += chars.charAt(Math.floor(Math.random() * chars.length));
+      const inp = document.getElementById('inp-password');
+      inp.value = pwd;
+      inp.type = 'text';
+      document.getElementById('btn-toggle-pwd').textContent = 'Hide';
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById('inp-password');
+      const btn = document.getElementById('btn-toggle-pwd');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    function handleSaveUser(e) {
+      e.preventDefault();
+      try {
+        const firstName = document.getElementById('inp-first-name').value.trim();
+        const lastName = document.getElementById('inp-last-name').value.trim();
+        const email = document.getElementById('inp-email').value.trim();
+        const phone = document.getElementById('inp-phone').value.trim();
+        const department = document.getElementById('inp-dept').value;
+        const jobTitle = document.getElementById('inp-title').value.trim();
+        const role = document.getElementById('inp-role').value || 'User';
+        const selectedLocations = Array.from(document.querySelectorAll('.factory-checkbox:checked')).map(cb => cb.value);
+
+        if (editingUserId) {
+          usersList = usersList.map(u => u.id === editingUserId ? {
+            ...u,
+            firstName,
+            lastName,
+            displayName: `${firstName} ${lastName}`.trim(),
+            email,
+            phone,
+            department,
+            jobTitle,
+            role,
+            locations: selectedLocations
+          } : u);
+          showToast(`Saved changes for ${firstName} ${lastName}`);
+        } else {
+          usersList.unshift({
+            id: `u-${Date.now()}`,
+            firstName,
+            lastName,
+            email,
+            phone,
+            department,
+            jobTitle,
+            role,
+            locations: selectedLocations,
+            status: 'Active'
+          });
+          showToast(`Created new user account for ${firstName} ${lastName}`);
+        }
+
+        closeUserForm();
+        switchUserTab('Active');
+      } catch (err) {
+        console.error('Save user error:', err);
+      }
+    }
+
+    window.onload = function () {
+      renderUsers();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+import { UserManagementService } from './services/user-management-service.js';
+import { createCompany } from './company-service.js';
+
+class RegistrationHandler {
+    /**
+     * Register a new company with admin user
+     * @param {Object} companyData - Company information
+     * @param {Object} adminUserData - Admin user information
+     * @param {string} password - Admin user's password
+     * @returns {Promise<{success: boolean, data: Object|null, error: string|null}>}
+     */
+    async registerCompany(companyData, adminUserData, password) {
+        try {
+            // 1. First create the company
+            const { data: company, error: companyError } = await createCompany({
+                name: companyData.name,
+                industry: companyData.industry,
+                email: companyData.email || adminUserData.email,
+                phone: companyData.phone || adminUserData.phone,
+                address: companyData.address,
+                city: companyData.city,
+                state: companyData.state,
+                pincode: companyData.pincode,
+                gst_number: companyData.gst_number,
+                is_active: true
+            });
+
+            if (companyError || !company) {
+                throw new Error(companyError?.message || 'Failed to create company');
+            }
+
+            // 2. Create admin user for the company
+            const { success, data: user, error: userError } = await UserManagementService.createUser(
+                {
+                    ...adminUserData,
+                    companyId: company.id,
+                    role: 'admin',
+                    password: password,
+                    createdBy: 'system'
+                },
+                true // Mark as admin user (first-time registration)
+            );
+
+            if (!success || !user) {
+                // If user creation fails, clean up the company
+                await this.cleanupFailedRegistration(company.id);
+                throw new Error(userError || 'Failed to create admin user');
+            }
+
+            return {
+                success: true,
+                data: {
+                    company,
+                    user
+                }
+            };
+        } catch (error) {
+            console.error('Registration error:', error);
+            return {
+                success: false,
+                error: error.message || 'Registration failed',
+                details: error
+            };
+        }
+    }
+
+    /**
+     * Clean up resources if registration fails
+     * @param {string} companyId - ID of the company to clean up
+     */
+    async cleanupFailedRegistration(companyId) {
+        try {
+            // Delete the company if it was created
+            await supabase
+                .from('companies')
+                .delete()
+                .eq('id', companyId);
+        } catch (error) {
+            console.error('Error during cleanup:', error);
+        }
+    }
+}
+
+export default new RegistrationHandler();

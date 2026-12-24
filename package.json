@@ -1,0 +1,16 @@
+{
+  "name": "production-planning-app",
+  "version": "1.0.0",
+  "description": "Production Planning Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.2.2",
+    "exceljs": "^4.4.0"
+  },
+  "overrides": {
+    "uuid": "11.1.1"
+  }
+}

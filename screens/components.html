@@ -1,0 +1,75 @@
+<div class="content-section" id="components-section">
+      <div class="page-header">
+        <h1>Component Management</h1>
+        <div class="breadcrumb">Home / Masters / Components</div>
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openAddComponentModal()">
+            <i class="fas fa-plus"></i>
+            Add Component
+          </button>
+        </div>
+      </div>
+
+      <!-- Component Management Dashboard -->
+      <div class="dashboard-cards" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 24px;">
+        <div style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; border: none; box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between;">
+          <div style="z-index: 2;">
+            <div style="font-size: 32px; font-weight: 700; color: white; line-height: 1; margin-bottom: 8px;" id="totalComponentsCount">0</div>
+            <div style="font-size: 14px; font-weight: 500; color: white; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.3px;">Total Components</div>
+          </div>
+          <i class="fas fa-cubes" style="font-size: 24px; color: white; opacity: 0.8;"></i>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: white; border: none; box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between;">
+          <div style="z-index: 2;">
+            <div style="font-size: 32px; font-weight: 700; color: white; line-height: 1; margin-bottom: 8px;" id="fabricComponentsCount">0</div>
+            <div style="font-size: 14px; font-weight: 500; color: white; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.3px;">Fabrics</div>
+          </div>
+          <i class="fas fa-layer-group" style="font-size: 24px; color: white; opacity: 0.8;"></i>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #84cc16 0%, #65a30d 100%); color: white; border: none; box-shadow: 0 10px 20px rgba(132, 204, 22, 0.3); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between;">
+          <div style="z-index: 2;">
+            <div style="font-size: 32px; font-weight: 700; color: white; line-height: 1; margin-bottom: 8px;" id="trimComponentsCount">0</div>
+            <div style="font-size: 14px; font-weight: 500; color: white; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.3px;">Trims</div>
+          </div>
+          <i class="fas fa-cut" style="font-size: 24px; color: white; opacity: 0.8;"></i>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: white; border: none; box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between;">
+          <div style="z-index: 2;">
+            <div style="font-size: 32px; font-weight: 700; color: white; line-height: 1; margin-bottom: 8px;" id="accessoryComponentsCount">0</div>
+            <div style="font-size: 14px; font-weight: 500; color: white; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.3px;">Accessories</div>
+          </div>
+          <i class="fas fa-puzzle-piece" style="font-size: 24px; color: white; opacity: 0.8;"></i>
+        </div>
+      </div>
+
+      <!-- Components Grid -->
+      <div class="card" style="background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); overflow: hidden;">
+        <div class="card-body" style="padding: 2rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h5 style="font-size: 18px; font-weight: 600; color: #1f2937; margin: 0;">Component Library</h5>
+            <div style="display: flex; gap: 12px;">
+              <input type="text" placeholder="Search components..." style="padding: 8px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+              <select style="padding: 8px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                <option>All Types</option>
+                <option>Fabrics</option>
+                <option>Trims</option>
+                <option>Accessories</option>
+              </select>
+            </div>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;" id="componentsGrid">
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #64748b;">
+              <i class="fas fa-cubes" style="font-size: 48px; margin-bottom: 16px; opacity: 0.3;"></i>
+              <p style="font-size: 16px; margin-bottom: 16px;">No components found</p>
+              <button class="btn btn-primary" onclick="openAddComponentModal()">
+                <i class="fas fa-plus"></i> Add Your First Component
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

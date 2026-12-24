@@ -1,0 +1,160 @@
+<div class="content-section" id="size-groups-page" style="display: none;">
+      <div class="page-header">
+        <h1>Size Groups Management</h1>
+        <div class="breadcrumb">Home / Masters / Size Groups</div>
+      </div>
+      
+      <div class="section-header">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h2 class="section-title">Size Groups</h2>
+            <p class="section-subtitle">Manage size groups for your products</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Bar - Full Width Responsive -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="d-flex align-items-center mb-3">
+            <button onclick="goBack()" style="background: none; border: none; color: #6b7280; font-size: 18px; cursor: pointer; margin-right: 12px; padding: 8px; border-radius: 4px; transition: background-color 0.2s;" title="Go Back">
+              <i class="fas fa-arrow-left"></i>
+            </button>
+            <div>
+              <h1 style="font-size: 24px; font-weight: 600; color: #1f2937; margin: 0;">Size Groups</h1>
+              <p style="font-size: 14px; color: #6b7280; margin-top: 4px;">Manage size groups for your products</p>
+            </div>
+          </div>
+          <div class="search-container">
+            <input type="text" class="form-control" placeholder="Search size groups..." style="width: 100%;">
+            <i class="fas fa-search search-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Size Groups Card -->
+      <div class="card" style="background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 24px;">
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 18px; font-weight: 600; color: #1f2937; margin: 0;">Size Groups</h2>
+            <p style="font-size: 14px; color: #6b7280; margin-top: 4px;">A list of all size groups and their sizes</p>
+          </div>
+          <button id="openSizeGroupModalBtn" onclick="toggleAddSizeGroupForm()" style="padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-plus"></i>
+            Add Size Group
+          </button>
+        </div>
+
+        <!-- Add Size Group Form Card (Inline) -->
+        <div id="addSizeGroupFormCard" class="card" style="background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); overflow: hidden; margin-bottom: 24px; display: none;">
+          <div class="card-body" style="padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+              <h3 style="font-size: 20px; font-weight: 600; color: #1f2937; margin: 0;">Add New Size Group</h3>
+              <button onclick="toggleAddSizeGroupForm()" style="background: none; border: none; color: #6b7280; cursor: pointer; font-size: 20px;">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            
+            <form id="newSizeGroupForm" onsubmit="event.preventDefault(); if (typeof window.handleAddSizeGroup === 'function') { window.handleAddSizeGroup(event); } else { showToast('Size Groups form is not ready. Refresh the page and try again.', 'error'); } return false;">
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Size Group Name</label>
+                <input type="text" id="newSizeGroupName" placeholder="e.g., Standard Job Work Terms" required
+                       style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+              </div>
+              
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Sizes</label>
+                <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+                  <input type="text" id="newSizeInput" placeholder="e.g., 0-3M, 3-6M, etc." 
+                         style="flex: 1; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                  <button type="button" onclick="addSizeToGroup()" style="padding: 10px 16px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
+                    <i class="fas fa-plus"></i>
+                  </button>
+                </div>
+                <div id="newSizesDisplay" style="min-height: 60px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb;">
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px;" id="newSizeTags">
+                    <!-- Size tags will be added here -->
+                  </div>
+                  <div id="newSizesPlaceholder" style="color: #9ca3af; font-size: 14px;">Add sizes to this group using the input above</div>
+                </div>
+                <input type="hidden" id="newHiddenSizesInput" name="sizes" required>
+              </div>
+              
+              <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                <button type="button" onclick="toggleAddSizeGroupForm()" style="padding: 10px 20px; background: #f3f4f6; color: #374151; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
+                  Cancel
+                </button>
+                <button type="submit" style="padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
+                  Create
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Edit Size Group Form Card (Inline) -->
+        <div id="editSizeGroupFormCard" class="card" style="background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); overflow: hidden; margin-bottom: 24px; display: none;">
+          <div class="card-body" style="padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+              <h3 style="font-size: 20px; font-weight: 600; color: #1f2937; margin: 0;">Edit Size Group</h3>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <button onclick="toggleEditSizeGroupForm()" style="background: none; border: none; color: #6b7280; cursor: pointer; font-size: 20px;">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+            
+            <form id="editSizeGroupForm" onsubmit="event.preventDefault(); if (typeof window.handleEditSizeGroup === 'function') { window.handleEditSizeGroup(event); } else { showToast('Size Groups form is not ready. Refresh the page and try again.', 'error'); } return false;">
+              <input type="hidden" id="editSizeGroupId">
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Size Group Name</label>
+                <input type="text" id="editSizeGroupName" required
+                       style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+              </div>
+              
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Sizes</label>
+                <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+                  <input type="text" id="editSizeInput" placeholder="e.g., 0-3M, 3-6M, etc." 
+                         style="flex: 1; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                  <button type="button" onclick="addSizeToEditGroup()" style="padding: 10px 16px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
+                    <i class="fas fa-plus"></i>
+                  </button>
+                </div>
+                <div id="editSizesDisplay" style="min-height: 60px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb;">
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px;" id="editSizeTags">
+                    <!-- Size tags will be added here -->
+                  </div>
+                  <div id="editSizesPlaceholder" style="color: #9ca3af; font-size: 14px;">Add sizes to this group using the input above</div>
+                </div>
+                <input type="hidden" id="editHiddenSizesInput" name="sizes" required>
+              </div>
+              
+              <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                <button type="button" onclick="toggleEditSizeGroupForm()" style="padding: 10px 20px; background: #f3f4f6; color: #374151; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
+                  Cancel
+                </button>
+                <button type="submit" style="padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
+                  Update
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table" style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 500; color: #6b7280; text-transform: uppercase; border-bottom: 1px solid #e5e7eb;">Name</th>
+                <th style="padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 500; color: #6b7280; text-transform: uppercase; border-bottom: 1px solid #e5e7eb;">Sizes</th>
+                <th style="padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 500; color: #6b7280; text-transform: uppercase; border-bottom: 1px solid #e5e7eb;">Total Sizes</th>
+                <th style="padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 500; color: #6b7280; text-transform: uppercase; border-bottom: 1px solid #e5e7eb;">Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      </div>

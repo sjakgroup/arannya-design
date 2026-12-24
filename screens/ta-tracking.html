@@ -1,0 +1,58 @@
+<section class="ta-tracking">
+  <div class="ta-message" data-role="message" role="status" aria-live="polite" hidden></div>
+
+  <header class="ta-style-sheet-header">
+    <div class="ta-style-heading">
+      <div class="ta-style-title-row">
+        <h2 data-role="detail-style">Style</h2>
+        <span class="ta-order-stage" data-role="detail-stage">Confirmed</span>
+        <span class="ta-sheet-badge">Milestone Sheet</span>
+      </div>
+      <p data-role="detail-buyer">Buyer</p>
+    </div>
+    <div class="ta-style-header-actions">
+      <button type="button" class="ta-export-button" data-action="export-style-pdf"><i class="fas fa-file-arrow-down"></i> Download Style Status Report</button>
+    </div>
+  </header>
+  <div class="ta-style-facts" data-role="detail-facts"></div>
+  <div class="ta-detail-filter-bar">
+    <div data-role="detail-status-filters" role="group" aria-label="Filter milestones by status"></div>
+    <label class="ta-select-all">
+      <input type="checkbox" data-action="select-all-milestones">
+      <span>Select all (<strong data-role="selected-count">0</strong> selected)</span>
+    </label>
+  </div>
+  <div data-role="milestone-sections"></div>
+
+  <div class="ta-modal" data-modal="activity" hidden>
+    <form class="ta-modal-card" data-form="activity">
+      <header class="ta-modal-header">
+        <div><h2 data-role="modal-title">Update milestone</h2><p data-role="modal-context"></p></div>
+        <button type="button" class="ta-modal-close" data-action="close-modal" aria-label="Close">&times;</button>
+      </header>
+      <div class="ta-modal-body">
+        <div class="ta-modal-fields">
+          <label>Status<select name="status" required>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="blocked">Blocked</option>
+            <option value="not_applicable">Not Applicable</option>
+          </select></label>
+          <label>Target date<input name="target_date" type="date"></label>
+          <label>Completed on<input name="completed_on" type="date"></label>
+          <label>Assigned individual<select name="assignee_user_id"><option value="">Unassigned</option></select></label>
+          <label class="ta-modal-comment">Add comment<textarea name="comment" maxlength="2000" rows="3" placeholder="Enter your progress update..."></textarea></label>
+        </div>
+        <aside class="ta-modal-history">
+          <h3>Activity history</h3>
+          <div data-role="modal-history"><p class="ta-no-history">No updates recorded yet.</p></div>
+        </aside>
+      </div>
+      <footer class="ta-modal-footer">
+        <button type="button" class="ta-back-button" data-action="close-modal">Cancel</button>
+        <button type="submit" class="ta-save-button" data-role="save-activity"><i class="fas fa-check"></i> Save update</button>
+      </footer>
+    </form>
+  </div>
+</section>

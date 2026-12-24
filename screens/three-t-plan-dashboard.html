@@ -1,0 +1,144 @@
+<main class="three-t-dashboard">
+  <header class="three-t-header">
+    <div class="three-t-brand">
+      <span class="three-t-brand-mark" aria-hidden="true">AR</span>
+      <div>
+        <p class="three-t-overline">ARANNYA · V3.0 ENTERPRISE</p>
+        <h1>Centralized Capacity, Supply Chain &amp; Production Engine</h1>
+      </div>
+    </div>
+    <div class="three-t-controls">
+      <label>Season<select data-three-t-season aria-label="Filter by season"><option value="all">All seasons</option></select></label>
+      <label>Unit<select data-three-t-unit aria-label="Filter by manufacturing unit"><option value="all">All Units (Consolidated)</option></select></label>
+      <label data-three-t-buyer-control>Buyer<select data-three-t-buyer aria-label="Filter by buyer"><option value="all">All buyers</option></select></label>
+      <label>From month<input type="month" data-three-t-month-from aria-label="Filter orders from month"></label>
+      <label>To month<input type="month" data-three-t-month-to aria-label="Filter orders to month"></label>
+      <span class="three-t-freeze-status" title="Freeze control needs a persisted, role-protected backend setting">Freeze: Not configured</span>
+      <button type="button" class="three-t-primary-button" data-three-t-new-entry>
+        <i class="fas fa-plus-circle" aria-hidden="true"></i> New Entry / Booking
+      </button>
+    </div>
+  </header>
+
+  <nav class="three-t-tabs" role="tablist" aria-label="Planning dashboard views">
+    <button type="button" role="tab" id="three-t-tab-overview" aria-controls="three-t-panel-overview" aria-selected="true" class="active" data-three-t-tab="overview">
+      <i class="fas fa-chart-pie" aria-hidden="true"></i><span>1.</span> Overview (Management View)
+    </button>
+    <button type="button" role="tab" id="three-t-tab-coverage" aria-controls="three-t-panel-coverage" aria-selected="false" data-three-t-tab="coverage">
+      <i class="fas fa-chart-column" aria-hidden="true"></i><span>3.</span> Capacity Coverage
+    </button>
+  </nav>
+
+  <section class="three-t-tab-panel" id="three-t-panel-overview" role="tabpanel" aria-labelledby="three-t-tab-overview" data-three-t-panel="overview">
+    <div class="three-t-overview-filters" data-three-t-overview-filters></div>
+    <div class="three-t-metrics" data-three-t-metrics></div>
+    <div class="three-t-overview-grid">
+      <article class="three-t-card three-t-card--padded">
+        <div class="three-t-card-heading"><div><h3>Marketing Plan vs Commitments</h3><p>Buyer-wise offered targets, confirmed allocations, active enquiries, and remaining plan capacity for the selected Marketing Plan period.</p></div><span class="three-t-badge" data-three-t-booking-total>Combined bookings: —</span></div>
+        <div class="three-t-table-wrap"><table><thead><tr><th>Brand / Buyer</th><th class="is-number">Plan Offered (Pcs)</th><th class="is-number">Booked (Pcs)</th><th class="is-number">Enquiry (Pcs)</th><th class="is-number">Plan Open</th><th>Status</th></tr></thead><tbody data-three-t-overview-orders></tbody></table></div>
+      </article>
+      <article class="three-t-card three-t-card--padded three-t-alert-card">
+        <div class="three-t-card-heading"><div><h3><i class="fas fa-shield-halved three-t-icon-amber" aria-hidden="true"></i> System Action Alerts</h3><p>Alerts based on available live planning information.</p></div><span class="three-t-badge" data-three-t-alert-count>0 alerts</span></div>
+        <div class="three-t-alert-list" data-three-t-alerts></div>
+        <div class="three-t-capacity-check">
+          <strong>Marketing Plan Coverage Check</strong>
+          <div class="three-t-progress"><span data-three-t-capacity-progress></span></div>
+          <div><span data-three-t-capacity-caption>Capacity data unavailable</span><strong data-three-t-capacity-percent>—</strong></div>
+        </div>
+      </article>
+    </div>
+    <div class="three-t-analytics-warning" data-three-t-analytics-warning role="status" hidden></div>
+    <section class="three-t-analytics-grid" aria-label="Customer and capacity analytics">
+      <article class="three-t-card">
+        <div class="three-t-card-heading"><div><h3>Customer / Brand-wise Capacity Utilization</h3><p>Booked is confirmed order quantity; allocated is quantity assigned to the selected unit(s). Projected plan utilization is booked plus active enquiries against the offered Marketing Plan target.</p></div></div>
+        <div class="three-t-table-wrap"><table><thead><tr><th>Customer / Brand</th><th class="is-number">Booked</th><th class="is-number">Allocated</th><th class="is-number">Pending Booking</th><th class="is-number">Projected Plan Utilization</th></tr></thead><tbody data-three-t-customer-capacity></tbody></table></div>
+      </article>
+      
+      
+      <article class="three-t-card">
+        <div class="three-t-card-heading"><div><h3>Projected Capacity &amp; Open Capacity</h3><p>Capacity follows the selected Marketing Plan months and offered targets; projected demand includes confirmed allocations and active enquiries.</p></div></div>
+        <div class="three-t-metrics three-t-capacity-analytics">
+          <article class="three-t-metric"><span>Projected Utilization</span><strong data-three-t-projected-utilization>—</strong><small>Booked allocations + active enquiries</small></article>
+          <article class="three-t-metric"><span>Open Capacity</span><strong data-three-t-open-capacity>—</strong><small>Capacity after projected bookings</small></article>
+          <article class="three-t-metric"><span>Pending Bookings</span><strong data-three-t-pending-bookings>—</strong><small>Active enquiry quantity</small></article>
+        </div>
+      </article>
+      <article class="three-t-card three-t-analytics-deadlines">
+        <div class="three-t-card-heading"><div><h3>Capacity Booking &amp; Deadline Visibility</h3><p>Upcoming confirmation, FOB, and planned completion dates for open enquiries and confirmed styles.</p></div></div>
+        <div class="three-t-table-wrap"><table><thead><tr><th>Customer</th><th>Style</th><th>Status</th><th>Deadline Type</th><th>Deadline</th><th class="is-number">Pending / Booked Qty</th><th>Visibility</th></tr></thead><tbody data-three-t-booking-deadlines></tbody></table></div>
+      </article>
+    </section>
+  </section>
+
+  <section class="three-t-tab-panel" id="three-t-panel-marketing" role="tabpanel" aria-labelledby="three-t-tab-marketing" data-three-t-panel="marketing" hidden>
+    <div class="three-t-marketing-screen">
+        <section class="three-t-card three-t-marketing-filters" aria-labelledby="three-t-marketing-filters-title">
+          <h3 id="three-t-marketing-filters-title" class="three-t-sr-only">Marketing Plan &amp; Capacity filters</h3>
+          <div class="three-t-marketing-filter-grid">
+            <label>Year<select data-three-t-marketing-year aria-label="Filter by year"></select></label>
+            <label>From month<select data-three-t-marketing-month aria-label="Filter from month"></select></label>
+            <label>Timeframe<select data-three-t-marketing-timeframe aria-label="Filter by timeframe"><option value="3">3 Months</option><option value="6" selected>6 Months</option><option value="9">9 Months</option><option value="12">12 Months</option></select></label>
+            <label>Buyer<select data-three-t-marketing-buyer aria-label="Filter by buyer"><option value="all">All Buyers</option></select></label>
+            <label>Region<select data-three-t-marketing-region aria-label="Filter by region"><option value="all">All Regions</option></select></label>
+            <label>Team<select data-three-t-marketing-team aria-label="Filter by team"><option value="all">All Teams</option></select></label>
+            <label>Unit<select data-three-t-marketing-unit aria-label="Filter by manufacturing unit"><option value="all">All Units</option></select></label>
+            <button type="button" class="three-t-text-button three-t-marketing-reset" data-three-t-reset-marketing-filters><i class="fas fa-rotate-left" aria-hidden="true"></i> Reset</button>
+          </div>
+        </section>
+        <div class="three-t-marketing-summary" data-three-t-marketing-summary></div>
+        <article class="three-t-card three-t-marketing-grid-card">
+          <div class="three-t-card-heading three-t-marketing-grid-heading">
+            <div><h3>Offered vs Booked</h3><p>Review monthly offered capacity and confirmed bookings by buyer and department. Enquiries are counted separately from confirmed orders.</p></div>
+            <div class="three-t-marketing-grid-actions">
+              <button type="button" class="three-t-text-button three-t-marketing-report-button" data-three-t-marketing-report>
+                <i class="fas fa-file-pdf" aria-hidden="true"></i> Export Marketing Plan Report
+              </button>
+              <button type="button" class="three-t-text-button" data-three-t-toggle-marketing-edit><i class="fas fa-pen" aria-hidden="true"></i> Done editing</button>
+              <button type="button" class="three-t-primary-button" data-three-t-save-marketing-targets disabled><i class="fas fa-floppy-disk" aria-hidden="true"></i> Save</button>
+            </div>
+          </div>
+          <p class="three-t-marketing-grid-note" data-three-t-marketing-note role="status"></p>
+          <p class="three-t-marketing-edit-hint"><i class="fas fa-circle-info" aria-hidden="true"></i> Select one manufacturing unit (All Units is read-only) to enter monthly quantities. Buyer rows open automatically and can be collapsed as needed. Save asks for a change reason.</p>
+          <div class="three-t-table-wrap three-t-month-grid-wrap">
+            <table class="three-t-month-grid">
+              <thead data-three-t-marketing-months></thead>
+              <tbody data-three-t-marketing-grid></tbody>
+            </table>
+          </div>
+          <div data-three-t-marketing-history></div>
+        </article>
+        <dialog class="three-t-change-reason-dialog" data-three-t-marketing-change-dialog aria-labelledby="three-t-change-reason-title">
+          <form method="dialog" data-three-t-marketing-change-form>
+            <h3 id="three-t-change-reason-title">Reason for capacity change</h3>
+            <p>Enter why this offered capacity is changing. The first saved quantity becomes its baseline.</p>
+            <label>Reason category
+              <select data-three-t-marketing-reason-category required>
+                <option value="">Select a reason</option>
+                <option value="Buyer plan change">Due to buyer plan</option>
+                <option value="Factory overbook">Factory overbook</option>
+                <option value="Supply chain issue">Supply chain</option>
+                <option value="Previous month balance">Last month quantity balance</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>Change reason
+              <textarea data-three-t-marketing-change-reason rows="3" maxlength="500" required placeholder="Add brief details for the selected reason"></textarea>
+            </label>
+            <p class="three-t-change-reason-error" data-three-t-change-reason-error role="alert" hidden>Select a reason and enter the required details.</p>
+            <div class="three-t-change-reason-actions">
+              <button type="button" class="three-t-text-button" data-three-t-cancel-change>Cancel</button>
+              <button type="button" class="three-t-primary-button" data-three-t-confirm-change>Continue to Save</button>
+            </div>
+          </form>
+        </dialog>
+    </div>
+  </section>
+
+  <section class="three-t-tab-panel" id="three-t-panel-coverage" role="tabpanel" aria-labelledby="three-t-tab-coverage" data-three-t-panel="coverage" hidden>
+    <div class="three-t-marketing-screen">
+        <div data-three-t-marketing-coverage></div>
+    </div>
+  </section>
+
+  <div class="three-t-error" data-three-t-error role="alert" hidden></div>
+</main>

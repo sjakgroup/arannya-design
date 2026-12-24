@@ -1,0 +1,15 @@
+[build]
+  command = "node scripts/build-netlify.js"
+  publish = "dist"
+
+# Serve the composed dashboard at the site root (same as server.js does)
+[[redirects]]
+  from = "/"
+  to = "/dashboard.html"
+  status = 200
+
+# Route all API calls to the Netlify Function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200

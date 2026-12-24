@@ -1,0 +1,119 @@
+<div class="content-section" id="vendors-page" style="display: none;">
+      <div class="page-header">
+        <h1>Vendor Management</h1>
+        <div class="breadcrumb">Home / Masters / Vendors</div>
+      </div>
+
+      <!-- Dashboard Cards -->
+      <div id="vendors-matrix-cards" class="dashboard-cards" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-bottom: 24px;">
+        <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; box-shadow: 0 10px 20px rgba(240, 147, 251, 0.3); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between;">
+          <div style="z-index: 2;">
+            <div style="font-size: 32px; font-weight: 700; color: white; line-height: 1; margin-bottom: 8px;" id="totalVendorsCount">58</div>
+            <div style="font-size: 14px; font-weight: 500; color: white; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.3px;">Total Vendors</div>
+          </div>
+          <i class="fas fa-truck" style="font-size: 24px; color: white; opacity: 0.8;"></i>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none; box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between;">
+          <div style="z-index: 2;">
+            <div style="font-size: 32px; font-weight: 700; color: white; line-height: 1; margin-bottom: 8px;" id="gstRegisteredCount">42</div>
+            <div style="font-size: 14px; font-weight: 500; color: white; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.3px;">GST Registered</div>
+          </div>
+          <i class="fas fa-file-invoice" style="font-size: 24px; color: white; opacity: 0.8;"></i>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none; box-shadow: 0 10px 20px rgba(67, 233, 123, 0.3); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between;">
+          <div style="z-index: 2;">
+            <div style="font-size: 32px; font-weight: 700; color: white; line-height: 1; margin-bottom: 8px;" id="compositionCount">0</div>
+            <div style="font-size: 14px; font-weight: 500; color: white; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.3px;">Composition</div>
+          </div>
+          <i class="fas fa-percentage" style="font-size: 24px; color: white; opacity: 0.8;"></i>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; border: none; box-shadow: 0 10px 20px rgba(250, 112, 154, 0.3); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between;">
+          <div style="z-index: 2;">
+            <div style="font-size: 32px; font-weight: 700; color: white; line-height: 1; margin-bottom: 8px;" id="unregisteredCount">16</div>
+            <div style="font-size: 14px; font-weight: 500; color: white; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.3px;">Unregistered</div>
+          </div>
+          <i class="fas fa-exclamation-triangle" style="font-size: 24px; color: white; opacity: 0.8;"></i>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between;">
+          <div style="z-index: 2;">
+            <div style="font-size: 32px; font-weight: 700; color: white; line-height: 1; margin-bottom: 8px;" id="verifiedCount">55</div>
+            <div style="font-size: 14px; font-weight: 500; color: white; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.3px;">Verified</div>
+          </div>
+          <i class="fas fa-check-circle" style="font-size: 24px; color: white; opacity: 0.8;"></i>
+        </div>
+      </div>
+      
+      <!-- Search & Filter Card -->
+      <div id="vendors-search-filter" class="search-filter-section" style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); margin-bottom: 24px; border: 1px solid #e5e7eb;">
+        <h3 style="margin: 0 0 20px 0; font-size: 18px; font-weight: 600; color: #1e293b; display: flex; align-items: center;">
+          <i class="fas fa-search" style="margin-right: 8px; color: #3b82f6;"></i>
+          Search & Filter
+        </h3>
+        <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+          <div class="search-box" style="position: relative; flex: 1; min-width: 300px;">
+            <i class="fas fa-search" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #6b7280; font-size: 16px;"></i>
+            <input type="text" id="searchInput" placeholder="Search by name, code, or GST number..." onkeyup="filterVendors()" style="width: 100%; padding: 12px 16px 12px 45px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+          </div>
+          <button class="btn btn-primary" onclick="return openVendorForm(event)" style="padding: 12px 20px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; gap: 8px;" onmouseover="this.style.background='#2563eb'" onmouseout="this.style.background='#3b82f6'">
+            <i class="fas fa-plus"></i>
+            Add Vendor
+          </button>
+          <button class="btn btn-secondary" onclick="testVendorForm()" style="padding: 12px 20px; background: #6b7280; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; gap: 8px;" onmouseover="this.style.background='#4b5563'" onmouseout="this.style.background='#6b7280'">
+            <i class="fas fa-bug"></i>
+            Test Form
+          </button>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: center; margin-top: 16px; flex-wrap: wrap;">
+          <select id="categoryFilter" onchange="filterVendors()" style="padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; background: white; min-width: 200px; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+            <option value="">All Categories</option>
+            <option value="Fabric">Fabric</option>
+            <option value="Garment">Garment</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Yarn">Yarn</option>
+            <option value="Chemicals">Chemicals</option>
+          </select>
+          <select id="gstTypeFilter" onchange="filterVendors()" style="padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; background: white; min-width: 200px; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+            <option value="">All GST Types</option>
+            <option value="Regular">Regular</option>
+            <option value="Composition">Composition</option>
+            <option value="Unregistered">Unregistered</option>
+          </select>
+          <select id="statusFilter" onchange="filterVendors()" style="padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; background: white; min-width: 200px; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+          <button class="btn btn-secondary" style="padding: 12px 20px; background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8fafc'">
+            <i class="fas fa-times"></i>
+            Clear Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Vendor Table -->
+      <div id="vendors-table" class="vendor-table-container">
+        <table class="vendor-table" id="vendorTable">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Name</th>
+              <th>GST Number</th>
+              <th>Category</th>
+              <th>GST Type</th>
+              <th>Location</th>
+              <th>Contact</th>
+              <th>Payment Terms</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="vendorTableBody">
+            <!-- Sample data will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>

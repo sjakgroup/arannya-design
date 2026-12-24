@@ -1,0 +1,167 @@
+<div class="content-section" id="fabric-form-page" style="display: none;">
+      <div class="page-header">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <h1 style="margin: 0; font-size: 28px; font-weight: 700; color: #1e293b;">Create Fabric Master</h1>
+            <div class="breadcrumb" style="margin-top: 8px;">Home / Masters / Fabric Management / Create Fabric Master</div>
+          </div>
+          <button onclick="closeFabricItemModal()" class="btn btn-secondary" style="display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-arrow-left"></i>
+            Back to Fabric Items
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Form Card -->
+      <div class="form-container">
+        
+
+        <!-- Item Information Section -->
+          <div style="padding: 24px; border-bottom: 1px solid #e5e7eb;">
+            <h3 style="margin: 0 0 20px 0; font-size: 18px; font-weight: 600; color: #1e293b; display: flex; align-items: center;">
+              <i class="fas fa-tag" style="margin-right: 10px; color: #3b82f6; font-size: 16px;"></i>
+              Item Information
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  Item Name <span style="color: #ef4444;">*</span>
+                </label>
+                <input type="text" id="itemName" required style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; transition: border-color 0.2s;" placeholder="e.g., Bubblecord, Oxford, Chambray" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                <p style="margin: 6px 0 0 0; font-size: 12px; color: #6b7280; font-style: italic;">Enter the specific item name (e.g., Bubblecord, Oxford, Chambray)</p>
+                <p style="margin: 4px 0 0 0; font-size: 11px; color: #9ca3af;">Item name is required for the new code format</p>
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  Full Display Name <span style="color: #059669; font-size: 12px;">(Auto-generated)</span>
+                </label>
+                <input type="text" id="fullName" readonly style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; background: #f9fafb; color: #6b7280;" placeholder="Will be generated automatically...">
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  Fabric Base Group <span style="color: #ef4444;">*</span>
+                </label>
+                <select id="fabricBaseGroup" required style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; background: white; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                  <option value="">Select fabric base group...</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Specifications Section -->
+          <div style="padding: 24px; border-bottom: 1px solid #e5e7eb;">
+            <h3 style="margin: 0 0 20px 0; font-size: 18px; font-weight: 600; color: #1e293b; display: flex; align-items: center;">
+              <i class="fas fa-ruler-combined" style="margin-right: 10px; color: #3b82f6; font-size: 16px;"></i>
+              Technical Specifications
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  Count
+                </label>
+                <input type="text" id="count" style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; transition: border-color 0.2s;" placeholder="e.g., 60s, 80s, 14oz" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  Construction
+                </label>
+                <input type="text" id="construction" style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; transition: border-color 0.2s;" placeholder="e.g., plain, twill, oxford" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  Composition <span style="color: #ef4444;">*</span>
+                </label>
+                <input type="text" id="composition" required style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; transition: border-color 0.2s;" placeholder="e.g., 100% Cotton, 65% Polyester 35% Cotton" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  GSM
+                </label>
+                <input type="number" id="gsm" style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; transition: border-color 0.2s;" placeholder="e.g., 110, 140, 280" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+              </div>
+            </div>
+          </div>
+
+          <!-- HSN Code Section -->
+          <div style="padding: 24px; border-bottom: 1px solid #e5e7eb;">
+            <h3 style="margin: 0 0 20px 0; font-size: 18px; font-weight: 600; color: #1e293b; display: flex; align-items: center;">
+              <i class="fas fa-barcode" style="margin-right: 10px; color: #3b82f6; font-size: 16px;"></i>
+              HSN Code Information
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  HSN Code
+                </label>
+                <input type="text" id="hsnCode" style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; transition: border-color 0.2s;" placeholder="e.g., 5208" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  HSN Description
+                </label>
+                <input type="text" id="hsnDescription" style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; transition: border-color 0.2s;" placeholder="e.g., Cotton fabrics, weighing not more than 200 g/m²" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+              </div>
+            </div>
+          </div>
+
+          <!-- Status & Code Section -->
+          <div style="padding: 24px; border-bottom: 1px solid #e5e7eb;">
+            <h3 style="margin: 0 0 20px 0; font-size: 18px; font-weight: 600; color: #1e293b; display: flex; align-items: center;">
+              <i class="fas fa-cog" style="margin-right: 10px; color: #3b82f6; font-size: 16px;"></i>
+              Status & Code Generation
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  Stage <span style="color: #ef4444;">*</span>
+                </label>
+                <select id="stage" required style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; background: white; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                  <option value="finished" selected>Finished</option>
+                  <option value="semi-finished">Semi-Finished</option>
+                  <option value="raw">Raw</option>
+                  <option value="processed">Processed</option>
+                </select>
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  Semantic Code (New Format)
+                </label>
+                <input type="text" id="semanticCode" readonly value="FIN" style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; background: #f9fafb; color: #6b7280;">
+                <p style="margin: 6px 0 0 0; font-size: 12px; color: #6b7280; font-style: italic;">New format: Stage at end, item name included, no FAB prefix</p>
+              </div>
+              <div>
+                <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                  Status
+                </label>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; background: white;">
+                  <input type="checkbox" id="activeStatus" checked style="width: 18px; height: 18px; accent-color: #3b82f6;">
+                  <label for="activeStatus" style="margin: 0; font-size: 14px; color: #374151; cursor: pointer;">Active</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes Section -->
+          <div style="padding: 24px;">
+            <h3 style="margin: 0 0 20px 0; font-size: 18px; font-weight: 600; color: #1e293b; display: flex; align-items: center;">
+              <i class="fas fa-sticky-note" style="margin-right: 10px; color: #3b82f6; font-size: 16px;"></i>
+              Notes
+            </h3>
+            <div>
+              <textarea id="notes" rows="4" style="width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px; resize: vertical; transition: border-color 0.2s;" placeholder="Enter any additional notes, special handling instructions, or remarks..." onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'"></textarea>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div style="padding: 24px; background: #f9fafb; border-radius: 0 0 12px 12px; display: flex; justify-content: flex-end; gap: 12px;">
+            <button type="button" onclick="closeFabricItemModal()" style="padding: 12px 24px; border: 2px solid #d1d5db; background: white; color: #374151; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;">
+              Cancel
+            </button>
+            <button type="button" onclick="saveFabricItem()" style="padding: 12px 24px; border: none; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-save"></i>
+              Create Fabric Master
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>

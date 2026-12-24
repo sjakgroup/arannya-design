@@ -1,0 +1,57 @@
+.date-format-control {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: stretch;
+  vertical-align: middle;
+}
+
+.date-format-control > [data-date-format-display] {
+  min-width: 0;
+  padding-right: 38px !important;
+}
+
+.date-format-control > .date-format-picker {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.date-format-control > .date-format-picker:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.date-format-control > .date-format-picker:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 1px;
+}
+
+.date-format-control > .date-format-picker:disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.date-format-control > .date-format-native {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

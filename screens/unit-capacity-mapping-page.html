@@ -1,0 +1,169 @@
+<div class="content-section" id="unit-capacity-mapping-page" style="display: none;">
+      <!-- Page Header -->
+      <div class="page-header" style="margin-bottom: 24px;">
+        <h1 style="font-size: 24px; font-weight: 700; color: #1e293b; margin: 0;">Unit Capacity Mapping</h1>
+        <div class="breadcrumb" style="color: #64748b; font-size: 14px;">Home / Masters / Unit Capacity Mapping</div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <div>
+          <h2 style="font-size: 18px; font-weight: 600; color: #374151; margin: 0;">Manufacturing Units Management</h2>
+          <p style="color: #6b7280; font-size: 14px; margin: 4px 0 0 0;">Manage production units and factory capacity settings</p>
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <button id="exportUnitsExcelBtn" class="btn btn-secondary" style="background: #f8fafc; border: 1px solid #e2e8f0; color: #64748b; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 8px;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8fafc'">
+            <i class="fas fa-file-excel"></i> Export Excel
+          </button>
+          <button id="addUnitBtn" class="btn btn-primary" style="background: #3b82f6; border: 1px solid #3b82f6; color: white; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 8px;" onmouseover="this.style.background='#2563eb'" onmouseout="this.style.background='#3b82f6'">
+            <i class="fas fa-plus"></i> Add Unit
+          </button>
+        </div>
+      </div>
+
+      <!-- Units Main Container -->
+      <div id="unitsMainContainer" style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+        
+        <!-- Left Column - Form (Initially Hidden) -->
+        <div id="addUnitFormContainer" style="display: none; background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); border: 1px solid #e5e7eb;">
+          <!-- Form Header -->
+          <div style="border-bottom: 1px solid #e5e7eb; padding-bottom: 16px; margin-bottom: 24px;">
+            <h2 id="unitFormTitle" style="margin: 0; font-size: 20px; font-weight: 700; color: #1e293b;">Add New Manufacturing Unit</h2>
+            <p style="margin: 4px 0 0 0; color: #64748b; font-size: 14px;">Enter the floor, line, staff, and daily stitching capacity.</p>
+          </div>
+
+          <!-- Form Body -->
+          <form id="unitForm" onsubmit="saveUnit(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+            <!-- Left Column -->
+            <div>
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Factory Capacity Unit *</label>
+                <select id="factoryCapacityUnitId" required style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                  <option value="">Select a Factory Capacity Master unit</option>
+                </select>
+              </div>
+
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Floor Name *</label>
+                <input type="text" id="unitName" required maxlength="150" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;" placeholder="e.g., Main Floor">
+              </div>
+
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Line No *</label>
+                <input type="number" id="unitLines" required min="1" step="1" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;" placeholder="e.g., 2">
+              </div>
+
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Number of Machines *</label>
+                <input type="number" id="unitMachines" required min="1" step="1" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;" placeholder="e.g., 10">
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Supervisor Name</label>
+                <input type="text" id="unitSupervisorName" maxlength="150" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;" placeholder="Supervisor name">
+              </div>
+
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Floor Incharge Name</label>
+                <input type="text" id="unitFloorInchargeName" maxlength="150" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;" placeholder="Floor incharge name">
+              </div>
+
+              <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 6px;">Daily Stitching Capacity *</label>
+                <input type="number" id="dailyStitching" required min="0" step="1" style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;" placeholder="e.g., 2000">
+              </div>
+
+              <div style="margin-bottom: 20px;">
+                <label style="display: flex; align-items: center; font-size: 14px; font-weight: 500; color: #374151;">
+                  <input type="checkbox" id="unitStatus" checked style="margin-right: 8px;">
+                  Active Status
+                </label>
+              </div>
+            </div>
+          </form>
+
+          <!-- Form Actions -->
+          <div style="border-top: 1px solid #e5e7eb; padding-top: 16px; margin-top: 24px; display: flex; justify-content: flex-end; gap: 12px;">
+            <button type="button" onclick="closeUnitForm()" style="background: #f8fafc; border: 1px solid #e2e8f0; color: #64748b; cursor: pointer; font-size: 14px; padding: 10px 16px; border-radius: 8px;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8fafc'">
+              Cancel
+            </button>
+            <button id="saveUnitBtn" type="button" onclick="saveUnit(event)" style="background: #3b82f6; border: 1px solid #3b82f6; color: white; cursor: pointer; font-size: 14px; padding: 10px 16px; border-radius: 8px;" onmouseover="this.style.background='#2563eb'" onmouseout="this.style.background='#3b82f6'">
+              Create Unit
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column - Units Table (Always Visible) -->
+        <div id="unitsTableContainer">
+          <div class="card" style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); border: 1px solid #e5e7eb;">
+            <div style="margin-bottom: 16px;">
+              <h3 style="font-size: 16px; font-weight: 600; color: #374151; margin: 0;">Factory Capacity Matrix</h3>
+              <p style="color: #6b7280; font-size: 12px; margin: 6px 0 0;">Factory totals with the floors, lines, and machines configured under each factory.</p>
+            </div>
+            <div style="overflow-x: auto;">
+              <table id="factoryCapacityMatrix" style="width: 100%; border-collapse: collapse; min-width: 850px;">
+                <thead>
+                  <tr style="border-bottom: 2px solid #e5e7eb;">
+                    <th style="padding: 12px; text-align: left; color: #374151; font-size: 13px;">Factory Unit</th>
+                    <th style="padding: 12px; text-align: right; color: #374151; font-size: 13px;">Total Floors</th>
+                    <th style="padding: 12px; text-align: right; color: #374151; font-size: 13px;">Total Lines</th>
+                    <th style="padding: 12px; text-align: right; color: #374151; font-size: 13px;">Total Machines</th>
+                    <th style="padding: 12px; text-align: right; color: #374151; font-size: 13px;">Daily Output</th>
+                    <th style="padding: 12px; text-align: left; color: #374151; font-size: 13px;">Floor Breakdown</th>
+                  </tr>
+                </thead>
+                <tbody id="factoryCapacityMatrixBody">
+                  <tr><td colspan="6" style="padding: 24px; text-align: center; color: #6b7280;">Loading factory capacity...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Search and Filter -->
+          <div class="card" style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); border: 1px solid #e5e7eb;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+              <h3 style="font-size: 16px; font-weight: 600; color: #374151; margin: 0;">Search & Filter</h3>
+            </div>
+            <div style="display: flex; gap: 16px;">
+              <div style="flex: 1;">
+                <input type="text" id="unitSearchInput" placeholder="Search by name or unit code..." style="width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Units Table -->
+          <div class="card" style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); border: 1px solid #e5e7eb;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+              <h3 style="font-size: 16px; font-weight: 600; color: #374151; margin: 0;">
+                Manufacturing Units (<span id="unitsTableCount">0</span>)
+              </h3>
+              <p style="color: #6b7280; font-size: 12px; margin: 0;">Production units with capacity and line information</p>
+            </div>
+            
+            <div style="overflow-x: auto;">
+              <table id="unitsTable" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                  <tr style="border-bottom: 2px solid #e5e7eb;">
+                    <th style="padding: 12px; text-align: left; font-weight: 600; color: #374151; font-size: 14px;">Factory Capacity Unit</th>
+                    <th style="padding: 12px; text-align: left; font-weight: 600; color: #374151; font-size: 14px;">Floor Name</th>
+                    <th style="padding: 12px; text-align: left; font-weight: 600; color: #374151; font-size: 14px;">Line No</th>
+                    <th style="padding: 12px; text-align: left; font-weight: 600; color: #374151; font-size: 14px;">Number of Machines</th>
+                    <th style="padding: 12px; text-align: left; font-weight: 600; color: #374151; font-size: 14px;">Supervisor Name</th>
+                    <th style="padding: 12px; text-align: left; font-weight: 600; color: #374151; font-size: 14px;">Floor Incharge Name</th>
+                    <th style="padding: 12px; text-align: left; font-weight: 600; color: #374151; font-size: 14px;">Daily Stitching Capacity</th>
+                    <th style="padding: 12px; text-align: left; font-weight: 600; color: #374151; font-size: 14px;">Status</th>
+                    <th style="padding: 12px; text-align: left; font-weight: 600; color: #374151; font-size: 14px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Unit rows will be rendered here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

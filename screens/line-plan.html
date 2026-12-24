@@ -1,0 +1,609 @@
+<main class="three-t-dashboard ppa-page line-plan-page">
+  <div class="three-t-analytics-warning ppa-warning" data-ppa-warning role="status" hidden></div>
+
+  <section class="line-plan-workspace-card">
+    <header class="line-plan-workspace-header">
+      <div class="line-plan-workspace-title">
+        <h2>Line Performance &amp; Re-Plan Queue</h2>
+      </div>
+      <div class="line-plan-workspace-actions">
+        <nav class="ppa-overview-view-tabs line-plan-overview-tabs" role="tablist" aria-label="Line performance and re-plan views">
+          <button type="button" role="tab" id="lineplan-tab-matrix" aria-controls="lineplan-overview-matrix" aria-selected="true" data-ppa-overview-view="matrix">Line Performance</button>
+          <button type="button" role="tab" id="lineplan-tab-unallocated" aria-controls="lineplan-overview-unallocated" aria-selected="false" data-ppa-overview-view="unallocated" tabindex="-1">Unallocated Lines <span class="ppa-supply-count" data-ppa-unallocated-count>0</span></button>
+        </nav>
+        <div class="line-plan-workspace-filters">
+          <select data-ppa-floor-filter-select aria-label="Filter by floor"></select>
+          <input type="search" data-ppa-matrix-search placeholder="Search line or style..." aria-label="Search line or style">
+          <button type="button" class="line-plan-undo-button" data-ppa-line-undo disabled>
+            <i class="fas fa-rotate-left" aria-hidden="true"></i>
+            <span>Undo</span>
+            <span data-ppa-undo-count>(0)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="lp-working-toolbar" aria-label="Working-day and cascade settings">
+      <label><input type="checkbox" data-lp-toolbar-sundays> <span>Include Sundays</span></label>
+      <button type="button" class="lp-btn" data-lp-toolbar-sunday-all>Apply Sunday Default to Visible Lines</button>
+      <label><input type="checkbox" data-lp-toolbar-holidays> <span>Include configured holidays</span></label>
+      <label><input type="checkbox" data-lp-toolbar-cascade checked> <span>Auto-cascade subsequent styles on line (respecting PCD)</span></label>
+      <button type="button" class="lp-btn" data-lp-manage-holidays>Manage unit holidays</button>
+      <small data-lp-holiday-status aria-live="polite"></small>
+    </section>
+
+    <div id="lineplan-overview-matrix" class="line-plan-matrix-panel" role="tabpanel" aria-labelledby="lineplan-tab-matrix" data-ppa-overview-panel="matrix">
+      <nav class="line-plan-detail-tabs" role="tablist" aria-label="Schedule and selected booking details">
+        <button type="button" id="lineplan-matrix-tab-schedule" role="tab" aria-controls="lineplan-matrix-panel-schedule" aria-selected="true" data-ppa-matrix-view="schedule">Monthly Schedule Bar</button>
+        <button type="button" id="lineplan-matrix-tab-detail" role="tab" aria-controls="lineplan-matrix-panel-detail" aria-selected="false" data-ppa-matrix-view="detail" tabindex="-1">Date &amp; Floor Inspector</button>
+      </nav>
+
+      <section id="lineplan-matrix-panel-schedule" class="line-plan-matrix-subpanel" role="tabpanel" aria-labelledby="lineplan-matrix-tab-schedule" data-ppa-matrix-panel="schedule">
+        <section class="line-plan-kpi-strip" aria-label="Line plan summary">
+          <article class="line-plan-kpi">
+            <span>Busy · Free Lines</span>
+            <strong data-ppa-kpi-lines>—</strong>
+          </article>
+          <article class="line-plan-kpi">
+            <span>Booked Quantity</span>
+            <strong data-ppa-kpi-quantity>—</strong>
+          </article>
+          <article class="line-plan-kpi">
+            <span>Active Bookings</span>
+            <strong data-ppa-kpi-bookings>—</strong>
+          </article>
+          <article class="line-plan-kpi">
+            <span>Unallocated Queue</span>
+            <strong data-ppa-kpi-queue>—</strong>
+          </article>
+        </section>
+
+        <section class="ppa-clean-card line-plan-monthly-board">
+          <header class="ppa-clean-card-head line-plan-board-head">
+            <div class="line-plan-board-heading">
+              <h3>Monthly Schedule Bar</h3>
+              <p data-ppa-matrix-range></p>
+              <div class="line-plan-schedule-legend" aria-label="Booking bar color legend">
+                <span><i class="line-plan-legend-swatch line-plan-legend-swatch--standard" aria-hidden="true"></i>8h Standard</span>
+                <span><i class="line-plan-legend-swatch line-plan-legend-swatch--extended" aria-hidden="true"></i>10h Shift</span>
+                <span><i class="line-plan-legend-swatch line-plan-legend-swatch--overtime" aria-hidden="true"></i>12h OT</span>
+                <span><i class="line-plan-legend-sun" aria-hidden="true"></i>Sun Working</span>
+              </div>
+            </div>
+            <div class="line-plan-board-controls">
+              <div class="ppa-clean-month">
+                <button type="button" data-ppa-matrix-month-step="-1" aria-label="Previous month">◀</button>
+                <select data-ppa-matrix-month-select aria-label="Schedule month"></select>
+                <button type="button" data-ppa-matrix-month-step="1" aria-label="Next month">▶</button>
+              </div>
+              <div class="ppa-clean-dates">
+                <label>From <input type="date" data-ppa-matrix-from aria-label="Schedule from date"></label>
+                <label>To <input type="date" data-ppa-matrix-to aria-label="Schedule to date"></label>
+                <button type="button" class="ppa-clean-apply" data-ppa-matrix-apply>Apply</button>
+                <button type="button" class="ppa-clean-reset" data-ppa-matrix-reset>Reset</button>
+              </div>
+              <select data-ppa-matrix-status aria-label="Filter lines by status">
+                <option value="all">All statuses</option>
+                <option value="occupied">Occupied</option>
+                <option value="free">Free</option>
+                <option value="unmapped">Unmapped</option>
+              </select>
+              <select data-ppa-matrix-page-size aria-label="Lines per page">
+                <option value="15">15 lines</option>
+                <option value="25" selected>25 lines</option>
+                <option value="50">50 lines</option>
+                <option value="all">All lines</option>
+              </select>
+              <div class="line-plan-matrix-pager" aria-label="Schedule rows">
+                <span data-ppa-matrix-page-status></span>
+                <button type="button" data-ppa-matrix-page-step="-1" aria-label="Previous schedule lines">Previous</button>
+                <button type="button" data-ppa-matrix-page-step="1" aria-label="Next schedule lines">Next</button>
+              </div>
+            </div>
+          </header>
+          <div class="ppa-clean-scroll line-plan-schedule-scroll" tabindex="0" role="region" aria-label="Monthly schedule days and line bookings">
+            <table class="ppa-clean-table ppa-gantt-table">
+              <thead data-ppa-matrix-head></thead>
+              <tbody data-ppa-matrix-rows>
+                <tr><td class="ppa-matrix-empty">Loading production schedule...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="line-plan-day-output-tooltip" data-ppa-day-output-tooltip role="tooltip" hidden></div>
+          <dialog class="line-plan-day-details-dialog" data-ppa-day-details-dialog aria-label="Line schedule and cost details"></dialog>
+        </section>
+
+        <details class="line-plan-mis-card" data-ppa-mis-panel hidden>
+          <summary>
+            <span>Workbook MIS Report · Read-only</span>
+            <small>Import an .xlsx workbook to preview its source data without changing live plans.</small>
+          </summary>
+          <div class="line-plan-mis-content">
+            <div class="line-plan-mis-toolbar">
+              <label class="line-plan-mis-upload">
+                <span>Choose MIS workbook</span>
+                <input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-ppa-mis-file>
+              </label>
+              <label class="line-plan-mis-sheet-label">
+                <span>Division / sheet</span>
+                <select data-ppa-mis-sheet disabled aria-label="Select workbook sheet">
+                  <option value="">Upload a workbook</option>
+                </select>
+              </label>
+              <span class="line-plan-mis-file-name" data-ppa-mis-file-name>No workbook loaded</span>
+              <button type="button" class="line-plan-report-button" data-ppa-mis-clear disabled>Clear workbook</button>
+            </div>
+            <p class="line-plan-mis-status" data-ppa-mis-status role="status" aria-live="polite">The workbook is parsed in this browser session only.</p>
+            <div class="line-plan-mis-warning" data-ppa-mis-warning role="status" aria-live="polite" hidden></div>
+            <div class="line-plan-mis-summary" data-ppa-mis-summary-cards hidden></div>
+            <section class="line-plan-mis-data" data-ppa-mis-data hidden>
+              <header class="line-plan-mis-data-head">
+                <div>
+                  <h4 data-ppa-mis-sheet-title></h4>
+                  <p data-ppa-mis-range-label></p>
+                </div>
+                <div class="line-plan-mis-date-controls">
+                  <label>Month <input type="month" value="2026-11" data-ppa-mis-month></label>
+                  <label>From <input type="date" value="2026-11-01" data-ppa-mis-from></label>
+                  <label>To <input type="date" value="2026-11-30" data-ppa-mis-to></label>
+                  <button type="button" class="line-plan-report-button" data-ppa-mis-apply>Apply</button>
+                  <button type="button" class="line-plan-report-button" data-ppa-mis-reset>Reset month</button>
+                  <button type="button" class="line-plan-report-button" data-ppa-mis-export disabled>Date-Wise CSV</button>
+                  <button type="button" class="line-plan-report-button line-plan-report-button--primary" data-ppa-mis-print disabled>Print A3 Status Report</button>
+                </div>
+              </header>
+              <p class="line-plan-mis-empty" data-ppa-mis-empty hidden></p>
+              <div class="line-plan-datewise-scroll line-plan-mis-scroll" data-ppa-mis-matrix-wrap tabindex="0" role="region" aria-label="Imported MIS railway track date-wise matrix">
+                <table class="line-plan-track-table line-plan-mis-track-table">
+                  <thead data-ppa-mis-head></thead>
+                  <tbody data-ppa-mis-rows></tbody>
+                  <tfoot data-ppa-mis-total></tfoot>
+                </table>
+              </div>
+              <div class="line-plan-mis-legend" aria-label="Imported MIS matrix legend">
+                <span><i class="line-plan-mis-swatch line-plan-mis-swatch--ramp" aria-hidden="true"></i>Ramp-up · &lt;40% Eff</span>
+                <span><i class="line-plan-mis-swatch line-plan-mis-swatch--steady" aria-hidden="true"></i>Developing · 40–59.9% Eff</span>
+                <span><i class="line-plan-mis-swatch line-plan-mis-swatch--peak" aria-hidden="true"></i>Peak · ≥60% Eff</span>
+                <span><i class="line-plan-legend-sun" aria-hidden="true"></i>Sunday working</span>
+              </div>
+            </section>
+          </div>
+        </details>
+
+        <details class="line-plan-busy-details" hidden>
+          <summary>Line Busy Dates &amp; Output <span data-ppa-line-summary-count>0 Lines</span></summary>
+          <div class="ppa-clean-scroll">
+            <table class="ppa-clean-table line-plan-compact-table">
+              <thead>
+                <tr>
+                  <th>Line</th>
+                  <th>Style</th>
+                  <th>Busy Period</th>
+                  <th>Daily Output (Day 1 → Peak)</th>
+                  <th class="ppa-clean-num">Total Output</th>
+                </tr>
+              </thead>
+              <tbody data-ppa-line-summary-rows>
+                <tr><td colspan="5" class="ppa-matrix-empty">Loading production schedule...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="ppa-unmapped-warning" data-ppa-unmapped-warning hidden></div>
+      </section>
+
+      <section id="lineplan-matrix-panel-detail" class="line-plan-matrix-subpanel" role="tabpanel" aria-labelledby="lineplan-matrix-tab-detail" data-ppa-matrix-panel="detail" hidden>
+        <section class="ppa-clean-card ppa-clean-detail line-plan-detail-card">
+          <div class="ppa-clean-detail-head">
+            <div>
+              <h3 data-ppa-detail-title>Select a booking</h3>
+              <p data-ppa-detail-sub>Select a line or booking in Monthly Schedule to inspect and edit hours for each production day.</p>
+            </div>
+            <div class="ppa-clean-detail-actions">
+              <div class="ppa-clean-detail-total" data-ppa-detail-total></div>
+              <div class="ppa-clean-detail-controls" data-ppa-detail-controls hidden></div>
+            </div>
+          </div>
+          <section class="line-plan-cot-summary" data-ppa-cot-summary aria-label="Planned run cost of time" hidden></section>
+          <div class="ppa-clean-day-grid" data-ppa-day-grid></div>
+          <section class="ppa-learning-curve-panel" data-ppa-detail-curve hidden>
+            <div class="ppa-learning-curve-heading">
+              <div>
+                <h3>Line Ramp-Up / Learning Curve</h3>
+                <p>Daily sewing output and efficiency through the planned sewing end date.</p>
+              </div>
+              <span class="ppa-learning-curve-peak" data-ppa-learning-curve-peak hidden></span>
+            </div>
+            <p class="ppa-learning-curve-message" data-ppa-learning-curve-message></p>
+            <div class="ppa-learning-curve-chart">
+              <canvas data-ppa-learning-curve-chart aria-label="Style daily sewing output and efficiency learning curve"></canvas>
+            </div>
+          </section>
+        </section>
+      </section>
+    </div>
+
+    <section id="lineplan-overview-unallocated" class="ppa-unallocated-panel line-plan-unallocated-panel" role="tabpanel" aria-labelledby="lineplan-tab-unallocated" data-ppa-overview-panel="unallocated" hidden>
+      <header class="ppa-unallocated-heading">
+        <div>
+          <span>REPLAN QUEUE</span>
+          <h2>Unallocated Lines</h2>
+          <p>Previously planned allocations removed from lines, with their prior dates and unallocation details.</p>
+        </div>
+        <span class="ppa-unallocated-badge"><span data-ppa-unallocated-count>0</span> entries</span>
+      </header>
+      <div class="ppa-unallocated-list" data-ppa-unallocated-list aria-live="polite">
+        <p class="ppa-unallocated-empty">Loading unallocated lines...</p>
+      </div>
+      <details class="line-plan-planner-details">
+        <summary>Smart Planner &amp; Queue · Fresh Plan Pool · Manpower Sync</summary>
+        <section class="ppa-clean-card lp-planner-card" aria-label="Smart line planner">
+          <header class="ppa-clean-card-head">
+            <h3>Smart Planner &amp; Queue</h3>
+            <span>Drag styles onto lines · gap-fill · hold &amp; replan</span>
+          </header>
+          <div data-line-planner-panel>
+            <p class="ppa-matrix-empty">Loading planner…</p>
+          </div>
+        </section>
+      </details>
+    </section>
+  </section>
+
+      <dialog class="lp-shift-dialog lp-selective-unallocate-dialog" data-lp-unallocate-dialog aria-labelledby="lp-unallocate-title">
+        <div class="lp-shift-card">
+          <header class="lp-shift-header">
+            <div>
+              <span>LINE PLAN · SELECTIVE UNALLOCATE</span>
+              <h3 id="lp-unallocate-title">Select Styles to Unallocate</h3>
+            </div>
+            <button type="button" class="lp-shift-close" data-lp-unallocate-close aria-label="Close selective unallocate dialog">×</button>
+          </header>
+          <p class="lp-dialog-msg" data-lp-unallocate-line-label></p>
+          <div class="lp-selective-list" data-lp-unallocate-list></div>
+          <p class="lp-shift-error" data-lp-unallocate-error role="alert" hidden></p>
+          <footer class="lp-dialog-actions">
+            <button type="button" class="lp-btn" data-lp-unallocate-cancel>Cancel</button>
+            <button type="button" class="lp-btn lp-btn--dark" data-lp-unallocate-confirm disabled>Unallocate Selected</button>
+          </footer>
+        </div>
+      </dialog>
+
+      <dialog class="lp-shift-dialog lp-push-dialog" data-lp-push-dialog aria-labelledby="lp-push-title">
+        <div class="lp-shift-card">
+          <header class="lp-shift-header">
+            <div>
+              <span>UNALLOCATED QUEUE · RE-SCHEDULE</span>
+              <h3 id="lp-push-title">Push to Line</h3>
+            </div>
+            <button type="button" class="lp-shift-close" data-lp-push-close aria-label="Close re-schedule dialog">×</button>
+          </header>
+          <p class="lp-push-intro">Review the destination, quantity, and production ramp before confirming this re-allocation.</p>
+          <p class="lp-push-item-summary" data-lp-push-style></p>
+          <div class="lp-shift-fields">
+            <div class="lp-push-line-mode" role="group" aria-label="Choose whether to reuse the previous line">
+              <button type="button" data-lp-push-mode="same" aria-pressed="false">Same Line</button>
+              <button type="button" data-lp-push-mode="different" aria-pressed="false">Different Line</button>
+            </div>
+            <label><span>TARGET LINE</span><select data-lp-push-line required></select></label>
+            <p class="lp-push-line-status" data-lp-push-line-status role="status" aria-live="polite"></p>
+            <label><span>START DATE</span><input type="date" data-lp-push-start required></label>
+            <label>
+              <span>END DATE · CALCULATED</span>
+              <input type="date" data-lp-push-end readonly>
+              <small class="lp-schedule-breakdown" data-lp-push-breakdown aria-live="polite"></small>
+            </label>
+            <label><span>QUANTITY TO PUSH (PCS)</span><input type="number" min="1" step="1" data-lp-push-quantity aria-describedby="lp-push-preview lp-push-error" required></label>
+            <label><span>PEAK DAILY OUTPUT (PCS)</span><input type="number" min="1" step="1" data-lp-push-peak required></label>
+            <label><span>HOURS / DAY</span><select data-lp-push-hours required></select></label>
+            <section class="lp-working-overrides" aria-label="Working-day and line cascade options">
+              <label><input type="checkbox" data-lp-push-sundays> <span>Include Sundays</span></label>
+              <label><input type="checkbox" data-lp-push-holidays> <span>Include configured holidays</span></label>
+              <label><input type="checkbox" data-lp-push-cascade checked> <span>Auto-cascade subsequent styles on line (respecting PCD)</span></label>
+            </section>
+            <section class="lp-push-ramp-settings" aria-label="Output schedule mode">
+              <span class="lp-push-ramp-title">OUTPUT SCHEDULE MODE</span>
+              <div class="lp-push-ramp-mode" role="group" aria-label="Choose output schedule mode">
+                <button type="button" data-lp-push-ramp-mode="previous" aria-pressed="false">Previous Plan Learning Curve</button>
+                <button type="button" data-lp-push-ramp-mode="peak" aria-pressed="false">Start from Peak Output</button>
+                <button type="button" data-lp-push-ramp-mode="custom" aria-pressed="false">Custom / Manual Ramp</button>
+              </div>
+              <p class="lp-push-ramp-message" data-lp-push-ramp-message></p>
+            </section>
+            <div class="lp-push-custom-ramp" data-lp-push-custom-ramp hidden>
+              <label><span>DAY 1 OUTPUT (PCS)</span><input type="number" min="1" step="1" data-lp-push-day-one></label>
+              <label><span>DAY 2 OUTPUT (PCS)</span><input type="number" min="1" step="1" data-lp-push-day-two></label>
+              <label><span>DAY 3 OUTPUT (PCS)</span><input type="number" min="1" step="1" data-lp-push-day-three></label>
+              <label class="lp-push-ramp-peak-copy"><span>DAY 4+ OUTPUT</span><input type="text" value="Peak Daily Output" readonly></label>
+            </div>
+          </div>
+          <section class="lp-push-live-preview" aria-label="Schedule estimate">
+            <p id="lp-push-preview" class="lp-dialog-msg" data-lp-push-preview aria-live="polite"></p>
+            <div class="lp-push-output-strip" data-lp-push-output-strip aria-label="Day-by-day output preview" aria-live="polite"></div>
+          </section>
+          <p id="lp-push-error" class="lp-shift-error" data-lp-push-error role="alert" hidden></p>
+          <footer class="lp-dialog-actions">
+            <button type="button" class="lp-btn" data-lp-push-cancel>Cancel</button>
+            <button type="button" class="lp-btn lp-btn--dark" data-lp-push-confirm>Confirm Re-Allocation</button>
+          </footer>
+        </div>
+      </dialog>
+
+      <dialog class="ppa-ppc-decision-dialog ppc-decision-modal" data-ppa-ppc-dialog aria-labelledby="lineplan-ppc-dialog-title">
+        <header>
+          <div>
+            <span data-ppa-ppc-dialog-badge></span>
+            <h3 id="lineplan-ppc-dialog-title" data-ppa-ppc-dialog-title>PPC Decision</h3>
+          </div>
+          <button type="button" data-ppa-ppc-close aria-label="Close PPC decision dialog">×</button>
+        </header>
+        <dl class="ppa-ppc-dialog-details">
+          <div><dt>Style Name</dt><dd data-ppa-ppc-style>—</dd></div>
+          <div><dt>Line &amp; Floor</dt><dd data-ppa-ppc-line>—</dd></div>
+          <div><dt>Shortage / Partial Reason</dt><dd data-ppa-ppc-reason>—</dd></div>
+        </dl>
+        <p class="ppa-ppc-dialog-guidance" data-ppa-ppc-guidance></p>
+        <section class="ppa-midrun-hold-form" data-ppa-midrun-form hidden>
+          <h4>Freeze sewn quantity and return the balance to Unallocated</h4>
+          <div class="ppa-midrun-hold-fields">
+            <label>
+              <span>Sewn / Frozen Qty (pcs)</span>
+              <input type="number" min="0" step="1" data-ppa-produced-quantity required>
+            </label>
+            <label>
+              <span>Hold Date (Line Free From)</span>
+              <input type="date" data-ppa-hold-date required>
+            </label>
+          </div>
+          <p>Balance Qty (To Plan Now): <strong data-ppa-hold-balance>—</strong> pcs</p>
+        </section>
+        <footer>
+          <button type="button" data-ppa-ppc-close>Cancel</button>
+          <button type="button" data-ppa-ppc-action="keep-running" hidden>Keep Running</button>
+          <button type="button" data-ppa-ppc-action="deallocate" hidden>Approve &amp; Deallocate Line</button>
+          <button type="button" data-ppa-ppc-action="hold-midrun" hidden>Hold &amp; Return Balance to Unallocated</button>
+        </footer>
+      </dialog>
+
+      <dialog class="ppa-ppc-decision-dialog ppa-resume-style-dialog" data-ppa-resume-dialog aria-labelledby="lineplan-resume-title">
+        <header>
+          <div>
+            <span>FABRIC READY TO RESUME</span>
+            <h3 id="lineplan-resume-title">Resume Style on a Free Line</h3>
+          </div>
+          <button type="button" data-ppa-resume-close aria-label="Close resume style dialog">×</button>
+        </header>
+        <div class="ppa-resume-original-reference">
+          <strong>Originally Held From:</strong>
+          <span data-ppa-resume-origin>—</span>
+        </div>
+        <label class="ppa-resume-field">
+          <span>Target Line &amp; Floor</span>
+          <select data-ppa-resume-target required>
+            <option value="">Loading configured lines…</option>
+          </select>
+        </label>
+        <div class="ppa-midrun-hold-fields ppa-resume-dates">
+          <label>
+            <span>Restart Date (Stitching Start Date)</span>
+            <input type="date" data-ppa-resume-start required>
+          </label>
+          <label>
+            <span>End Date</span>
+            <input type="date" data-ppa-resume-end required>
+          </label>
+        </div>
+        <p class="ppa-resume-error" data-ppa-resume-error role="alert" hidden></p>
+        <footer>
+          <button type="button" data-ppa-resume-close>Cancel</button>
+          <button type="button" data-ppa-resume-confirm>Resume Style</button>
+        </footer>
+      </dialog>
+
+    <dialog class="lp-shift-dialog" data-lp-shift-dialog aria-labelledby="lp-shift-title">
+      <div class="lp-shift-card">
+        <header class="lp-shift-header">
+          <div>
+            <span>LINE PLAN · RESCHEDULE</span>
+            <h3 id="lp-shift-title">Shift &amp; Split Planner</h3>
+          </div>
+          <button type="button" class="lp-shift-close" data-lp-shift-close aria-label="Close shift planner">×</button>
+        </header>
+        <div class="lp-shift-source-summary">
+          <div><span>STYLE / COLOR</span><strong data-lp-shift-style>—</strong></div>
+          <div><span>SOURCE LINE</span><strong data-lp-shift-source-line>—</strong></div>
+          <div><span>AVAILABLE QTY</span><strong data-lp-shift-source-qty>—</strong></div>
+          <div><span>CURRENT DATES</span><strong data-lp-shift-current-dates>—</strong></div>
+        </div>
+        <section class="lp-working-overrides" aria-label="Working-day and line cascade options">
+          <label><input type="checkbox" data-lp-shift-sundays> <span>Include Sundays</span></label>
+          <label><input type="checkbox" data-lp-shift-holidays> <span>Include configured holidays</span></label>
+          <label><input type="checkbox" data-lp-shift-cascade checked> <span>Auto-cascade subsequent styles on line (respecting PCD)</span></label>
+        </section>
+        <p class="lp-shift-error" data-lp-shift-error role="alert" hidden></p>
+        <div class="lp-shift-modes" role="tablist" aria-label="Shift mode">
+          <button type="button" data-lp-shift-mode="partial" aria-pressed="true">Partial Shift</button>
+          <button type="button" data-lp-shift-mode="multi" aria-pressed="false">Multi-Line Split</button>
+        </div>
+        <p class="lp-shift-total" data-lp-shift-line-replacement hidden>Line-only move: replaces the dragged line assignment and keeps the allocation quantity and shared schedule unchanged. Choose another line on the same factory and floor.</p>
+        <section class="lp-shift-section" data-lp-shift-partial>
+          <div class="lp-shift-fields lp-shift-quantity">
+            <label>
+              <span>SHIFT QTY (PCS)</span>
+              <input type="number" min="1" step="1" data-lp-shift-quantity>
+            </label>
+            <button type="button" class="lp-btn lp-btn--dark" data-lp-free-line>Free Entire Line</button>
+          </div>
+          <div data-lp-shift-single-leg></div>
+        </section>
+        <section class="lp-shift-section" data-lp-shift-multi hidden>
+          <div class="lp-shift-multi-heading">
+            <div>
+              <strong>Destination lines</strong>
+              <span>Each leg gets its own quantity, dates, and daily output.</span>
+            </div>
+            <button type="button" class="lp-btn" data-lp-add-leg>Add target line</button>
+          </div>
+          <div data-lp-shift-multi-legs></div>
+        </section>
+        <section class="lp-shift-remaining" data-lp-shift-remaining hidden>
+          <header>
+            <strong>Remaining Qty · Existing Source Line</strong>
+            <span data-lp-shift-remaining-qty>—</span>
+          </header>
+          <label class="lp-per-leg-sunday"><span>WORKING DAYS</span><span><input type="checkbox" data-lp-source-sundays> Include Sundays</span></label>
+          <label class="lp-per-leg-hours"><span>HOURS / DAY</span><select data-lp-source-hours required></select></label>
+          <div class="lp-shift-fields">
+            <label><span>START DATE</span><input type="date" data-lp-source-start></label>
+            <label>
+              <span>END DATE · CALCULATED</span>
+              <input type="date" data-lp-source-end readonly>
+              <small class="lp-schedule-breakdown" data-lp-source-breakdown aria-live="polite"></small>
+            </label>
+            <label><span>DAILY OUTPUT</span><input type="number" min="1" step="1" data-lp-source-output></label>
+          </div>
+          <section class="lp-shift-ramp-settings" data-lp-shift-ramp-control aria-label="Remaining source line output schedule mode">
+            <span class="lp-shift-ramp-title">OUTPUT SCHEDULE MODE · EXISTING SOURCE LINE</span>
+            <div class="lp-shift-ramp-mode" role="group" aria-label="Choose source line output schedule mode">
+              <button type="button" data-lp-shift-ramp-mode="previous" aria-pressed="false">Previous Plan Learning Curve</button>
+              <button type="button" data-lp-shift-ramp-mode="peak" aria-pressed="false">Start from Peak Output</button>
+              <button type="button" data-lp-shift-ramp-mode="custom" aria-pressed="false">Custom / Manual Ramp</button>
+            </div>
+            <p class="lp-shift-ramp-message" data-lp-shift-ramp-message></p>
+            <div class="lp-shift-custom-ramp" data-lp-shift-custom-ramp hidden>
+              <label><span>DAY 1 OUTPUT (PCS/DAY)</span><input type="number" min="1" step="1" data-lp-shift-ramp-day-one></label>
+              <label><span>DAY 2 OUTPUT (PCS/DAY)</span><input type="number" min="1" step="1" data-lp-shift-ramp-day-two></label>
+              <label><span>DAY 3 OUTPUT (PCS/DAY)</span><input type="number" min="1" step="1" data-lp-shift-ramp-day-three></label>
+              <label><span>DAY 4+ OUTPUT</span><input type="text" value="Peak Daily Output" readonly></label>
+            </div>
+          </section>
+        </section>
+        <p class="lp-shift-total" data-lp-shift-total aria-live="polite"></p>
+        <ul class="lp-dialog-conflicts" data-lp-shift-warnings aria-live="polite"></ul>
+        <footer class="lp-dialog-actions">
+          <button type="button" class="lp-btn" data-lp-shift-cancel>Cancel</button>
+          <button type="button" class="lp-btn lp-btn--dark" data-lp-shift-confirm>Confirm Shift</button>
+        </footer>
+        <template data-lp-shift-leg-template>
+          <fieldset class="lp-shift-leg" data-lp-shift-leg>
+            <legend>Target leg <span data-lp-leg-number></span></legend>
+            <div class="lp-shift-fields">
+              <label><span>TARGET LINE</span><select data-lp-leg-line required></select></label>
+              <label class="lp-per-leg-sunday"><span>WORKING DAYS</span><span><input type="checkbox" data-lp-leg-sundays> Include Sundays</span></label>
+              <label class="lp-per-leg-hours"><span>HOURS / DAY</span><select data-lp-leg-hours required></select></label>
+              <label data-lp-leg-quantity-wrap><span>QTY (PCS)</span><input type="number" min="0" step="1" data-lp-leg-quantity></label>
+              <label><span>START DATE</span><input type="date" data-lp-leg-start required></label>
+              <label>
+                <span>END DATE · CALCULATED</span>
+                <input type="date" data-lp-leg-end readonly>
+                <small class="lp-schedule-breakdown" data-lp-leg-breakdown aria-live="polite"></small>
+              </label>
+              <label><span>DAILY OUTPUT</span><input type="number" min="1" step="1" data-lp-leg-output required></label>
+              <button type="button" class="lp-btn lp-btn--small" data-lp-remove-leg>Remove</button>
+            </div>
+            <section class="lp-shift-ramp-settings" data-lp-shift-ramp-control aria-label="Target leg output schedule mode">
+              <span class="lp-shift-ramp-title">OUTPUT SCHEDULE MODE</span>
+              <div class="lp-shift-ramp-mode" role="group" aria-label="Choose target leg output schedule mode">
+                <button type="button" data-lp-shift-ramp-mode="previous" aria-pressed="false">Previous Plan Learning Curve</button>
+                <button type="button" data-lp-shift-ramp-mode="peak" aria-pressed="false">Start from Peak Output</button>
+                <button type="button" data-lp-shift-ramp-mode="custom" aria-pressed="false">Custom / Manual Ramp</button>
+              </div>
+              <p class="lp-shift-ramp-message" data-lp-shift-ramp-message></p>
+              <div class="lp-shift-custom-ramp" data-lp-shift-custom-ramp hidden>
+                <label><span>DAY 1 OUTPUT (PCS/DAY)</span><input type="number" min="1" step="1" data-lp-shift-ramp-day-one></label>
+                <label><span>DAY 2 OUTPUT (PCS/DAY)</span><input type="number" min="1" step="1" data-lp-shift-ramp-day-two></label>
+                <label><span>DAY 3 OUTPUT (PCS/DAY)</span><input type="number" min="1" step="1" data-lp-shift-ramp-day-three></label>
+                <label><span>DAY 4+ OUTPUT</span><input type="text" value="Peak Daily Output" readonly></label>
+              </div>
+            </section>
+          </fieldset>
+        </template>
+      </div>
+    </dialog>
+
+
+    <!-- Smart Planner Hold dialog -->
+    <dialog class="lp-conflict-dialog" data-lp-hold-dialog aria-labelledby="lp-hold-title">
+      <div class="lp-dialog-card">
+        <h3 id="lp-hold-title">Hold Running Booking</h3>
+        <p class="lp-dialog-msg" data-lp-hold-summary>Work up to the hold date stays on the line. The balance quantity moves to the Hold &amp; Replan Queue.</p>
+        <div class="lp-hold-fields">
+          <label>
+            <span>Produced / Frozen Qty (pcs)</span>
+            <input type="number" min="0" step="1" data-lp-hold-produced required>
+          </label>
+          <label>
+            <span>Hold Date (line free from)</span>
+            <input type="date" data-lp-hold-date required>
+          </label>
+          <label>
+            <span>Reason</span>
+            <select data-lp-hold-reason>
+              <option value="fabric">Fabric delay</option>
+              <option value="trims">Trims shortage</option>
+              <option value="machine">Machine breakdown</option>
+              <option value="quality">Quality issue</option>
+              <option value="manpower">Manpower shortage</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+        </div>
+        <p class="lp-dialog-msg" data-lp-hold-balance></p>
+        <div class="lp-dialog-actions">
+          <button type="button" class="lp-btn" data-lp-hold-cancel>Cancel</button>
+          <button type="button" class="lp-btn lp-btn--dark" data-lp-hold-confirm>Hold &amp; Queue Balance</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="lp-holiday-dialog" data-lp-holiday-dialog aria-labelledby="lp-holiday-title">
+      <div class="lp-holiday-card">
+        <header class="lp-holiday-header">
+          <div>
+            <span>UNIT CALENDAR</span>
+            <h3 id="lp-holiday-title">Holiday Working Overrides</h3>
+          </div>
+          <button type="button" data-lp-holiday-close aria-label="Close holiday calendar">×</button>
+        </header>
+        <p>Configured dates are off-days by default. Turn on “Include configured holidays” in the toolbar or schedule modal to count them as working days.</p>
+        <form data-lp-holiday-form>
+          <label><span>HOLIDAY DATE</span><input type="date" data-lp-holiday-date required></label>
+          <label><span>NAME</span><input type="text" maxlength="120" data-lp-holiday-name placeholder="Holiday name" required></label>
+          <button type="submit" class="lp-btn lp-btn--dark" data-lp-holiday-add>Add holiday</button>
+        </form>
+        <p data-lp-holiday-error role="alert" hidden></p>
+        <ul data-lp-holiday-list aria-live="polite"></ul>
+      </div>
+    </dialog>
+
+    <dialog class="ppa-line-dialog" data-ppa-lines-dialog aria-labelledby="lineplan-line-dialog-title">
+      <div class="ppa-line-dialog-header">
+        <div class="ppa-line-dialog-heading">
+          <span class="ppa-line-dialog-icon" data-ppa-dialog-icon><i class="fas fa-industry" aria-hidden="true"></i></span>
+          <div>
+            <h3 id="lineplan-line-dialog-title" data-ppa-dialog-title>Line Overview</h3>
+            <p data-ppa-dialog-description></p>
+          </div>
+        </div>
+        <button type="button" class="ppa-line-dialog-close" data-ppa-close-lines aria-label="Close line details"><i class="fas fa-times" aria-hidden="true"></i></button>
+      </div>
+      <nav class="ppa-line-dialog-tabs" aria-label="Line status">
+        <button type="button" data-ppa-dialog-tab="occupied">Active (<span data-ppa-dialog-active-count>0</span>)</button>
+        <button type="button" data-ppa-dialog-tab="free">Free (<span data-ppa-dialog-free-count>0</span>)</button>
+      </nav>
+      <div class="ppa-line-dialog-export" aria-label="Export line details">
+        <button type="button" data-ppa-export="excel"><i class="fas fa-file-excel" aria-hidden="true"></i> Excel</button>
+        <button type="button" data-ppa-export="pdf"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF</button>
+      </div>
+      <div class="ppa-line-dialog-table-wrap">
+        <table class="ppa-line-dialog-table">
+          <thead><tr><th>Floor</th><th>Line</th><th>Allocated</th><th>Manpower (T/C/H/P)</th><th>Start Date</th><th>End Date</th><th class="ppa-number">Line Cost</th></tr></thead>
+          <tbody data-ppa-dialog-rows></tbody>
+        </table>
+      </div>
+      <div class="ppa-line-dialog-footer">
+        <button type="button" data-ppa-close-lines>Close Window</button>
+      </div>
+    </dialog>
+</main>

@@ -1,0 +1,469 @@
+<div class="content-section documentation-shipping-page" id="documentation-shipping-section" style="display: none;">
+  <div class="shipping-page-inner">
+    <div id="shippingOverview">
+    <header class="shipping-page-header">
+      <div class="shipping-page-heading">
+        <span class="shipping-eyebrow">EXPORT OPERATIONS</span>
+        <h1>Documentation Shipping</h1>
+        <p>Manage invoices, shipment documents, and delivery status.</p>
+      </div>
+      <div class="shipping-header-actions">
+        <div class="shipping-mode-toggle" role="group" aria-label="View mode">
+          <button type="button" class="shipping-mode-btn is-active" data-mode="live">Live Screen</button>
+          <button type="button" class="shipping-mode-btn" data-mode="preview">Preview</button>
+        </div>
+        <button type="button" class="shipping-secondary-button" id="exportRegisterBtn">
+          <i class="fas fa-file-export" aria-hidden="true"></i>
+          <span>Export Register</span>
+        </button>
+        <button type="button" class="shipping-primary-button" onclick="createNewShipping()">
+          <i class="fas fa-plus" aria-hidden="true"></i>
+          <span>New Invoice</span>
+        </button>
+      </div>
+      <div class="shipping-toolbar">
+        <label class="shipping-search" for="shipmentSearch">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <input id="shipmentSearch" type="search" placeholder="Search shipments, invoices, buyers..." autocomplete="off">
+        </label>
+        <div class="shipping-period-control">
+          <span class="shipping-period-label"><span data-shipping-financial-year>Financial year</span></span>
+          <div class="shipping-period-buttons" role="group" aria-label="Filter by financial quarter">
+            <button type="button" class="fy-btn active" data-period="all" aria-pressed="true" onclick="updateShippingMetrics('all')">All FY</button>
+            <button type="button" class="fy-btn" data-period="q1" aria-pressed="false" onclick="updateShippingMetrics('q1')">Q1</button>
+            <button type="button" class="fy-btn" data-period="q2" aria-pressed="false" onclick="updateShippingMetrics('q2')">Q2</button>
+            <button type="button" class="fy-btn" data-period="q3" aria-pressed="false" onclick="updateShippingMetrics('q3')">Q3</button>
+            <button type="button" class="fy-btn" data-period="q4" aria-pressed="false" onclick="updateShippingMetrics('q4')">Q4</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top workspace tabs -->
+    <nav class="shipping-tabs" aria-label="Documentation Shipping sections">
+      <button type="button" class="shipping-tab is-active" data-shipping-tab="invoice">
+        Invoice <span class="shipping-tab-count" id="shippingTabInvoiceCount">—</span>
+      </button>
+      <button type="button" class="shipping-tab" data-shipping-tab="packing">
+        Packing Lists <span class="shipping-tab-count">—</span>
+      </button>
+      <button type="button" class="shipping-tab" data-shipping-tab="cdn">
+        CDN <span class="shipping-tab-count">—</span>
+      </button>
+      <button type="button" class="shipping-tab" data-shipping-tab="payment">
+        Payment <span class="shipping-tab-count">—</span>
+      </button>
+    </nav>
+
+    <div id="shipping-panel-invoice">
+    <section class="shipping-metrics-grid" aria-label="Shipping and documentation metrics">
+      <article class="shipping-metric-card shipping-metric-card--blue">
+        <div class="shipping-metric-icon"><i class="fas fa-boxes-stacked" aria-hidden="true"></i></div>
+        <span>Total Shipments</span>
+        <strong id="totalShipmentsValue">-</strong>
+        <small id="totalShipmentsDetails">Loading live data...</small>
+      </article>
+      <article class="shipping-metric-card shipping-metric-card--violet">
+        <div class="shipping-metric-icon"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i></div>
+        <span>CDN Value</span>
+        <strong id="cdnValue">-</strong>
+        <small id="cdnDetails">Loading live data...</small>
+      </article>
+      <article class="shipping-metric-card shipping-metric-card--amber">
+        <div class="shipping-metric-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
+        <span>Pending</span>
+        <strong id="pendingValue">-</strong>
+        <small id="pendingDetails">Loading live data...</small>
+      </article>
+      <article class="shipping-metric-card shipping-metric-card--teal">
+        <div class="shipping-metric-icon"><i class="fas fa-truck-fast" aria-hidden="true"></i></div>
+        <span>In Transit</span>
+        <strong id="inTransitValue">-</strong>
+        <small><span id="inTransitPercent">-</span> of confirmed shipments</small>
+      </article>
+      <article class="shipping-metric-card shipping-metric-card--green">
+        <div class="shipping-metric-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
+        <span>Documentation</span>
+        <strong id="documentationPercent">-</strong>
+        <small id="documentationDetails">Loading live data...</small>
+      </article>
+      <article class="shipping-metric-card shipping-metric-card--green">
+        <div class="shipping-metric-icon"><i class="fas fa-circle-check" aria-hidden="true"></i></div>
+        <span>Delivered</span>
+        <strong id="deliveredValue">-</strong>
+        <small><span id="deliveredPercent">-</span> of confirmed shipments</small>
+      </article>
+      <article class="shipping-metric-card shipping-metric-card--slate">
+        <div class="shipping-metric-icon"><i class="fas fa-list-check" aria-hidden="true"></i></div>
+        <span>Packing Lists</span>
+        <strong id="packingListsValue">-</strong>
+        <small id="packingListsDetails">Loading live data...</small>
+      </article>
+      <article class="shipping-metric-card shipping-metric-card--blue">
+        <div class="shipping-metric-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></div>
+        <span>Invoices</span>
+        <strong id="invoicesValue">-</strong>
+        <small id="invoicesDetails">Loading live data...</small>
+      </article>
+      <article class="shipping-metric-card shipping-metric-card--slate">
+        <div class="shipping-metric-icon"><i class="fas fa-stopwatch" aria-hidden="true"></i></div>
+        <span>Average Delivery</span>
+        <strong id="avgDeliveryTime">-</strong>
+        <small id="onTimePercent">Delivery performance</small>
+      </article>
+      <article class="shipping-metric-card shipping-metric-card--amber">
+        <div class="shipping-metric-icon"><i class="fas fa-industry" aria-hidden="true"></i></div>
+        <span>Fort Value</span>
+        <strong id="fortValue">-</strong>
+        <small id="fortDetails">Loading live data...</small>
+      </article>
+    </section>
+
+    <section class="shipping-table-card" id="shipmentsTableContainer" aria-labelledby="shipping-table-title">
+      <div class="shipping-table-heading">
+        <div>
+          <span class="shipping-eyebrow">DOCUMENT REGISTER</span>
+          <h2 id="shipping-table-title">Recent Shipments</h2>
+          <p>Invoice and dispatch details loaded from the company record.</p>
+        </div>
+        <span class="shipping-count-badge" id="shipmentCountBadge" aria-live="polite">Loading...</span>
+      </div>
+      <div class="shipping-table-scroll">
+        <table class="shipping-table">
+          <thead>
+            <tr>
+              <th scope="col">Invoice No.</th>
+              <th scope="col">Invoice Date</th>
+              <th scope="col">Consignee</th>
+              <th scope="col">Location</th>
+              <th scope="col">Style No.</th>
+              <th scope="col">Description</th>
+              <th scope="col">Colour</th>
+              <th scope="col" class="is-number">Quantity</th>
+              <th scope="col" class="is-number">Rate</th>
+              <th scope="col" class="is-number">Amount</th>
+              <th scope="col" class="is-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="shipmentsTableBody">
+            <tr data-shipping-empty="true">
+              <td colspan="11" class="shipping-empty-cell">Loading invoice records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    </div><!-- /shipping-panel-invoice -->
+
+    <section class="shipping-panel-empty" id="shipping-panel-packing" hidden>
+      <div class="shipping-empty-card">
+        <h3>Packing Lists</h3>
+        <p>Carton &amp; weight manifests are maintained in the dedicated Packing List workspace.</p>
+        <button type="button" class="shipping-secondary-button" onclick="window.showPackingListPage && window.showPackingListPage()">Open Packing List Workspace</button>
+      </div>
+    </section>
+
+    <section class="shipping-panel-empty" id="shipping-panel-cdn" hidden>
+      <div class="shipping-empty-card">
+        <h3>CDN — Credit / Debit Notes</h3>
+        <p>No CDN records yet. Credit / debit note tracking will appear here once enabled for your company.</p>
+      </div>
+    </section>
+
+    <section class="shipping-panel-empty" id="shipping-panel-payment" hidden>
+      <div class="shipping-empty-card">
+        <h3>Payment — LC / TT Realization</h3>
+        <p>No payment realization records yet. LC / TT tracking will appear here once enabled for your company.</p>
+      </div>
+    </section>
+
+    <div class="shipping-form-section" id="newShippingFormSection" hidden></div>
+    </div><!-- /shippingOverview -->
+
+    <div id="invoiceWorkspace" style="display: none;">
+      <div class="inv-view">
+        <div class="inv-view-header">
+          <button type="button" class="inv-back-btn" onclick="closeInvoiceModal()"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Shipping</button>
+          <div class="inv-view-title-wrap">
+            <span class="shipping-eyebrow">COMMERCIAL INVOICE</span>
+            <h2 class="inv-view-title" id="invoiceViewTitle"><i class="fas fa-file-invoice" aria-hidden="true"></i> Invoice Generation</h2>
+          </div>
+          <button type="button" class="shipping-secondary-button" onclick="closeInvoiceModal()">Cancel</button>
+        </div>
+        <div class="inv-view-body">
+            <!-- Invoice Details -->
+            <div class="inv-card" style="margin-bottom: 20px;">
+              <h4 class="inv-card-title">Invoice Details</h4>
+              <div class="inv-meta-grid">
+                <div>
+                  <label class="inv-label">Invoice No.</label>
+                  <input type="text" id="invoiceNo" class="inv-input mono" placeholder="INV-001">
+                </div>
+                <div>
+                  <label class="inv-label">Invoice Date</label>
+                  <input type="date" id="invoiceDate" class="inv-input mono">
+                </div>
+                <div>
+                  <label class="inv-label">Purchase Order No.s</label>
+                  <input type="text" id="purchaseOrderNo" class="inv-input mono" placeholder="PO-001, PO-002">
+                </div>
+                <div>
+                  <label class="inv-label">Total Boxes</label>
+                  <input type="number" id="totalBoxes" class="inv-input mono" placeholder="0" onchange="updateTotalBoxes()">
+                </div>
+              </div>
+            </div>
+
+            <!-- Manufacturer | Consignee | Shipping & Commercial -->
+            <div class="inv-3col" style="margin-bottom: 20px;">
+              <div class="inv-card">
+                <h4 class="inv-card-title">Manufacturer</h4>
+                <label class="inv-label">From Profile / Companies</label>
+                <select id="manufacturerSelect" class="inv-input" style="margin-bottom: 8px;" onchange="fetchCompanyDetails()">
+                  <option value="">-- Select Your Company --</option>
+                </select>
+                <input type="text" id="manufacturer" class="inv-input" placeholder="Company Name" readonly>
+                <input type="text" id="manufacturerAddress" class="inv-input" style="margin-top: 8px;" placeholder="Address" readonly>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;">
+                  <input type="text" id="manufacturerGSTIN" class="inv-input mono" placeholder="GSTIN NO." readonly>
+                  <input type="text" id="manufacturerStateCode" class="inv-input mono" placeholder="State Code" readonly>
+                </div>
+              </div>
+
+              <div class="inv-card">
+                <h4 class="inv-card-title">Consignee</h4>
+                <label class="inv-label">Select From Master</label>
+                <select id="consigneeSelect" class="inv-input" style="margin-bottom: 8px;" onchange="fetchCustomerDetails()">
+                  <option value="">-- Select Customer --</option>
+                </select>
+                <input type="text" id="consignee" class="inv-input" placeholder="Consignee Name" readonly>
+                <input type="text" id="consigneeAddress" class="inv-input" style="margin-top: 8px;" placeholder="Address" readonly>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;">
+                  <input type="text" id="consigneeGSTIN" class="inv-input mono" placeholder="GSTIN NO." readonly>
+                  <input type="text" id="consigneeStateCode" class="inv-input mono" placeholder="State Code" readonly>
+                </div>
+              </div>
+
+              <div class="inv-card">
+                <h4 class="inv-card-title">Shipping &amp; Commercial Details</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                  <div>
+                    <label class="inv-label">Mode Of Dispatch</label>
+                    <select id="modeOfDispatch" class="inv-input">
+                      <option value="">-- Select Mode --</option>
+                      <option value="air">Air</option>
+                      <option value="sea">Sea</option>
+                      <option value="road">Road</option>
+                      <option value="courier">Courier</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="inv-label">Terms Del</label>
+                    <input type="text" id="termsDel" class="inv-input" placeholder="FOB, CIF, EXW, etc.">
+                  </div>
+                  <div>
+                    <label class="inv-label">Port Of Loading</label>
+                    <input type="text" id="invoicePortOfLoading" class="inv-input" placeholder="Loading Port">
+                  </div>
+                  <div>
+                    <label class="inv-label">Port of Discharge</label>
+                    <input type="text" id="invoicePortOfDischarge" class="inv-input" placeholder="Discharge Port">
+                  </div>
+                  <div>
+                    <label class="inv-label">Final Destination</label>
+                    <input type="text" id="finalDestination" class="inv-input" placeholder="Final Destination">
+                  </div>
+                  <div>
+                    <label class="inv-label">Factory</label>
+                    <input type="text" id="factory" class="inv-input" placeholder="Factory Name">
+                  </div>
+                  <div>
+                    <label class="inv-label">Exchange Rate No</label>
+                    <input type="number" id="exchangeRateNo" class="inv-input mono" placeholder="Exchange Rate" step="0.01" onchange="calculateInvoiceTotal()">
+                  </div>
+                  <div>
+                    <label class="inv-label">Discount %</label>
+                    <input type="number" id="discountPercent" class="inv-input mono" placeholder="0" step="0.1" onchange="calculateInvoiceTotal()">
+                  </div>
+                  <div style="grid-column: 1 / -1;">
+                    <label class="inv-label">Delivery Type</label>
+                    <select id="deliveryType" class="inv-input">
+                      <option value="">-- Select Type --</option>
+                      <option value="partial">Partial Delivery</option>
+                      <option value="complete">Complete Delivery</option>
+                      <option value="sample">Sample Delivery</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Delivered To | Bank Details | Terms -->
+            <div class="inv-3col" style="margin-bottom: 20px;">
+              <div class="inv-card">
+                <h4 class="inv-card-title">Delivery</h4>
+                <label class="inv-label">Delivered To</label>
+                <input type="text" id="deliveredTo" class="inv-input" placeholder="Delivery Address">
+              </div>
+
+              <div class="inv-card">
+                <h4 class="inv-card-title">Bank Details <span style="font-weight: 500; text-transform: none; letter-spacing: 0; color: #9ca3af;">(Auto From Customer Master)</span></h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                  <div>
+                    <label class="inv-label">Bank Name</label>
+                    <input type="text" id="bankName" class="inv-input" placeholder="Bank Name" readonly>
+                  </div>
+                  <div>
+                    <label class="inv-label">Account No.</label>
+                    <input type="text" id="accountNo" class="inv-input mono" placeholder="Account No." readonly>
+                  </div>
+                  <div>
+                    <label class="inv-label">IFSC Code</label>
+                    <input type="text" id="ifscCode" class="inv-input mono" placeholder="IFSC Code" readonly>
+                  </div>
+                  <div>
+                    <label class="inv-label">Branch Name</label>
+                    <input type="text" id="branchName" class="inv-input" placeholder="Branch Name" readonly>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inv-card">
+                <h4 class="inv-card-title">Terms <span style="font-weight: 500; text-transform: none; letter-spacing: 0; color: #9ca3af;">(Auto From Customer Master)</span></h4>
+                <label class="inv-label">Terms of Delivery and Payment</label>
+                <textarea id="termsOfPayment" class="inv-input" style="height: 90px; resize: vertical;" placeholder="Enter terms..." readonly></textarea>
+              </div>
+            </div>
+<!-- Items Table -->
+            <div style="margin-bottom: 20px;">
+              <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+                <thead>
+                  <tr style="background: #1f2937; color: white;">
+                    <th style="padding: 10px; text-align: center; font-size: 11px; font-weight: 600; border: 1px solid #374151;">S. No.</th>
+                    <th style="padding: 10px; text-align: left; font-size: 11px; font-weight: 600; border: 1px solid #374151;">Style No.</th>
+                    <th style="padding: 10px; text-align: left; font-size: 11px; font-weight: 600; border: 1px solid #374151;">PO No.</th>
+                    <th style="padding: 10px; text-align: left; font-size: 11px; font-weight: 600; border: 1px solid #374151;">Description</th>
+                    <th style="padding: 10px; text-align: left; font-size: 11px; font-weight: 600; border: 1px solid #374151;">HS CODE</th>
+                    <th style="padding: 10px; text-align: left; font-size: 11px; font-weight: 600; border: 1px solid #374151;">Colour</th>
+                    <th style="padding: 10px; text-align: right; font-size: 11px; font-weight: 600; border: 1px solid #374151;">Quantity</th>
+                    <th style="padding: 10px; text-align: right; font-size: 11px; font-weight: 600; border: 1px solid #374151;">Rate</th>
+                    <th style="padding: 10px; text-align: right; font-size: 11px; font-weight: 600; border: 1px solid #374151;">Amount</th>
+                    <th style="padding: 10px; text-align: right; font-size: 11px; font-weight: 600; border: 1px solid #374151;">INR Amount</th>
+                    <th style="padding: 10px; text-align: center; font-size: 11px; font-weight: 600; border: 1px solid #374151; width: 50px;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceItemsBody">
+                  <!-- Initial row will be added by JavaScript -->
+                </tbody>
+              </table>
+              <button type="button" onclick="addInvoiceRow()" style="background: #111827; color: white; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer; font-size: 13px;"><i class="fas fa-plus"></i> Add Item</button>
+            </div>
+
+            
+            <!-- GST Configuration -->
+            <div class="inv-card" style="margin-bottom: 20px;">
+              <h4 class="inv-card-title">GST Configuration</h4>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; max-width: 640px;">
+                <div>
+                  <label class="inv-label">Consignee Location</label>
+                  <select id="consigneeLocation" class="inv-input" onchange="handleModalGSTLocationChange()">
+                    <option value="domestic">Within India</option>
+                    <option value="international">Outside India (Export)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="inv-label">GST Type</label>
+                  <select id="gstType" class="inv-input" onchange="calculateInvoiceTotal()">
+                    <option value="igst">IGST</option>
+                    <option value="sgst_cgst">SGST + CGST</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="inv-label">GST Rate (%)</label>
+                  <select id="gstRate" class="inv-input mono" onchange="calculateInvoiceTotal()">
+                    <option value="0">0%</option>
+                    <option value="5">5%</option>
+                    <option value="12">12%</option>
+                    <option value="18" selected>18%</option>
+                    <option value="28">28%</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+<!-- Totals -->
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+              <div style="width: 350px;">
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                  <span style="font-weight: 600; color: #6b7280;">Subtotal</span>
+                  <span id="invoiceSubtotal" style="font-weight: 700; color: #1f2937;">₹0.00</span>
+                </div>
+                
+                <!-- IGST Section -->
+                <div id="invoiceIGSTSection" style="display: none;">
+                  <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-weight: 600; color: #6b7280;">IGST <span id="invoiceIGSTRateDisplay">18%</span></span>
+                    <span id="invoiceIGST" style="font-weight: 700; color: #1f2937;">₹0.00</span>
+                  </div>
+                </div>
+                
+                <!-- SGST + CGST Section -->
+                <div id="invoiceSGSTCGSTSection" style="display: none;">
+                  <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-weight: 600; color: #6b7280;">SGST <span id="invoiceSGSTRateDisplay">9%</span></span>
+                    <span id="invoiceSGST" style="font-weight: 700; color: #1f2937;">₹0.00</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-weight: 600; color: #6b7280;">CGST <span id="invoiceCGSTRateDisplay">9%</span></span>
+                    <span id="invoiceCGST" style="font-weight: 700; color: #1f2937;">₹0.00</span>
+                  </div>
+                </div>
+                
+                <!-- Discount Section -->
+                <div id="invoiceDiscountSection" style="display: none;">
+                  <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                    <span style="font-weight: 600; color: #6b7280;">Discount <span id="invoiceDiscountPercentDisplay">0%</span></span>
+                    <span id="invoiceDiscountAmount" style="font-weight: 700; color: #dc2626;">-₹0.00</span>
+                  </div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e5e7eb;">
+                  <span style="font-weight: 600; color: #6b7280;">Rounded off</span>
+                  <span id="invoiceRounded" style="font-weight: 700; color: #1f2937;">₹0.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 12px 0; background: #1f2937; color: white; margin-top: 5px; border-radius: 4px; padding-left: 12px; padding-right: 12px;">
+                  <span style="font-weight: 700;">GRAND TOTAL</span>
+                  <span id="invoiceGrandTotal" style="font-weight: 700;">₹0.00</span>
+                </div>
+              </div>
+            </div>
+
+            
+<!-- Amount in Words -->
+            <div style="margin-bottom: 20px;">
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">AMOUNT IN WORDS</label>
+              <input type="text" id="amountInWords" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px; background: #f8fafc;" placeholder="Zero Rupees Only" readonly>
+            </div>
+
+            
+<!-- Declaration -->
+            <div style="margin-bottom: 20px; padding: 15px; background: #fafafa; border-radius: 8px; border: 1px solid #e5e7eb;">
+              <label style="font-size: 12px; font-weight: 600; color: #374151; display: block; margin-bottom: 5px;">DECLARATION (AUTO FROM CUSTOMER MASTER)</label>
+              <textarea id="declaration" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 6px; height: 60px; background: #ffffff;" placeholder="We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct."></textarea>
+            </div>
+
+            
+<!-- Action Buttons -->
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+              <button type="button" onclick="testINRCalculation()" style="background: #4b5563; color: white; border: none; border-radius: 6px; padding: 10px 20px; cursor: pointer; font-size: 14px; font-weight: 500;"><i class="fas fa-calculator"></i> Test INR</button>
+              <button type="button" onclick="printInvoice()" style="background: #111827; color: white; border: none; border-radius: 6px; padding: 10px 20px; cursor: pointer; font-size: 14px; font-weight: 500;"><i class="fas fa-print"></i> Print Invoice</button>
+              <button type="button" onclick="saveAsDraft()" style="background: #6b7280; color: white; border: none; border-radius: 6px; padding: 10px 20px; cursor: pointer; font-size: 14px; font-weight: 500;"><i class="fas fa-save"></i> Save as Draft</button>
+              <button type="button" onclick="saveInvoice()" style="background: #111827; color: white; border: none; border-radius: 6px; padding: 10px 20px; cursor: pointer; font-size: 14px; font-weight: 500;"><i class="fas fa-paper-plane"></i> Generate Invoice</button>
+              <button type="button" onclick="closeInvoiceModal()" style="background: #f3f4f6; color: #374151; border: none; border-radius: 6px; padding: 10px 20px; cursor: pointer; font-size: 14px; font-weight: 500;">Cancel</button>
+            </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

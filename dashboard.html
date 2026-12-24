@@ -1,0 +1,2927 @@
+ <!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company | Information &amp; Engineering Tool</title>
+  <link rel="icon" type="image/svg+xml" href="arannya-design-mark.svg">
+  <link rel="apple-touch-icon" href="arannya-design-mark.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/tabs.css">
+  <link rel="stylesheet" href="css/location-switcher.css">
+  <link rel="stylesheet" href="css/dashboard-enhancements.css">
+  <link rel="stylesheet" href="css/financial-matrix.css">
+  <link rel="stylesheet" href="css/ppc-dashboard.css">
+  <link rel="stylesheet" href="css/three-t-plan-dashboard.css">
+  <link rel="stylesheet" href="css/production-plan-vs-allocation.css">
+  <link rel="stylesheet" href="css/line-plan.css">
+  <link rel="stylesheet" href="css/sop-guide.css">
+  <link rel="stylesheet" href="css/daily-actual-input-mis-report.css">
+  <link rel="stylesheet" href="css/line-wip-efficiency-hourly-report.css">
+  <link rel="stylesheet" href="css/sewing-floor-tv-command.css">
+  <link rel="stylesheet" href="css/milestones-page.css">
+  <link rel="stylesheet" href="css/task-allocation.css">
+  <link rel="stylesheet" href="css/department-master.css">
+  <link rel="stylesheet" href="css/ta-tracking.css">
+  <link rel="stylesheet" href="css/ta-tracking-page.css">
+  <link rel="stylesheet" href="css/customers.css">
+  <link rel="stylesheet" href="css/home-performance.css">
+  <link rel="stylesheet" href="css/team-management.css">
+  <link rel="stylesheet" href="css/approval-management.css">
+  <link rel="stylesheet" href="css/style-order-approvals.css">
+  <link rel="stylesheet" href="css/documentation-shipping.css">
+  <link rel="stylesheet" href="css/date-format.css?v=20261031-1025">
+  <link rel="stylesheet" href="dashboard-inline.css">
+  <link rel="stylesheet" href="css/user-management.css">
+  <link rel="stylesheet" href="css/role-management.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="js/core/date-format.js?v=20261031-1025" defer></script>
+  <!-- Supabase Initialization Script -->
+  <script src="scripts/dashboard-inline/block-01.js"></script>
+  <script type="module" src="js/fabric-items.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+
+  <!-- Auto Sync Permissions System CSS -->
+  <link rel="stylesheet" href="css/auto-sync-permissions.css">
+</head>
+<body>
+    
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">AD</span>
+        <span class="brand-copy">
+          <span class="brand-name">Company</span>
+          <span class="brand-caption">Information &amp; Engineering Tool</span>
+        </span>
+      </div>
+      <button id="sidebarToggle" class="sidebar-toggle-control" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+      </button>
+    </div>
+    <nav class="nav-menu">
+      <ul class="nav-items">
+        <li class="nav-item" data-section="home">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </li>
+        <li class="nav-item" data-section="management-desk">
+          <i class="fas fa-desktop"></i>
+          <span>Management Desk</span>
+        </li>
+        <li class="nav-item" data-section="style-orders-v2">
+          <i class="fas fa-layer-group"></i>
+          <span>Style Orders V2</span>
+        </li>
+        <li class="nav-item" data-section="marketing-capacity-plan">
+          <i class="fas fa-bullseye"></i>
+          <span>Capacity Planner</span>
+        </li>
+        <li class="nav-item" data-section="ta-tracking">
+          <i class="fas fa-flag-checkered"></i>
+          <span>T&amp;A Tracker</span>
+        </li>
+        <li class="nav-item" data-section="documentation-shipping">
+          <i class="fas fa-shipping-fast"></i>
+          <span>Documentation Shipping</span>
+        </li>
+        <li class="nav-item" data-section="customers">
+          <i class="fas fa-users"></i>
+          <span>Customers</span>
+        </li>
+        <li class="nav-item" data-section="masters">
+          <i class="fas fa-cubes"></i>
+          <span>Masters</span>
+        </li>
+        <li class="nav-item" data-section="reports">
+          <i class="fas fa-chart-bar"></i>
+          <span>Reports</span>
+        </li>
+        <li class="nav-item active" data-section="user-management">
+          <i class="fas fa-users"></i>
+          <span>User Management</span>
+        </li>
+        <li class="nav-item" data-section="role-management">
+          <i class="fas fa-user-shield"></i>
+          <span>Role Management</span>
+        </li>
+        <li class="nav-item" data-section="audit-logs">
+          <i class="fas fa-clipboard-list"></i>
+          <span>Audit Logs</span>
+        </li>
+        <li class="nav-item" data-section="settings">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </li>
+        <li class="nav-item" data-section="expenses" hidden>
+          <i class="fas fa-money-bill-wave"></i>
+          <span>Expenses</span>
+        </li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user-card">
+        <div class="sidebar-user-avatar">
+          <img src="" alt="" id="sidebarUserAvatar">
+        </div>
+        <div class="sidebar-user-copy">
+          <span id="sidebarUserDisplayName">Loading...</span>
+          <span id="sidebarUserEmail">Loading...</span>
+        </div>
+      </div>
+      <button class="sidebar-footer-action" type="button" id="helpSupportBtn">
+        <i class="fas fa-life-ring" aria-hidden="true"></i>
+        <span>Help &amp; Support</span>
+      </button>
+      <button class="sidebar-footer-action sidebar-sign-out" type="button" id="sidebarLogoutBtn">
+        <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div id="supervisorApprovalsSection" class="content-section" style="display:none; margin: 18px 24px 0;">
+      <div class="section-header" style="display:flex; align-items:center; justify-content:space-between; padding: 18px 20px; background:#fff; border:1px solid #e5e7eb; border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.04);">
+        <div>
+          <h2 style="margin:0; font-size: 1.1rem; color: #111827;">Supervisor Approvals</h2>
+          <p style="margin:6px 0 0; color:#6b7280; font-size:0.85rem;">Pending company registrations waiting for Master Admin approval.</p>
+        </div>
+      </div>
+      <div id="supervisorApprovalsList" style="margin-top: 14px; display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="header-left" style="display: flex; align-items: center; gap: 20px;">
+        <div class="company-brand">
+          <span class="brand-mark brand-mark-compact" aria-hidden="true">AD</span>
+          <span class="brand-name">Company</span>
+        </div>
+        <div class="location-switcher">
+          <div class="location-switcher-label" style="display: flex; align-items: center; margin-right: 8px; color: #4b5563; font-size: 14px; font-weight: 500;">
+            <i class="fas fa-industry" aria-hidden="true"></i>
+            <span>Factory</span>
+          </div>
+          <div class="location-switcher-dropdown">
+            <select id="factoryDropdown" class="form-control" aria-label="Select factory" disabled>
+              <option value="" selected>Factory</option>
+            </select>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </div>
+          <button class="refresh-factories" type="button" title="Refresh factories" aria-label="Refresh factories">
+            <i class="fas fa-sync-alt" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="user-menu">
+        <div id="sop-guide-root"></div>
+        <div class="notification">
+          <i class="fas fa-bell"></i>
+          <span class="badge">3</span>
+        </div>
+        <div class="user-profile">
+          <div class="user-avatar">
+            <img src="https://ui-avatars.com/api/?name=Admin+User&background=000000&color=fff" alt="User" id="userAvatar">
+          </div>
+          <div class="user-info">
+            <span class="user-name" id="userDisplayName">Loading...</span>
+            <span class="user-email" id="userEmail">admin@example.com</span>
+          </div>
+          <i class="fas fa-chevron-down dropdown-arrow"></i>
+          <div class="dropdown-menu">
+            <a href="#" class="dropdown-item" id="profileSettingsLink">
+              <i class="fas fa-user-cog"></i> Profile Settings
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item text-danger" id="dropdownLogoutBtn">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home Section -->
+    <!-- SCREEN: home -->
+
+    <!-- Management Dashboard Section -->
+    <!-- SCREEN: management-desk -->
+
+    <!-- PPC Production Planning Dashboard -->
+    <!-- SCREEN: ppc-dashboard -->
+
+    <div id="three-t-plan-dashboard-section" class="content-section" style="display:none;"></div>
+    <div id="production-plan-vs-allocation-section" class="content-section" style="display:none;"></div>
+    <div id="line-plan-section" class="content-section" style="display:none;"></div>
+    <div id="daily-actual-input-mis-report-section" class="content-section" style="display:none;"></div>
+    <div id="line-wip-efficiency-hourly-report-section" class="content-section" style="display:none;"></div>
+    <div id="sewing-floor-tv-command-section" class="content-section" style="display:none;"></div>
+
+    <!-- Dashboard Section (Default Visible) -->
+    <!-- SCREEN: dashboard -->
+
+    <!-- Products Page Section -->
+    <!-- SCREEN: products -->
+
+    <!-- Components Page Section -->
+    <!-- SCREEN: components -->
+
+    <!-- Style Types Section -->
+    <!-- SCREEN: style-types -->
+
+    <!-- User Management Section -->
+    <!-- SCREEN: user-management -->
+
+    <!-- Customers Section -->
+    <!-- SCREEN: customers -->
+
+    <!-- Customer Profile Section -->
+    <!-- SCREEN: customer-profile -->
+
+    <!-- Role Management Section -->
+    <!-- SCREEN: role-management -->
+
+    <!-- Add Role Form View (initially hidden) -->
+    <div id="addRoleFormView" class="role-form-view" style="display: none;">
+      <header class="role-form-header">
+        <div class="role-form-heading">
+          <span class="role-form-eyebrow">ACCESS CONTROL</span>
+          <h2>Add New Role</h2>
+          <p>Create a role and choose exactly which screens and actions its users can access.</p>
+        </div>
+        <button type="button" id="cancelAddRole" class="role-form-back">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to roles</span>
+        </button>
+      </header>
+
+      <form id="addRoleForm" class="role-form">
+        <section class="role-panel role-details-panel" aria-labelledby="roleDetailsHeading">
+          <div class="role-panel-heading">
+            <span class="role-panel-icon"><i class="fas fa-id-badge" aria-hidden="true"></i></span>
+            <div>
+              <h3 id="roleDetailsHeading">Role details</h3>
+              <p>Set a clear name and purpose for this role.</p>
+            </div>
+          </div>
+
+          <div class="role-details-grid">
+            <div class="role-field">
+              <label for="roleManagementName">Role name <span aria-hidden="true">*</span></label>
+              <input type="text" id="roleManagementName" name="roleName" placeholder="e.g. Production Manager" required>
+              <small>Choose a unique, easy-to-recognize name.</small>
+            </div>
+            <div class="role-field">
+              <label for="roleManagementStatus">Status</label>
+              <select id="roleManagementStatus" name="roleStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+              <small>Inactive roles cannot be assigned to users.</small>
+            </div>
+            <div class="role-field role-description-field">
+              <label for="roleManagementDescription">Description <span class="role-optional">(optional)</span></label>
+              <textarea id="roleManagementDescription" name="roleDescription" placeholder="Describe what users with this role are responsible for." rows="3"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="role-panel role-permissions-panel" aria-labelledby="rolePermissionsHeading">
+          <div class="role-panel-heading role-permissions-heading">
+            <span class="role-panel-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></span>
+            <div>
+              <h3 id="rolePermissionsHeading">Screen permissions</h3>
+              <p>Select a menu to configure access for its pages and tabs.</p>
+            </div>
+          </div>
+          <div class="permission-menu-picker">
+            <label for="permissionMenuSelect">Choose a menu</label>
+            <select id="permissionMenuSelect" aria-label="Choose a menu to configure permissions"></select>
+          </div>
+          <div id="permissionsList" class="permissions-list">
+            <div class="loading-permissions">
+              <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+              <span>Loading screen permissions...</span>
+            </div>
+          </div>
+        </section>
+
+        <footer class="role-form-footer">
+          <span class="role-form-footer-note"><i class="fas fa-info-circle" aria-hidden="true"></i> Changes apply to every user assigned this role.</span>
+          <div class="role-form-footer-actions">
+            <button type="button" id="cancelRoleBtn" class="role-button role-button-secondary">Cancel</button>
+            <button type="submit" id="saveRoleBtn" class="role-button role-button-primary">
+              <i class="fas fa-check" aria-hidden="true"></i>
+              <span id="submitBtnText">Create Role</span>
+            </button>
+          </div>
+        </footer>
+      </form>
+    </div>
+
+    <!-- Audit Logs Section -->
+    <!-- SCREEN: audit-logs -->
+
+    <!-- Tools Section -->
+    <!-- SCREEN: tools -->
+
+    <!-- Documentation Shipping Section -->
+    <!-- SCREEN: documentation-shipping -->
+
+    <!-- Packing List Section -->
+    <div id="packing-list-section" style="display: none;">
+      <div style="padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2 style="margin: 0; font-size: 24px; font-weight: 600; color: #1f2937;">
+            <i class="fas fa-boxes" style="color: #3b82f6; margin-right: 10px;"></i>
+            Commercial / Packing List
+          </h2>
+          <button onclick="openPackingListModal()" style="background: #3b82f6; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px;">
+            <i class="fas fa-plus"></i> New Packing List
+          </button>
+        </div>
+
+        <!-- Header Details -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">New/Pack List No</label>
+              <input type="text" id="packListNo" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="PI/25-26/42">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Invoice Code</label>
+              <input type="text" id="invoiceCode" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="INV-001">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Port Of Loading</label>
+              <input type="text" id="portOfLoading" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="MUNDRA">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Country</label>
+              <input type="text" id="country" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="India">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Buyer Name</label>
+              <input type="text" id="buyerName" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="Marks And Spencer Plc. -- M&S">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Port Of Discharge</label>
+              <input type="text" id="portOfDischarge" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="Southampton">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Name Of Final Receiver</label>
+              <input type="text" id="finalReceiver" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="United Kingdom">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Country Of Origin</label>
+              <input type="text" id="countryOfOrigin" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="India">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Company</label>
+              <input type="text" id="company" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="POOJA INTERNATIONAL">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Size Group</label>
+              <input type="text" id="sizeGroup" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="26">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Total Cartons</label>
+              <input type="number" id="totalCartons" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="0">
+            </div>
+            <div>
+              <label style="font-size: 12px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 5px;">Total Pcs</label>
+              <input type="number" id="totalPcs" style="width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 4px;" placeholder="0">
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end;">
+            <button onclick="searchPackingLists()" style="background: #6b7280; color: white; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer;">
+              <i class="fas fa-search"></i> Search
+            </button>
+            <button onclick="printPackingList()" style="background: #059669; color: white; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer;">
+              <i class="fas fa-print"></i> Print Packing
+            </button>
+            <button onclick="deletePackingList()" style="background: #ef4444; color: white; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer;">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+            <button onclick="exportToExcel()" style="background: #10b981; color: white; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer;">
+              <i class="fas fa-file-excel"></i> Export Excel
+            </button>
+            <button onclick="savePackingList()" style="background: #3b82f6; color: white; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer;">
+              <i class="fas fa-save"></i> Save
+            </button>
+            <button onclick="printPackingList()" style="background: #f59e0b; color: white; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer;">
+              <i class="fas fa-print"></i> Print
+            </button>
+            <button onclick="showActions()" style="background: #8b5cf6; color: white; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer;">
+              <i class="fas fa-ellipsis-v"></i> Actions
+            </button>
+          </div>
+        </div>
+
+        <!-- Packing Details Table -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px;">
+          <h3 style="margin: 0 0 15px 0; font-size: 16px; font-weight: 600; color: #1f2937;">Packing Details</h3>
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background: #1f2937; color: white;">
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">Ctn From</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">No of Ctn</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">G-Wt</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">N-Wt</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">Ctn Measure.</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">Order No</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">Buyer Order</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">Prepack No.</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">Pre pack</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">CBM</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">Style No</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">Country</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">Packing</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600;">Total</th>
+                <th style="padding: 10px; text-align: center; font-size: 12px; font-weight: 600; width: 80px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="packingDetailsBody">
+              <!-- Sample data -->
+              <tr>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">1</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">26</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">1500</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">1400</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">50x40x60</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">PO-12345</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">M&S-001</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">PP-001</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">Standard</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">0.5</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">STY-001</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">India</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">Bulk</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">1500</td>
+                <td style="padding: 8px; border: 1px solid #e5e7eb; text-align: center;">
+                  <button onclick="deletePackingRow(this)" style="background: #ef4444; color: white; border: none; border-radius: 4px; padding: 4px 8px; cursor: pointer;">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <button onclick="addPackingRow()" style="background: #3b82f6; color: white; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer; margin-top: 10px;">
+            <i class="fas fa-plus"></i> Add Row
+          </button>
+
+          <!-- Pagination -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+            <span style="font-size: 13px; color: #6b7280;">1 - 11 of 11 items</span>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <span style="font-size: 13px; color: #6b7280;">100 items per page</span>
+              <select style="padding: 5px; border: 1px solid #e5e7eb; border-radius: 4px;">
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+                <option>100</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reports Section -->
+    <!-- SCREEN: reports -->
+
+    <!-- Style Orders Section -->
+    <!-- SCREEN: style-orders -->
+
+    <!-- Style Orders V2 Section -->
+    <!-- SCREEN: style-orders-v2-frame -->
+
+    <!-- Marketing Capacity Plan Section -->
+    <!-- SCREEN: marketing-capacity-plan-frame -->
+
+    <!-- T&A Tracker Section -->
+    <!-- SCREEN: ta-tracking-page -->
+
+    <!-- New Style Order Modal -->
+    
+    
+    <div class="modal fade" id="newStyleOrderModal" tabindex="-1" aria-labelledby="newStyleOrderModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="newStyleOrderModalLabel">Create New Style Order</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="newStyleOrderForm">
+              <div class="row g-3">
+                <!-- Left Column -->
+                <div class="col-md-4">
+                  <div class="mb-3">
+                    <label for="customer" class="form-label required">Customer</label>
+                    <select class="form-select" id="customer" required>
+                      <option selected disabled value="">Select customer</option>
+                      <option>M&S</option>
+                      <option>Zara</option>
+                      <option>H&M</option>
+                      <option>GAP</option>
+                      <option>Uniqlo</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="season" class="form-label required">Season</label>
+                    <select class="form-select" id="season" required>
+                      <option selected disabled value="">Select season</option>
+                      <option>Autumn-26</option>
+                      <option>Spring-26</option>
+                      <option>Summer-26</option>
+                      <option>Winter-25</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="department" class="form-label required">Department</label>
+                    <select class="form-select" id="department" required>
+                      <option selected disabled value="">Select department</option>
+                      <option>Production</option>
+                      <option>Design</option>
+                      <option>Quality</option>
+                      <option>Merchandising</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="styleNumber" class="form-label required">Style Number</label>
+                    <input type="text" class="form-control" id="styleNumber" placeholder="Enter style number" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="color" class="form-label required">Color</label>
+                    <input type="text" class="form-control" id="color" placeholder="Enter color" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="productCategory" class="form-label required">Product Category</label>
+                    <select class="form-select" id="productCategory" required>
+                      <option selected disabled value="">Select product</option>
+                      <option>Skirt</option>
+                      <option>Dress</option>
+                      <option>Shirt</option>
+                      <option>Pants</option>
+                      <option>T-Shirt</option>
+                      <option>Jeans</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Middle Column -->
+                <div class="col-md-4">
+                  <div class="mb-3">
+                    <label class="form-label required">Style Type</label>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="styleType" id="cutSew" value="cut-sew" checked>
+                      <label class="form-check-label" for="cutSew">
+                        Cut & Sew
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="styleType" id="embroideryPrint" value="embroidery-print">
+                      <label class="form-check-label" for="embroideryPrint">
+                        Embroidery & Print
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="styleType" id="denimWash" value="denim-wash">
+                      <label class="form-check-label" for="denimWash">
+                        Denim & Wash
+                      </label>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="numberOfPcs" class="form-label required">Number of pcs (components)</label>
+                    <input type="number" class="form-control" id="numberOfPcs" value="1" min="1" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="orderQuantity" class="form-label required">Order Quantity</label>
+                    <input type="text" class="form-control" id="orderQuantity" placeholder="Enter quantity" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="fobPrice" class="form-label required">FOB Price (USD)</label>
+                    <input type="text" class="form-control" id="fobPrice" placeholder="Enter FOB price" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="exchangeRate" class="form-label required">Exchange Rate (INR)</label>
+                    <input type="text" class="form-control" id="exchangeRate" value="83" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="grossMargin" class="form-label required">Est. Gross Margin / pc (INR)</label>
+                    <input type="text" class="form-control" id="grossMargin" placeholder="Enter margin per piece" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="bookingSAM" class="form-label required">Booking SAM (minutes)</label>
+                    <input type="text" class="form-control" id="bookingSAM" placeholder="Enter booking SAM value" required>
+                  </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-md-4">
+                  <div class="mb-3">
+                    <label for="orderConfirmationDate" class="form-label required">Order Confirmation Date</label>
+                    <input type="date" class="form-control" id="orderConfirmationDate" value="2026-01-17" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="fobDate" class="form-label required">FOB Date</label>
+                    <input type="date" class="form-control" id="fobDate" placeholder="Pick a date" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="estPcdDate" class="form-label required">Est PCD Date</label>
+                    <input type="text" class="form-control" id="estPcdDate" value="Calculated from FOB date" readonly>
+                    <small class="form-text text-muted">This date will be automatically calculated based on the FOB date</small>
+                  </div>
+                  <div class="mb-3">
+                    <label for="orderStage" class="form-label required">Order Stage</label>
+                    <select class="form-select" id="orderStage" required>
+                      <option value="active-enquiry" selected>Active Enquiry</option>
+                      <option value="confirmed">Confirmed</option>
+                      <option value="complete">Complete</option>
+                      <option value="dropped">Dropped</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" rows="4" placeholder="Enter description"></textarea>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="createStyleOrder()">Create Style Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roles & Permissions Section -->
+    <!-- SCREEN: roles-permissions -->
+
+    <!-- Add/Edit Role Modal -->
+    <div id="roleModal" class="modal" style="display: none;">
+      <div class="modal-content" style="max-width: 800px; width: 95%;">
+        <div class="modal-header">
+          <h3><i class="fas fa-shield-alt"></i> <span id="modalRoleTitle">Add New Role</span></h3>
+          <button type="button" class="btn-icon close-modal" aria-label="Close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+          <form id="roleForm">
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="roleName">Role Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="roleName" name="roleName" required>
+              </div>
+              <div class="form-group col-md-6">
+                <label>Status</label>
+                <div class="form-check form-switch mt-2">
+                  <input class="form-check-input" type="checkbox" id="roleStatus" name="roleStatus" checked>
+                  <label class="form-check-label" for="roleStatus">Active</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group mb-4">
+              <label for="roleDescription">Description</label>
+              <textarea class="form-control" id="roleDescription" name="roleDescription" rows="2"></textarea>
+            </div>
+
+            <div class="permissions-section">
+              <h5 class="mb-3">Permissions</h5>
+              <p class="text-muted mb-4">Select pages and tabs this role can access. Users need both page and tab access to view specific tabs.</p>
+              
+              <!-- Permission Action Buttons -->
+              <div class="permission-actions mb-3">
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="selectAllPermissions()">
+                  <i class="fas fa-check-square me-1"></i> Select All
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearAllPermissions()">
+                  <i class="fas fa-times me-1"></i> Clear All
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-info" onclick="showSelectedPermissions()">
+                  <i class="fas fa-eye me-1"></i> Show Selected
+                </button>
+              </div>
+              
+              <!-- Dynamic Permissions Container -->
+              <div id="permissionsContainer">
+                <div class="permissions-list" id="permissionsList" style="max-height: 300px; overflow-y: auto; padding-right: 8px;">
+                  <div class="loading-permissions" style="display: flex; align-items: center; justify-content: center; padding: 20px; color: #64748b; font-style: italic;">
+                    <i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i> Loading permissions...
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+              <button type="button" class="btn btn-outline-secondary close-modal">
+                <i class="fas fa-times me-2"></i>Cancel
+              </button>
+              <div>
+                <button type="button" class="btn btn-outline-primary me-2">
+                  <i class="fas fa-save me-2"></i>Save as Draft
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-check me-2"></i>Save Role
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    
+
+    <!-- Masters Section -->
+    <!-- SCREEN: masters -->
+    <section class="content-section" id="department-master-container" style="display: none;"></section>
+    <div class="content-section" id="team-management-section" style="display: none;"></div>
+    <section class="content-section" id="approval-management-container" style="display: none;"></section>
+
+    <!-- Add/Edit Department Role Modal -->
+    <div id="deptRoleModal" class="modal" style="display: none;">
+      <div class="modal-content" style="max-width: 600px;">
+        <div class="modal-header">
+          <h3><i class="fas fa-sitemap"></i> <span id="modalDeptRoleTitle">Add Department Role</span></h3>
+          <button type="button" class="btn-icon close-modal" aria-label="Close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="deptRoleForm">
+            <input type="hidden" id="deptRoleId">
+            
+            <div class="form-group mb-3">
+              <label for="deptId" class="form-label">Department <span class="text-danger">*</span></label>
+              <select class="form-select" id="deptId" required>
+                <option value="">Select Department</option>
+                <!-- Will be populated by JavaScript -->
+              </select>
+            </div>
+            
+            <div class="form-group mb-3">
+              <label for="roleId" class="form-label">System Role <span class="text-danger">*</span></label>
+              <select class="form-select" id="roleId" required>
+                <option value="">Select Role</option>
+                <!-- Will be populated by JavaScript -->
+              </select>
+            </div>
+            
+            <div class="form-group mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" rows="3" placeholder="Optional description"></textarea>
+            </div>
+            
+            <div class="form-check form-switch mb-4">
+              <input class="form-check-input" type="checkbox" id="isActive" checked>
+              <label class="form-check-label" for="isActive">Active</label>
+            </div>
+            
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-outline-secondary" id="cancelDeptRoleForm">
+                <i class="fas fa-times me-1"></i> Cancel
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save me-1"></i> Save
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Department Modal -->
+    <div id="departmentModal" class="modal" style="display: none;">
+      <div class="modal-content" style="max-width: 600px;">
+        <div class="modal-header">
+          <h3><i class="fas fa-building"></i> <span id="modalDepartmentTitle">Add Department</span></h3>
+          <button type="button" class="btn-icon close-modal" aria-label="Close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="departmentForm">
+            <input type="hidden" id="departmentId" value="">
+            <div class="form-group">
+              <label for="departmentName">Department Name <span class="text-danger">*</span></label>
+              <input type="text" id="departmentName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="departmentDescription">Description</label>
+              <textarea id="departmentDescription" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="switch">
+                <input type="checkbox" id="departmentStatus" checked>
+                <span class="slider round"></span>
+              </label>
+              <span class="ml-2">Active</span>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Department</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit System Role Modal -->
+    <div id="systemRoleModal" class="modal" style="display: none;">
+      <div class="modal-content" style="max-width: 700px;">
+        <div class="modal-header">
+          <h3><i class="fas fa-user-shield"></i> <span id="systemModalRoleTitle">Add System Role</span></h3>
+          <button type="button" class="close" onclick="closeModal('systemRoleModal')">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="systemRoleForm">
+            <input type="hidden" id="systemRoleId" value="">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="systemRoleName">Role Name <span class="text-danger">*</span></label>
+                <input type="text" id="systemRoleName" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="systemRoleKey">Role Key <span class="text-danger">*</span></label>
+                <input type="text" id="systemRoleKey" class="form-control" required>
+                <small class="form-hint">Must be unique (e.g., admin, manager, user)</small>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="systemRoleDescription">Description</label>
+              <textarea id="systemRoleDescription" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <h4>Permissions</h4>
+              <div class="permissions-grid">
+                <div class="permission-category">
+                  <h5>User Management</h5>
+                  <div class="form-check">
+                    <input type="checkbox" id="permUserView" class="form-check-input">
+                    <label for="permUserView" class="form-check-label">View Users</label>
+                  </div>
+                  <div class="form-check">
+                    <input type="checkbox" id="permUserEdit" class="form-check-input">
+                    <label for="permUserEdit" class="form-check-label">Edit Users</label>
+                  </div>
+                </div>
+                <div class="permission-category">
+                  <h5>Settings</h5>
+                  <div class="form-check">
+                    <input type="checkbox" id="permSettingsView" class="form-check-input">
+                    <label for="permSettingsView" class="form-check-label">View Settings</label>
+                  </div>
+                  <div class="form-check">
+                    <input type="checkbox" id="permSettingsEdit" class="form-check-input">
+                    <label for="permSettingsEdit" class="form-check-label">Edit Settings</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="switch">
+                <input type="checkbox" id="systemRoleStatus" checked>
+                <span class="slider round"></span>
+              </label>
+              <span class="ml-2">Active</span>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Role</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Style Type Modal -->
+    <div id="styleTypeModal" class="modal" style="display: none;">
+      <div class="modal-content" style="max-width: 600px; width: 600px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+        <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 24px 32px 16px 32px; border-bottom: 1px solid #e5e7eb;">
+          <h3 style="margin: 0; font-size: 18px; font-weight: 600; color: #111827; display: flex; align-items: center; gap: 12px;">
+            <i class="fas fa-tshirt" style="color: #0891b2; font-size: 20px;"></i>
+            <span id="modalStyleTypeTitle">Add Style Type</span>
+          </h3>
+          <button type="button" onclick="closeModal('styleTypeModal')" style="background: #f3f4f6; border: none; font-size: 18px; color: #6b7280; cursor: pointer; padding: 8px; line-height: 1; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; transition: background 0.2s;">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body" style="padding: 24px 32px 32px 32px;">
+          <form id="styleTypeForm">
+            <input type="hidden" id="styleTypeId" value="">
+            
+            <!-- Name Field -->
+            <div style="margin-bottom: 24px;">
+              <label for="styleTypeName" style="display: block; font-weight: 600; color: #374151; margin-bottom: 8px; font-size: 14px;">Name <span style="color: #ef4444;">*</span></label>
+              <input type="text" id="styleTypeName" class="form-control" required placeholder="e.g., Cut & Sew" oninput="autoGenerateStyleTypeCode()" style="width: 100%; padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; outline: none; transition: all 0.2s; box-sizing: border-box;" onfocus="this.style.borderColor='#0891b2; this.style.boxShadow='0 0 0 3px rgba(8, 145, 178, 0.1)'" onblur="this.style.borderColor='#d1d5db'; this.style.boxShadow='none'">
+            </div>
+            
+            <!-- Code Field -->
+            <div style="margin-bottom: 24px;">
+              <label for="styleTypeCode" style="display: block; font-weight: 600; color: #374151; margin-bottom: 8px; font-size: 14px;">Code (auto-generated)</label>
+              <input type="text" id="styleTypeCode" class="form-control" readonly placeholder="—" style="width: 100%; padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #f9fafb; cursor: not-allowed; color: #6b7280; box-sizing: border-box;">
+              <p style="color: #6b7280; font-size: 13px; margin: 6px 0 0 0; line-height: 1.4;">Generated from the name. Used as a stable system identifier.</p>
+            </div>
+            
+            <!-- Two Column Row -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+              <!-- Production Lead Time -->
+              <div>
+                <label for="styleTypeLeadTime" style="display: block; font-weight: 600; color: #374151; margin-bottom: 8px; font-size: 14px;">Production Lead Time (days) <span style="color: #ef4444;">*</span></label>
+                <input type="number" id="styleTypeLeadTime" class="form-control" required min="1" value="30" placeholder="30" style="width: 100%; padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; outline: none; transition: all 0.2s; box-sizing: border-box;" onfocus="this.style.borderColor='#0891b2; this.style.boxShadow='0 0 0 3px rgba(8, 145, 178, 0.1)'" onblur="this.style.borderColor='#d1d5db'; this.style.boxShadow='none'">
+                <p style="color: #6b7280; font-size: 13px; margin: 6px 0 0 0; line-height: 1.4;">Days required by the factory to produce this style. Used to calculate the default PCD (Ex-Factory date minus lead time).</p>
+              </div>
+              
+              <!-- Display Order -->
+              <div>
+                <label for="styleTypeDisplayOrder" style="display: block; font-weight: 600; color: #374151; margin-bottom: 8px; font-size: 14px;">Display Order</label>
+                <input type="number" id="styleTypeDisplayOrder" class="form-control" min="0" value="0" placeholder="0" style="width: 100%; padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; outline: none; transition: all 0.2s; box-sizing: border-box;" onfocus="this.style.borderColor='#0891b2; this.style.boxShadow='0 0 0 3px rgba(8, 145, 178, 0.1)'" onblur="this.style.borderColor='#d1d5db'; this.style.boxShadow='none'">
+              </div>
+            </div>
+            
+            <!-- Active Toggle Section -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 12px; margin-bottom: 24px; border: 1px solid #bae6fd;">
+              <div>
+                <label style="font-weight: 700; color: #0c4a6e; margin-bottom: 4px; display: block; font-size: 15px;">ACTIVE</label>
+                <p style="color: #0369a1; font-size: 13px; margin: 0; line-height: 1.4;">Inactive style types are hidden from style creation pickers.</p>
+              </div>
+              <label class="switch" style="margin: 0;">
+                <input type="checkbox" id="styleTypeStatus" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+            
+            <!-- Footer Buttons -->
+            <div style="border-top: 1px solid #e5e7eb; padding-top: 24px; display: flex; justify-content: flex-end; gap: 12px;">
+              <button type="button" onclick="closeModal('styleTypeModal')" style="padding: 12px 24px; border: 1px solid #d1d5db; background: white; color: #374151; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='white'">
+                Cancel
+              </button>
+              <button type="submit" id="styleTypeSubmitBtn" style="padding: 12px 24px; border: none; background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%); color: white; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(8, 145, 178, 0.2);" onmouseover="this.style.background='linear-gradient(135deg, #078db9 0%, #05a0c4 100%)'" onmouseout="this.style.background='linear-gradient(135deg, #0891b2 0%, #06b6d4 100%)'">
+                Create Style Type
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add New Size Group Modal -->
+    <div id="sizeGroupModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
+      <div class="modal-content" style="max-width: 800px; width: 85%; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); background: white;">
+        <div class="modal-header" style="border-bottom: 1px solid #e5e7eb; padding: 24px 32px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div>
+              <h3 style="margin: 0; font-size: 20px; font-weight: 600; color: #1f2937;">Add New Size Group</h3>
+              <p style="margin: 4px 0 0 0; font-size: 14px; color: #6b7280;">Create a new size group with custom sizes for your products.</p>
+            </div>
+            <button type="button" class="btn-icon close-modal" aria-label="Close" style="background: none; border: none; font-size: 20px; color: #6b7280; cursor: pointer; padding: 4px;">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+        <div class="modal-body" style="padding: 32px;">
+          <form id="sizeGroupForm">
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label for="sizeGroupName" style="display: block; margin-bottom: 10px; font-weight: 500; color: #374151; font-size: 15px;">Size Group Name</label>
+              <input type="text" id="sizeGroupName" class="form-control" placeholder="e.g., Baby (0-3M to 2-3Y)" required 
+                     style="width: 100%; padding: 14px 18px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; outline: none; transition: border-color 0.2s;">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label for="sizes" style="display: block; margin-bottom: 10px; font-weight: 500; color: #374151; font-size: 15px;">Sizes</label>
+              <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+                <input type="text" id="sizeInput" class="form-control" placeholder="e.g., 0-3M, 3-6M, etc." 
+                       style="flex: 1; padding: 14px 18px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; outline: none; transition: border-color 0.2s;">
+                <button type="button" id="addSizeBtn" style="padding: 14px 24px; background: #3b82f6; border: 1px solid #3b82f6; border-radius: 8px; cursor: pointer; color: white; font-size: 15px; font-weight: 500;">
+                  Add
+                </button>
+              </div>
+              <div id="sizesDisplay" style="min-height: 100px; padding: 16px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb; color: #6b7280; font-size: 15px;">
+                Add sizes to this group using the input above
+              </div>
+              <input type="hidden" id="hiddenSizesInput" name="sizes" required>
+            </div>
+            
+            <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 16px; margin-top: 32px;">
+              <button type="button" class="close-modal" style="padding: 12px 28px; background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer;">Cancel</button>
+              <button type="submit" style="padding: 12px 28px; background: #3b82f6; color: white; border: 1px solid #3b82f6; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer;">Create</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Size Groups Page Section -->
+    <!-- SCREEN: size-groups-page -->
+
+    <!-- Fabric Items Page Section -->
+    <!-- SCREEN: fabric-items-page -->
+
+    <!-- Vendors Page Section -->
+    <!-- SCREEN: vendors-page -->
+
+    <!-- Add/Edit Vendor Form Section -->
+    <!-- SCREEN: vendor-form-page -->
+
+    <!-- Fabric Form Page Section -->
+    <!-- SCREEN: fabric-form-page -->
+
+    <!-- Fabric Base Group Form Page Section -->
+    <!-- SCREEN: fabric-base-group-form-page -->
+
+    <!-- Seasons Page Section -->
+    <!-- SCREEN: seasons-page -->
+
+    <!-- Season Form Page Section -->
+    <!-- SCREEN: season-form-page -->
+
+    <!-- Processes Page Section -->
+    <!-- SCREEN: processes-page -->
+
+    <!-- Process Form Page Section -->
+    <!-- SCREEN: process-form-page -->
+
+    <!-- Approvals Page Section -->
+    <!-- SCREEN: approvals-page -->
+
+    <!-- Approval Form Page Section -->
+    <!-- SCREEN: approval-form-page -->
+
+    <!-- Milestones Page Section -->
+    <!-- SCREEN: milestones-page -->
+
+    <!-- Task Allocation Page Section -->
+    <!-- SCREEN: task-allocation -->
+
+    <!-- Direct Cost Categories Page Section -->
+    <!-- SCREEN: direct-cost-categories-page -->
+
+    <!-- Unit Capacity Mapping Page Section -->
+    <!-- SCREEN: unit-capacity-mapping-page -->
+
+    <!-- Items Page Section -->
+    <!-- SCREEN: items-page -->
+
+    <!-- Factory Plan Section (includes the legacy Capacity Planning screen markup) -->
+    <!-- SCREEN: capacity-planning -->
+
+  <script src="js/core/tenant.js"></script>
+  <script src="js/data/style-orders.js"></script>
+  <script src="js/data/approval-management.js"></script>
+  <script src="js/data/ppc-dashboard.js"></script>
+  <script src="js/data/three-t-plan-dashboard.js"></script>
+  <script src="js/data/production-planning.js"></script>
+  <script src="js/data/daily-production-actuals.js"></script>
+  <script src="js/data/line-wip-report.js"></script>
+  <script src="js/data/sewing-floor-tv-live.js"></script>
+  <script src="js/data/line-manpower.js"></script>
+  <script src="js/data/unit-holidays.js"></script>
+  <script src="js/data/allocation-events.js"></script>
+  <script src="js/data/size-groups.js"></script>
+  <script src="js/data/company-users.js"></script>
+  <script src="js/data/milestones.js"></script>
+  <script src="js/data/task-allocation.js"></script>
+  <script src="js/data/department-master.js"></script>
+  <script src="js/data/ta-tracking.js"></script>
+  <script src="js/data/team-management.js"></script>
+  <script src="js/core/production-learning-curve.js"></script>
+  <script src="js/modules/ppc-dashboard.js"></script>
+  <script src="js/modules/three-t-plan-dashboard.js"></script>
+  <script src="js/modules/production-plan-vs-allocation.js"></script>
+  <script src="js/modules/line-plan.js"></script>
+  <script src="js/modules/line-planner.js"></script>
+  <script src="js/modules/daily-actual-input-mis-report.js"></script>
+  <script src="js/modules/line-wip-efficiency-hourly-report.js"></script>
+  <script src="js/modules/sewing-floor-tv-command.js"></script>
+  <script src="js/modules/sop-guide.js"></script>
+  <script src="js/modules/size-groups.js"></script>
+  <script src="js/modules/milestones.js"></script>
+  <script src="js/modules/task-allocation.js"></script>
+  <script src="js/modules/department-master.js"></script>
+  <script src="js/modules/approval-management.js"></script>
+  <script src="js/modules/style-order-approvals.js"></script>
+  <script src="js/modules/documentation-shipping.js"></script>
+  <script src="js/modules/ta-tracking.js"></script>
+  <script src="js/modules/ta-tracking-page.js"></script>
+  <script src="js/modules/team-management.js"></script>
+  <script src="js/modules/user-management.js"></script>
+
+  <!-- Tab Manager Script -->
+  <script src="js/new-tab-manager.js"></script>
+  
+  <!-- Sidebar Toggle Script -->
+  <script src="scripts/dashboard-inline/block-02.js"></script>
+  <script src="scripts/dashboard-inline/block-03.js"></script>
+  <script src="scripts/dashboard-inline/block-04.js"></script>
+
+  <!-- User Management -->
+  <script type="module" src="scripts/dashboard-inline/block-05.js"></script>
+  <script src="scripts/dashboard-inline/block-06.js"></script>
+
+  <script src="scripts/dashboard-inline/block-07.js"></script>
+
+  <script src="scripts/dashboard-inline/block-08.js"></script>
+
+  <script type="module" src="scripts/dashboard-inline/block-09.js"></script>
+  
+  
+  
+  <!-- Factory Management -->
+  <script type="module" src="scripts/dashboard-inline/block-10.js"></script>
+  
+  <script src="scripts/dashboard-inline/block-11.js"></script>
+  
+  <script src="scripts/dashboard-inline/block-12.js"></script>
+  
+  <!-- Masters Departments Module - Temporarily disabled due to conflicts with customer profile departments -->
+  <!-- <script type="module" src="js/masters-departments.js"></script> -->
+  
+  <!-- Auto Sync Permissions System -->
+  <script src="js/auto-sync-permissions.js"></script>
+  
+
+  <!-- Audit Log Details Modal -->
+  <div class="modal fade" id="auditLogModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Audit Log Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="auditLogDetails">
+          <!-- Content will be inserted here by JavaScript -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script src="scripts/dashboard-inline/block-13.js"></script>
+  <script src="scripts/dashboard-inline/style-overview-production.js"></script>
+  
+  <!-- Factory Selection and Data Filtering -->
+  <script type="module" src="scripts/dashboard-inline/block-14.js"></script>
+
+  
+  
+  <!-- Audit Log Details Modal -->
+  <div class="modal fade" id="auditLogModal" tabindex="-1" aria-labelledby="auditLogModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="auditLogModalLabel">Audit Log Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="auditLogModalBody">
+          <!-- Content will be loaded dynamically -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="toastContainer" class="toast-container">
+      <!-- Toasts will be added here dynamically -->
+    </div>
+  </div>
+
+  <!-- Include required libraries for export functionality -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <script src="node_modules/exceljs/dist/exceljs.min.js"></script>
+  <script src="js/modules/line-plan-mis-report.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="scripts/dashboard-inline/block-15.js"></script>
+  
+  <!-- Master Menu Controller for Permission-based Tab Visibility -->
+  <script src="js/components/MasterMenuController.js"></script>
+  
+  <!-- CSS for Permission-based Tab Visibility -->
+  
+  
+  <!-- Financial Year Booking Matrix JavaScript -->
+  <script src="scripts/dashboard-inline/block-16.js"></script>
+  
+  
+<script src="scripts/dashboard-inline/block-17.js"></script>
+
+<!-- Add Material Modal -->
+    <div class="modal fade" id="addMaterialModal" tabindex="-1" aria-labelledby="addMaterialModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-dark" id="addMaterialModalLabel">Add Fabric to BOM</h5>
+                    <p class="text-dark mb-0">Add fabric requirements for 11,000 pieces</p>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addMaterialForm" data-bom-type="material" method="post" onsubmit="return handleBOMFormSubmit(event)">
+                        <!-- BOM Item Type Section -->
+                        <div class="mb-4">
+                            <h6 class="mb-3">BOM Item Type</h6>
+                            <div class="card border-0 bg-light p-3">
+                                <div class="d-flex gap-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="bomItemType" id="materialType" value="material" checked onchange="toggleFormSections()">
+                                        <label class="form-check-label" for="materialType">
+                                            <strong>Material</strong>
+                                            <div class="text-muted small">Raw or finished fabric ready for use</div>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="bomItemType" id="processRadioType" value="process" onchange="toggleFormSections()">
+                                        <label class="form-check-label" for="processRadioType">
+                                            <strong>Process</strong>
+                                            <div class="text-muted small">Processing job using existing materials</div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MATERIAL FORM SECTION -->
+                        <div id="materialFormSection">
+                            <!-- Basic Information Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Fabric Information</h6>
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label for="fabricGroup" class="form-label">Fabric Group *</label>
+                                        <input type="text" class="form-control" id="fabricGroup" name="fabricGroup" placeholder="e.g., Cotton, Polyester, Silk" required onchange="updateFabricFullName()">
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label for="fabric_full_name" class="form-label">Fabric Full Name (Auto-generated)</label>
+                                        <input type="text" class="form-control bg-light" id="fabric_full_name" name="fabric_full_name" readonly placeholder="Auto-generated from all fabric details...">
+                                        <small class="text-muted">This will be automatically generated from: Fabric Group + Composition + Count + Construction + Width + Color + GSM + Description</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="materialColor" class="form-label">Color</label>
+                                        <input type="text" class="form-control" id="materialColor" name="materialColor" placeholder="e.g., Navy Blue" onchange="updateFabricFullName()">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="description" class="form-label">Description</label>
+                                        <input type="text" class="form-control" id="description" name="description" placeholder="Optional specifications or notes..." onchange="updateFabricFullName()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fabric Specifications Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Fabric Specifications</h6>
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label for="fabricSpecGroup" class="form-label">Fabric Group *</label>
+                                        <input type="text" class="form-control" id="fabricSpecGroup" name="fabricSpecGroup" placeholder="e.g., Cotton, Polyester, Silk" required onchange="updateFabricFullName()">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="composition" class="form-label">Composition</label>
+                                        <input type="text" class="form-control" id="composition" name="composition" placeholder="e.g., 100% Cotton" onchange="updateFabricFullName()">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="count" class="form-label">Count</label>
+                                        <input type="text" class="form-control" id="count" name="count" placeholder="e.g., 60's" onchange="updateFabricFullName()">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="gsm" class="form-label">GSM</label>
+                                        <input type="number" class="form-control" id="gsm" name="gsm" placeholder="e.g., 200" onchange="updateFabricFullName()">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="construction" class="form-label">Construction</label>
+                                        <input type="text" class="form-control" id="construction" name="construction" placeholder="e.g., 2/1 Twill" onchange="updateFabricFullName()">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="width" class="form-label">Width (inches)</label>
+                                        <input type="number" class="form-control" id="width" name="width" placeholder="e.g., 58" onchange="updateFabricFullName()">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="colorway" class="form-label">Colorway</label>
+                                        <input type="text" class="form-control" id="colorway" name="colorway" placeholder="e.g., All Colors (10,000 pcs)" onchange="updateFabricFullName()">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="qtyOverride" class="form-label">Qty Override (optional)</label>
+                                        <input type="number" class="form-control" id="qtyOverride" name="qtyOverride" placeholder="Leave blank to use colorway qty" onchange="updateFabricFullName()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Consumption & Allowances Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Consumption & Allowances</h6>
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label for="consPc" class="form-label">Cons/Pc *</label>
+                                        <input type="number" class="form-control" id="consPc" name="consPc" placeholder="e.g., 1.5" step="0.01" required>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="uom" class="form-label">UOM *</label>
+                                        <select class="form-select" id="uom" name="uom" required>
+                                            <option value="Meters">Meters</option>
+                                            <option value="Yards">Yards</option>
+                                            <option value="Kg">Kg</option>
+                                            <option value="Pcs">Pcs</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="bufferPercentage" class="form-label">Buffer %</label>
+                                        <input type="number" class="form-control" id="bufferPercentage" name="bufferPercentage" value="2" step="0.1">
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="shrinkagePercentage" class="form-label">Shrinkage %</label>
+                                        <input type="number" class="form-control" id="shrinkagePercentage" name="shrinkagePercentage" value="0" step="0.1">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Estimated Rate Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Estimated Rate</h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="estimatedRate" class="form-label">Estimated Rate</label>
+                                        <input type="number" class="form-control" id="estimatedRate" name="estimatedRate" placeholder="e.g., 150.00" step="0.01">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="currency" class="form-label">Currency</label>
+                                        <select class="form-select" id="currency" name="currency">
+                                            <option value="INR">INR (₹)</option>
+                                            <option value="USD">USD ($)</option>
+                                            <option value="EUR">EUR (€)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Processing Details Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Processing Details</h6>
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label for="addFormFinishedConsumption" class="form-label">Consumption *</label>
+                                        <input type="number" class="form-control" id="addFormFinishedConsumption" name="addFormFinishedConsumption" step="0.01" placeholder="e.g., 1.5" onchange="calculateAddFormProcessSummary()">
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="addFormFinishedColor" class="form-label">Color</label>
+                                        <select class="form-select" id="addFormFinishedColor" name="addFormFinishedColor" onchange="updateAddFormFinishedFabricCalculations()">
+                                            <option value="">Loading colors...</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="addFormFinishedUOM" class="form-label">UOM *</label>
+                                        <select class="form-select" id="addFormFinishedUOM" name="addFormFinishedUOM">
+                                            <option value="Meters">Meters</option>
+                                            <option value="Yards">Yards</option>
+                                            <option value="Kgs">Kgs</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="addFormBufferPercentage" class="form-label">Buffer % *</label>
+                                        <input type="number" class="form-control" id="addFormBufferPercentage" name="addFormBufferPercentage" step="0.1" placeholder="e.g., 2" onchange="calculateAddFormProcessSummary()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Color Selection Section for Add Form -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Color Selection for Fabric Calculation</h6>
+                                <div class="card border-light bg-light">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="addFormCalculateForAllColors" name="addFormCalculateForAllColors" onchange="toggleAddFormColorSelection()">
+                                                    <label class="form-check-label" for="addFormCalculateForAllColors">
+                                                        <strong>Calculate for All Colors (Total Order Quantity)</strong>
+                                                    </label>
+                                                </div>
+                                                <small class="text-muted">Check this to calculate fabric requirement for all colors combined</small>
+                                            </div>
+                                        </div>
+                                        
+                                        <div id="addFormIndividualColorSelection" style="display: none;">
+                                            <hr>
+                                            <h6 class="mb-3">Select Specific Colors:</h6>
+                                            <div class="row" id="addFormColorCheckboxes">
+                                                <!-- Color checkboxes will be dynamically loaded from order color variants -->
+                                                <div class="col-md-12 text-center">
+                                                    <div class="spinner-border spinner-border-sm" role="status">
+                                                        <span class="visually-hidden">Loading colors...</span>
+                                                    </div>
+                                                    <span class="ms-2">Loading available colors...</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mt-3">
+                                                <small class="text-muted">
+                                                    <strong>Selected Quantity:</strong> <span id="addFormSelectedQuantity">0</span> pcs
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Greige Purchase Details -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Greige Purchase Details</h6>
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label for="addFormGreigePurchaseShrinkage" class="form-label">Shrinkage % *</label>
+                                        <input type="number" class="form-control" id="addFormGreigePurchaseShrinkage" name="addFormGreigePurchaseShrinkage" step="0.1" placeholder="e.g., 0" onchange="calculateAddFormProcessSummary()">
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="addFormGreigePurchaseWastage" class="form-label">Wastage % *</label>
+                                        <input type="number" class="form-control" id="addFormGreigePurchaseWastage" name="addFormGreigePurchaseWastage" step="0.1" placeholder="e.g., 0" onchange="calculateAddFormProcessSummary()">
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="addFormGreigePurchaseBuffer" class="form-label">Buffer % *</label>
+                                        <input type="number" class="form-control" id="addFormGreigePurchaseBuffer" name="addFormGreigePurchaseBuffer" step="0.1" placeholder="e.g., 0" onchange="calculateAddFormProcessSummary()">
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="addFormGreigePurchaseRate" class="form-label">Rate *</label>
+                                        <input type="number" class="form-control" id="addFormGreigePurchaseRate" name="addFormGreigePurchaseRate" step="0.01" placeholder="e.g., 100" onchange="calculateAddFormProcessSummary()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Calculation Summary -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Calculation Summary</h6>
+                                <div class="card border-light bg-light">
+                                    <div class="card-body">
+                                        <div id="addFormCalculationSummary">
+                                            <p class="text-muted mb-0">Enter processing details to see calculations...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vendor & Remarks Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Vendor & Remarks</h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="suggestedVendor" class="form-label">Suggested Vendor</label>
+                                        <select class="form-select" id="suggestedVendor" name="suggestedVendor">
+                                            <option value="">Select vendor...</option>
+                                            <option value="vendor1">Vendor 1</option>
+                                            <option value="vendor2">Vendor 2</option>
+                                            <option value="vendor3">Vendor 3</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="remarks" class="form-label">Remarks</label>
+                                        <textarea class="form-control" id="remarks" name="remarks" rows="3" placeholder="Any additional notes..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Summary Section -->
+                            <div class="mb-4">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <small class="text-muted">Base Qty:</small>
+                                                <strong id="baseQty">10,000 pcs</strong>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <small class="text-muted">Total Required:</small>
+                                                <strong id="totalRequired">0 meters</strong>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <small class="text-muted">Est. Cost:</small>
+                                                <strong id="estCost">—</strong>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2">
+                                            <small class="text-muted">Total = cons/pc × qty × (1 + buffer%) | Cost = total × rate</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-plus-circle"></i> Add Fabric
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PROCESS FORM SECTION -->
+                        <div id="processFormSection" style="display: none;">
+                            <!-- Process Details Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Process Details</h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="processTypeSelect" class="form-label">Process Type</label>
+                                        <select class="form-select" id="processTypeSelect">
+                                            <option value="">Select process type...</option>
+                                            <option value="cutting">Cutting</option>
+                                            <option value="stitching">Stitching</option>
+                                            <option value="printing">Printing</option>
+                                            <option value="embroidery">Embroidery</option>
+                                            <option value="washing">Washing</option>
+                                            <option value="finishing">Finishing</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="processorVendor" class="form-label">Processor/Vendor</label>
+                                        <select class="form-select" id="processorVendor">
+                                            <option value="">Select processor...</option>
+                                            <option value="vendor1">Vendor 1</option>
+                                            <option value="vendor2">Vendor 2</option>
+                                            <option value="vendor3">Vendor 3</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="processInstructions" class="form-label">Process Instructions</label>
+                                    <textarea class="form-control" id="processInstructions" rows="3" placeholder="Special instructions for process..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Process Costing Section -->
+                            <div class="mb-4">
+                                <h6 class="mb-3">Process Costing</h6>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="processCostingConsumption" class="form-label">Costing Consumption per pc *</label>
+                                        <input type="number" class="form-control" id="processCostingConsumption" step="0.01" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="processRate" class="form-label">Process Rate (₹/pc) *</label>
+                                        <input type="number" class="form-control" id="processRate" step="0.01" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="processBuffer" class="form-label">Buffer %</label>
+                                        <input type="number" class="form-control" id="processBuffer" value="2" step="0.1">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/dashboard-inline/block-18.js"></script>
+
+    <script src="scripts/dashboard-inline/block-19.js"></script>
+
+    <script src="scripts/dashboard-inline/block-20.js"></script>
+
+    <!-- Simple Fabric Selector Modal -->
+    <div id="fabricSelectorModal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 95%; max-width: 900px; max-height: 90vh; background: white; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); z-index: 9999; overflow: hidden;">
+      <!-- Modal Header -->
+      <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h3 style="margin: 0; font-size: 18px; font-weight: 600;">
+            <i class="fas fa-layer-group" style="margin-right: 8px;"></i>
+            Add Fabric Details
+          </h3>
+          <p style="margin: 4px 0 0 0; font-size: 14px; opacity: 0.9;">Fill fabric specifications</p>
+        </div>
+        <button onclick="closeFabricSelectorModal()" style="background: rgba(255,255,255,0.2); border: none; color: white; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <!-- Modal Body -->
+      <div style="padding: 24px; max-height: 70vh; overflow-y: auto;">
+        <form id="fabricSelectorForm">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <!-- Fabric Group -->
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 15px;">
+                <i class="fas fa-layer-group" style="margin-right: 6px; color: #10b981;"></i>
+                Fabric Group
+              </label>
+              <input type="text" id="selectorFabricGroup" placeholder="e.g., CAMBRIC, POPLIN, TWILL, SATIN" style="width: 100%; padding: 14px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 15px; transition: border-color 0.2s;">
+            </div>
+
+            <!-- Composition -->
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 15px;">
+                <i class="fas fa-percentage" style="margin-right: 6px; color: #f59e0b;"></i>
+                Composition
+              </label>
+              <input type="text" id="selectorComposition" placeholder="e.g., 100% COTTON" style="width: 100%; padding: 14px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 15px; transition: border-color 0.2s;">
+            </div>
+
+            <!-- Count -->
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 15px;">
+                <i class="fas fa-hashtag" style="margin-right: 6px; color: #8b5cf6;"></i>
+                Count
+              </label>
+              <input type="text" id="selectorCount" placeholder="e.g., 40s/1" style="width: 100%; padding: 14px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 15px; transition: border-color 0.2s;">
+            </div>
+
+            <!-- Construction (Manual Input) -->
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 15px;">
+                <i class="fas fa-th" style="margin-right: 6px; color: #8b5cf6;"></i>
+                Construction
+              </label>
+              <input type="text" id="selectorConstruction" placeholder="e.g., 2/1 Twill, Plain, Satin" style="width: 100%; padding: 14px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 15px; transition: border-color 0.2s;">
+            </div>
+
+            <!-- Cuttable Width -->
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 15px;">
+                <i class="fas fa-ruler-combined" style="margin-right: 6px; color: #84cc16;"></i>
+                Cuttable Width (in)
+              </label>
+              <input type="number" id="selectorCuttableWidth" placeholder="e.g., 58" step="0.1" style="width: 100%; padding: 14px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 15px; transition: border-color 0.2s;">
+            </div>
+
+            <!-- GSM -->
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 15px;">
+                <i class="fas fa-weight" style="margin-right: 6px; color: #ef4444;"></i>
+                GSM
+              </label>
+              <input type="number" id="selectorGSM" placeholder="e.g., 150" step="1" style="width: 100%; padding: 14px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 15px; transition: border-color 0.2s;">
+            </div>
+
+            <!-- Color -->
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 15px;">
+                <i class="fas fa-palette" style="margin-right: 6px; color: #ec4899;"></i>
+                Color
+              </label>
+              <input type="text" id="selectorColor" placeholder="e.g., Navy Blue" style="width: 100%; padding: 14px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 15px; transition: border-color 0.2s;">
+            </div>
+
+            <!-- Description (Full Width) -->
+            <div style="grid-column: 1 / -1; margin-bottom: 20px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 15px;">
+                <i class="fas fa-sticky-note" style="margin-right: 6px; color: #f59e0b;"></i>
+                Description
+              </label>
+              <textarea id="selectorDescription" placeholder="Additional fabric details..." rows="3" style="width: 100%; padding: 14px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 15px; resize: vertical; transition: border-color 0.2s;"></textarea>
+            </div>
+
+            <!-- Auto-generated Fabric Name Display (Full Width) -->
+            <div style="grid-column: 1 / -1; padding: 16px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 8px;">
+              <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #374151; font-size: 15px;">
+                <i class="fas fa-eye" style="margin-right: 6px; color: #3b82f6;"></i>
+                Generated Fabric Name
+              </label>
+              <div id="generatedFabricName" style="padding: 14px; background: white; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px; font-weight: 500; color: #1f2937; min-height: 48px; display: flex; align-items: center;">
+                <span style="color: #9ca3af;">Fill details above to generate fabric name...</span>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      
+      <!-- Modal Footer -->
+      <div style="padding: 20px 24px; border-top: 1px solid #e5e7eb; background: #f9fafb; display: flex; justify-content: flex-end; gap: 12px;">
+        <button onclick="closeFabricSelectorModal()" style="padding: 14px 28px; border: 2px solid #d1d5db; background: white; color: #374151; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;">
+          Cancel
+        </button>
+        <button onclick="saveFabricFromSelector()" style="padding: 14px 28px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+          <i class="fas fa-check" style="margin-right: 8px;"></i>
+          Use This Fabric
+        </button>
+      </div>
+    </div>
+
+    <!-- Fabric Item Modal -->
+    <div id="fabricItemOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9998; backdrop-filter: blur(4px);"></div>
+    
+    <div id="fabricItemModal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 800px; max-height: 90vh; background: white; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); z-index: 9999; overflow: hidden;">
+      <!-- Modal Header -->
+      <div style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600;">Add New Fabric Item</h2>
+          <p style="margin: 4px 0 0 0; font-size: 14px; opacity: 0.9;">Enter fabric details and specifications</p>
+        </div>
+        <button onclick="closeFabricItemModal()" style="background: rgba(255,255,255,0.2); border: none; color: white; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: background 0.2s;">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div style="padding: 24px; max-height: calc(90vh - 140px); overflow-y: auto;">
+        <form id="fabricItemForm" data-bom-type="material" method="post" onsubmit="return handleBOMFormSubmit(event)">
+          <input type="hidden" id="fabricItemId" name="fabricItemId">
+          
+          <!-- Fabric Information Section -->
+          <div class="mb-4">
+            <h6 class="mb-3">Fabric Information</h6>
+            <div class="row">
+              <div class="col-md-12 mb-3">
+                <label for="fabricGroup" class="form-label">Fabric Group *</label>
+                <input type="text" class="form-control" id="fabricGroup" name="fabricGroup" placeholder="e.g., Cotton, Polyester, Silk" required onchange="updateFabricFullName()">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="materialColor" class="form-label">Color</label>
+                <input type="text" class="form-control" id="materialColor" name="materialColor" placeholder="e.g., Navy Blue" onchange="updateFabricFullName()">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="description" class="form-label">Description</label>
+                <input type="text" class="form-control" id="description" name="description" placeholder="Optional specifications or notes..." onchange="updateFabricFullName()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Fabric Specifications Section -->
+          <div class="mb-4">
+            <h6 class="mb-3">Fabric Specifications</h6>
+            <div class="row">
+              <div class="col-md-3 mb-3">
+                <label for="width" class="form-label">Width (inches)</label>
+                <input type="number" class="form-control" id="width" name="width" placeholder="e.g., 58" onchange="updateFabricFullName()">
+              </div>
+              <div class="col-md-3 mb-3">
+                <label for="gsm" class="form-label">GSM</label>
+                <input type="number" class="form-control" id="gsm" name="gsm" placeholder="e.g., 200" onchange="updateFabricFullName()">
+              </div>
+              <div class="col-md-3 mb-3">
+                <label for="composition" class="form-label">Composition</label>
+                <input type="text" class="form-control" id="composition" name="composition" placeholder="e.g., 100% Cotton" onchange="updateFabricFullName()">
+              </div>
+              <div class="col-md-3 mb-3">
+                <label for="construction" class="form-label">Construction</label>
+                <input type="text" class="form-control" id="construction" name="construction" placeholder="e.g., 2/1 Twill" onchange="updateFabricFullName()">
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="colorway" class="form-label">Colorway</label>
+                <input type="text" class="form-control" id="colorway" name="colorway" placeholder="e.g., All Colors (10,000 pcs)" onchange="updateFabricFullName()">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="qtyOverride" class="form-label">Qty Override (optional)</label>
+                <input type="number" class="form-control" id="qtyOverride" name="qtyOverride" placeholder="Leave blank to use colorway qty" onchange="updateFabricFullName()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Consumption & Allowances Section -->
+          <div class="mb-4">
+            <h6 class="mb-3">Consumption & Allowances</h6>
+            <div class="row">
+              <div class="col-md-3 mb-3">
+                <label for="consPc" class="form-label">Cons/Pc *</label>
+                <input type="number" class="form-control" id="consPc" name="consPc" placeholder="e.g., 1.5" step="0.01" required>
+              </div>
+              <div class="col-md-3 mb-3">
+                <label for="uom" class="form-label">UOM *</label>
+                <select class="form-select" id="uom" name="uom" required>
+                  <option value="Meters">Meters</option>
+                  <option value="Yards">Yards</option>
+                  <option value="Kg">Kg</option>
+                  <option value="Pcs">Pcs</option>
+                </select>
+              </div>
+              <div class="col-md-3 mb-3">
+                <label for="bufferPercentage" class="form-label">Buffer %</label>
+                <input type="number" class="form-control" id="bufferPercentage" name="bufferPercentage" value="2" step="0.1">
+              </div>
+              <div class="col-md-3 mb-3">
+                <label for="shrinkagePercentage" class="form-label">Shrinkage %</label>
+                <input type="number" class="form-control" id="shrinkagePercentage" name="shrinkagePercentage" value="0" step="0.1">
+              </div>
+            </div>
+          </div>
+
+          <!-- Estimated Rate Section -->
+          <div class="mb-4">
+            <h6 class="mb-3">Estimated Rate</h6>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="estimatedRate" class="form-label">Estimated Rate</label>
+                <input type="number" class="form-control" id="estimatedRate" name="estimatedRate" placeholder="e.g., 150.00" step="0.01">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="currency" class="form-label">Currency</label>
+                <select class="form-select" id="currency" name="currency">
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vendor & Remarks Section -->
+          <div class="mb-4">
+            <h6 class="mb-3">Vendor & Remarks</h6>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="suggestedVendor" class="form-label">Suggested Vendor</label>
+                <select class="form-select" id="suggestedVendor" name="suggestedVendor">
+                  <option value="">Select vendor...</option>
+                  <option value="vendor1">Vendor 1</option>
+                  <option value="vendor2">Vendor 2</option>
+                  <option value="vendor3">Vendor 3</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="remarks" class="form-label">Remarks</label>
+                <textarea class="form-control" id="remarks" name="remarks" rows="3" placeholder="Any additional notes..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Section -->
+          <div class="mb-4">
+            <div class="card bg-light">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-4">
+                    <small class="text-muted">Base Qty:</small>
+                    <strong id="baseQty">10,000 pcs</strong>
+                  </div>
+                  <div class="col-md-4">
+                    <small class="text-muted">Total Required:</small>
+                    <strong id="totalRequired">0 meters</strong>
+                  </div>
+                  <div class="col-md-4">
+                    <small class="text-muted">Est. Cost:</small>
+                    <strong id="estCost">—</strong>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <small class="text-muted">Total = cons/pc × qty × (1 + buffer%) | Cost = total × rate</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+              <i class="fas fa-times"></i> Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-plus-circle"></i> Add Fabric
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div style="background: #f9fafb; padding: 16px 24px; border-top: 1px solid #e5e7eb; display: flex; justify-content: flex-end; gap: 12px;">
+        <button onclick="closeFabricItemModal()" style="padding: 10px 20px; border: 1px solid #d1d5db; background: white; color: #374151; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;">
+          Cancel
+        </button>
+        <button onclick="saveFabricItem()" style="padding: 10px 20px; border: none; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-save"></i>
+          Save Fabric Item
+        </button>
+      </div>
+    </div>
+
+    <!-- Direct Cost Categories JavaScript -->
+    <script src="scripts/dashboard-inline/block-21.js"></script>
+
+<!-- Process Calculation Preview Service -->
+<script src="process_calculation_preview_service.js"></script>
+
+<!-- Fabric Entry Modal -->
+<div class="modal fade" id="fabricEntryModal" tabindex="-1" aria-labelledby="fabricEntryModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="fabricEntryModalLabel">
+          <i class="fas fa-plus-circle"></i> Add New Fabric
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="fabricEntryForm">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="new_fabric_group" class="form-label">Fabric Group *</label>
+              <input type="text" class="form-control" id="new_fabric_group" placeholder="e.g., Cotton, Polyester, Silk" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="new_fabric_composition" class="form-label">Composition *</label>
+              <input type="text" class="form-control" id="new_fabric_composition" placeholder="e.g., 100% Cotton" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label for="new_fabric_count" class="form-label">Count</label>
+              <input type="text" class="form-control" id="new_fabric_count" placeholder="e.g., 60's">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="new_fabric_construction" class="form-label">Construction</label>
+              <input type="text" class="form-control" id="new_fabric_construction" placeholder="e.g., 2/1 Twill">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="new_fabric_width" class="form-label">Width (inches)</label>
+              <input type="number" class="form-control" id="new_fabric_width" placeholder="e.g., 58">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label for="new_fabric_gsm" class="form-label">GSM</label>
+              <input type="number" class="form-control" id="new_fabric_gsm" placeholder="e.g., 200">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="new_fabric_color" class="form-label">Color</label>
+              <input type="text" class="form-control" id="new_fabric_color" placeholder="e.g., Navy Blue">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="new_fabric_description" class="form-label">Description</label>
+              <input type="text" class="form-control" id="new_fabric_description" placeholder="Optional specifications or notes...">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="saveFabricEntry()">
+          <i class="fas fa-save"></i> Add Fabric
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fabric Specification Modal -->
+<div class="modal fade" id="fabricSpecModal" tabindex="-1" aria-labelledby="fabricSpecModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="fabricSpecModalLabel">Fabric Specifications</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="fabricSpecForm">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="fabricGroup" class="form-label">Fabric Group *</label>
+              <input type="text" class="form-control" id="fabricGroup" name="fabricGroup" placeholder="e.g., Cotton, Polyester, Silk" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="composition" class="form-label">Composition *</label>
+              <input type="text" class="form-control" id="composition" name="composition" placeholder="e.g., 100% Cotton" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="count" class="form-label">Count</label>
+              <input type="text" class="form-control" id="count" name="count" placeholder="e.g., 60's">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="construction" class="form-label">Construction</label>
+              <input type="text" class="form-control" id="construction" name="construction" placeholder="e.g., 2/1 Twill">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="width" class="form-label">Width (inches)</label>
+              <input type="number" class="form-control" id="width" name="width" placeholder="e.g., 58" step="0.1">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="gsm" class="form-label">GSM</label>
+              <input type="number" class="form-control" id="gsm" name="gsm" placeholder="e.g., 200" step="1">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="fabricColor" class="form-label">Color</label>
+              <select class="form-select" id="fabricColor" name="fabricColor" onchange="updateMaterialCalculation()">
+                <option value="">Select color...</option>
+                <option value="White">White</option>
+                <option value="Black">Black</option>
+                <option value="Navy Blue">Navy Blue</option>
+                <option value="Royal Blue">Royal Blue</option>
+                <option value="Sky Blue">Sky Blue</option>
+                <option value="Red">Red</option>
+                <option value="Maroon">Maroon</option>
+                <option value="Green">Green</option>
+                <option value="Olive Green">Olive Green</option>
+                <option value="Yellow">Yellow</option>
+                <option value="Orange">Orange</option>
+                <option value="Pink">Pink</option>
+                <option value="Purple">Purple</option>
+                <option value="Brown">Brown</option>
+                <option value="Grey">Grey</option>
+                <option value="Charcoal">Charcoal</option>
+                <option value="Beige">Beige</option>
+                <option value="Cream">Cream</option>
+                <option value="Ivory">Ivory</option>
+                <option value="Gold">Gold</option>
+                <option value="Silver">Silver</option>
+                <option value="Burgundy">Burgundy</option>
+                <option value="Teal">Teal</option>
+                <option value="Magenta">Magenta</option>
+                <option value="Cyan">Cyan</option>
+                <option value="Lime">Lime</option>
+                <option value="Indigo">Indigo</option>
+                <option value="Custom">Custom Color</option>
+              </select>
+              <small class="text-muted">Select color for material calculation</small>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="fabricDescription" class="form-label">Description</label>
+              <input type="text" class="form-control" id="fabricDescription" name="fabricDescription" placeholder="Additional fabric details...">
+            </div>
+          </div>
+          <!-- Custom Color Input (Hidden by default) -->
+          <div class="row" id="customColorRow" style="display: none;">
+            <div class="col-md-12 mb-3">
+              <label for="customColor" class="form-label">Custom Color Name</label>
+              <input type="text" class="form-control" id="customColor" name="customColor" placeholder="Enter custom color name...">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="saveFabricSpecifications()">
+          <i class="fas fa-save"></i> Add Fabric
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="scripts/dashboard-inline/block-22.js"></script>
+
+<script src="scripts/dashboard-inline/block-23.js"></script>
+
+<!-- Add Customer Modal -->
+<div class="modal-overlay" id="addCustomerModal">
+  <div class="modal-content-customer">
+    <div class="modal-header-customer">
+      <h2>Quick Add Customer</h2>
+      <button class="modal-close-btn" onclick="closeAddCustomerModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body-customer">
+      <form id="addCustomerForm">
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Customer Name <span class="required">*</span></label>
+            <input type="text" id="customerName" class="form-control-customer" placeholder="Customer name" required>
+          </div>
+
+          <div class="form-group-customer">
+            <label>Customer Code <span class="optional">Optional</span></label>
+            <input type="text" id="customerCode" class="form-control-customer" placeholder="Customer code">
+          </div>
+
+          <div class="form-group-customer">
+            <label>Customer Type</label>
+            <select id="customerType" class="form-control-customer">
+              <option value="Direct Buyer" selected>Direct Buyer</option>
+              <option value="Retail Chain">Retail Chain</option>
+              <option value="Wholesaler">Wholesaler</option>
+              <option value="Distributor">Distributor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Address</label>
+            <input type="text" id="customerAddress" class="form-control-customer" placeholder="Full address">
+          </div>
+
+          <div class="form-group-customer">
+            <label>City</label>
+            <input type="text" id="customerCity" class="form-control-customer" placeholder="City">
+          </div>
+
+          <div class="form-group-customer">
+            <label>State</label>
+            <input type="text" id="customerState" class="form-control-customer" placeholder="State">
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Country <span class="required">*</span></label>
+            <select id="customerCountry" class="form-control-customer" required>
+              <option value="">Select country</option>
+              <option value="India" selected>India</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Germany">Germany</option>
+              <option value="Sweden">Sweden</option>
+              <option value="USA">USA</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group-customer">
+            <label>GSTIN</label>
+            <input type="text" id="customerGSTIN" class="form-control-customer" placeholder="GSTIN number">
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Avg Order Qty <span class="optional">Optional</span></label>
+            <input type="number" class="form-control-customer" placeholder="Optional">
+          </div>
+
+          <div class="form-group-customer">
+            <label>Sale Type</label>
+            <select class="form-control-customer">
+              <option value="export" selected>Export</option>
+              <option value="domestic">Domestic</option>
+              <option value="both">Both</option>
+            </select>
+          </div>
+
+          <div class="form-group-customer">
+            <label>Currency</label>
+            <select class="form-control-customer" id="customerCurrency">
+              <option value="USD" selected>USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="INR">INR</option>
+              <option value="CNY">CNY</option>
+              <option value="JPY">JPY</option>
+              <option value="KRW">KRW</option>
+              <option value="BDT">BDT</option>
+              <option value="PKR">PKR</option>
+              <option value="LKR">LKR</option>
+              <option value="VND">VND</option>
+              <option value="IDR">IDR</option>
+              <option value="THB">THB</option>
+              <option value="TRY">TRY</option>
+              <option value="AED">AED</option>
+              <option value="SAR">SAR</option>
+              <option value="EGP">EGP</option>
+              <option value="ZAR">ZAR</option>
+              <option value="BRL">BRL</option>
+              <option value="ARS">ARS</option>
+              <option value="MXN">MXN</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Payment Terms</label>
+            <select class="form-control-customer">
+              <option value="tt" selected>Telegraphic Transfer</option>
+              <option value="lc">Letter of Credit</option>
+              <option value="da">Documents Against Acceptance</option>
+              <option value="dp">Documents Against Payment</option>
+              <option value="advance">Advance Payment</option>
+              <option value="open-account">Open Account</option>
+            </select>
+          </div>
+
+          <div class="form-group-customer">
+            <label>Payment Days</label>
+            <input type="number" class="form-control-customer" value="0" min="0">
+          </div>
+
+          <div class="form-group-customer">
+            <label>Inspection Buffer (days)</label>
+            <input type="number" class="form-control-customer" value="3" min="0">
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>FOB Buffer (days)</label>
+            <input type="number" id="customerFobBufferDays" name="fob_buffer_days" class="form-control-customer" value="7" min="0" step="1" required>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer-customer">
+      <button class="btn-cancel" onclick="closeAddCustomerModal()">Cancel</button>
+      <button class="btn-primary-customer" onclick="createCustomer()">Create Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Customer Modal -->
+<div class="modal-overlay" id="editCustomerModal">
+  <div class="modal-content-customer">
+    <div class="modal-header-customer">
+      <h2>Edit Customer</h2>
+      <button class="modal-close-btn" onclick="closeEditCustomerModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body-customer">
+      <form id="editCustomerForm">
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Customer Name <span class="required">*</span></label>
+            <input type="text" id="editCustomerName" class="form-control-customer" placeholder="Customer name" required>
+          </div>
+
+          <div class="form-group-customer">
+            <label>Supplier Code <span class="optional">Optional</span></label>
+            <input type="text" id="editSupplierCode" class="form-control-customer" placeholder="Optional">
+          </div>
+
+          <div class="form-group-customer">
+            <label>Status</label>
+            <select id="editStatus" class="form-control-customer">
+              <option value="potential">Potential</option>
+              <option value="active">Active</option>
+              <option value="deactivated">Deactivated</option>
+              <option value="blacklisted">Blacklisted</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Business Type</label>
+            <select id="editCustomerModalBusinessType" class="form-control-customer">
+              <option value="">Select type</option>
+              <option value="direct-buyer">Direct Buyer</option>
+              <option value="retail-chain">Retail Chain</option>
+              <option value="wholesaler">Wholesaler</option>
+              <option value="distributor">Distributor</option>
+            </select>
+          </div>
+
+          <div class="form-group-customer">
+            <label>Region</label>
+            <select id="editRegion" class="form-control-customer">
+              <option value="">All Regions</option>
+              <option value="europe">Europe</option>
+              <option value="asia">Asia</option>
+              <option value="americas">Americas</option>
+              <option value="middle-east">Middle East</option>
+            </select>
+          </div>
+
+          <div class="form-group-customer">
+            <label>Country <span class="required">*</span></label>
+            <select id="editCustomerModalCountry" class="form-control-customer" required>
+              <option value="">Select country</option>
+              <option value="uk">United Kingdom</option>
+              <option value="germany">Germany</option>
+              <option value="sweden">Sweden</option>
+              <option value="france">France</option>
+              <option value="spain">Spain</option>
+              <option value="italy">Italy</option>
+              <option value="netherlands">Netherlands</option>
+              <option value="belgium">Belgium</option>
+              <option value="denmark">Denmark</option>
+              <option value="norway">Norway</option>
+              <option value="finland">Finland</option>
+              <option value="usa">United States</option>
+              <option value="canada">Canada</option>
+              <option value="australia">Australia</option>
+              <option value="japan">Japan</option>
+              <option value="south-korea">South Korea</option>
+              <option value="china">China</option>
+              <option value="india">India</option>
+              <option value="bangladesh">Bangladesh</option>
+              <option value="pakistan">Pakistan</option>
+              <option value="sri-lanka">Sri Lanka</option>
+              <option value="vietnam">Vietnam</option>
+              <option value="indonesia">Indonesia</option>
+              <option value="thailand">Thailand</option>
+              <option value="turkey">Turkey</option>
+              <option value="uae">UAE</option>
+              <option value="saudi-arabia">Saudi Arabia</option>
+              <option value="egypt">Egypt</option>
+              <option value="south-africa">South Africa</option>
+              <option value="brazil">Brazil</option>
+              <option value="argentina">Argentina</option>
+              <option value="mexico">Mexico</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Avg Order Qty <span class="optional">Optional</span></label>
+            <input type="number" id="editAvgOrderQty" class="form-control-customer" placeholder="Optional">
+          </div>
+
+          <div class="form-group-customer">
+            <label>Sale Type</label>
+            <select id="editSaleType" class="form-control-customer">
+              <option value="export">Export</option>
+              <option value="domestic">Domestic</option>
+              <option value="both">Both</option>
+            </select>
+          </div>
+
+          <div class="form-group-customer">
+            <label>Currency</label>
+            <select id="editCustomerModalCurrency" class="form-control-customer">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="INR">INR</option>
+              <option value="CNY">CNY</option>
+              <option value="JPY">JPY</option>
+              <option value="KRW">KRW</option>
+              <option value="BDT">BDT</option>
+              <option value="PKR">PKR</option>
+              <option value="LKR">LKR</option>
+              <option value="VND">VND</option>
+              <option value="IDR">IDR</option>
+              <option value="THB">THB</option>
+              <option value="TRY">TRY</option>
+              <option value="AED">AED</option>
+              <option value="SAR">SAR</option>
+              <option value="EGP">EGP</option>
+              <option value="ZAR">ZAR</option>
+              <option value="BRL">BRL</option>
+              <option value="ARS">ARS</option>
+              <option value="MXN">MXN</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Payment Terms</label>
+            <select id="editPaymentTerms" class="form-control-customer">
+              <option value="tt">Telegraphic Transfer</option>
+              <option value="lc">Letter of Credit</option>
+              <option value="da">Documents Against Acceptance</option>
+              <option value="dp">Documents Against Payment</option>
+              <option value="advance">Advance Payment</option>
+              <option value="open-account">Open Account</option>
+            </select>
+          </div>
+
+          <div class="form-group-customer">
+            <label>Payment Days</label>
+            <input type="number" id="editPaymentDays" class="form-control-customer" value="0" min="0">
+          </div>
+
+          <div class="form-group-customer">
+            <label>Inspection Buffer (days)</label>
+            <input type="number" id="editInspectionBuffer" class="form-control-customer" value="3" min="0">
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>FOB Buffer (days)</label>
+            <input type="number" id="editFOBBuffer" name="fob_buffer_days" class="form-control-customer" value="7" min="0" step="1" required>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer-customer">
+      <button class="btn-cancel" onclick="closeEditCustomerModal()">Cancel</button>
+      <button class="btn-primary-customer" onclick="updateCustomer()">Save Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Department Modal -->
+<div class="modal-overlay" id="editDepartmentModal" style="display: none;">
+  <div class="modal-content-customer">
+    <div class="modal-header-customer">
+      <h2>Edit Department</h2>
+      <button class="modal-close-btn" onclick="closeEditDepartmentModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body-customer">
+      <form id="editDepartmentForm">
+        <!-- Basic Information -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 0 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB;">Basic Information</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Department Code <span class="required">*</span></label>
+            <input type="text" id="editDeptCode" class="form-control-customer" placeholder="e.g., KIDS, WOMEN" required>
+          </div>
+          <div class="form-group-customer">
+            <label>Department Name <span class="required">*</span></label>
+            <input type="text" id="editDeptName" class="form-control-customer" placeholder="e.g., Kids Wear, Women's Fashion" required>
+          </div>
+          <div class="form-group-customer">
+            <label>Description</label>
+            <input type="text" id="editDeptDescription" class="form-control-customer" placeholder="Brief description of the department">
+          </div>
+        </div>
+
+        <!-- Contact Information -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB;">Contact Information</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Contact Person</label>
+            <input type="text" id="editDeptContactPerson" class="form-control-customer" placeholder="Name of the contact person">
+          </div>
+          <div class="form-group-customer">
+            <label>Email</label>
+            <input type="email" id="editDeptEmail" class="form-control-customer" placeholder="contact@example.com">
+          </div>
+          <div class="form-group-customer">
+            <label>Phone</label>
+            <input type="text" id="editDeptPhone" class="form-control-customer" placeholder="+1 234 567 8900">
+          </div>
+        </div>
+
+        <!-- Product Categories -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB;">Product Categories</h4>
+
+        <div class="form-group-customer">
+          <label>Select Categories</label>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px;">
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Shirts"> Shirts
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="T-Shirts"> T-Shirts
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Pants"> Pants
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Jeans"> Jeans
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Dresses"> Dresses
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Skirts"> Skirts
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Jackets"> Jackets
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Sweaters"> Sweaters
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Blouses"> Blouses
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Shorts"> Shorts
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Activewear"> Activewear
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Lingerie"> Lingerie
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Sleepwear"> Sleepwear
+            </label>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #374151; cursor: pointer;">
+              <input type="checkbox" name="editDeptCategories" value="Accessories"> Accessories
+            </label>
+          </div>
+        </div>
+
+        <!-- Capacity Information -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB;">Capacity Information</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Monthly Capacity (pieces)</label>
+            <input type="number" id="editDeptMonthlyCapacity" class="form-control-customer" placeholder="0" min="0">
+          </div>
+          <div class="form-group-customer">
+            <label>Annual Target (pieces)</label>
+            <input type="number" id="editDeptAnnualTarget" class="form-control-customer" placeholder="0" min="0">
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Create Plan Modal -->
+<div class="modal-overlay" id="createPlanModal" style="display: none;">
+  <div class="modal-content-customer">
+    <div class="modal-header-customer">
+      <h2>Create Production Plan</h2>
+      <button class="modal-close-btn" onclick="closeCreatePlanModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body-customer">
+      <form id="createPlanForm">
+        <!-- Basic Information -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 0 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB;">Plan Information</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Plan Name <span class="required">*</span></label>
+            <input type="text" id="planName" class="form-control-customer" placeholder="e.g., Q1 Production Plan" required>
+          </div>
+          <div class="form-group-customer">
+            <label>Plan Type <span class="required">*</span></label>
+            <select id="planType" class="form-control-customer" required>
+              <option value="">Select plan type</option>
+              <option value="production">Production Plan</option>
+              <option value="capacity">Capacity Plan</option>
+              <option value="manpower">Manpower Plan</option>
+              <option value="material">Material Plan</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB;">Timeline</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Start Date <span class="required">*</span></label>
+            <input type="date" id="startDate" class="form-control-customer" required>
+          </div>
+          <div class="form-group-customer">
+            <label>End Date <span class="required">*</span></label>
+            <input type="date" id="endDate" class="form-control-customer" required>
+          </div>
+        </div>
+
+        <!-- Targets -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB;">Production Targets</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Target Quantity (pieces) <span class="required">*</span></label>
+            <input type="number" id="targetQuantity" class="form-control-customer" placeholder="0" min="0" required>
+          </div>
+          <div class="form-group-customer">
+            <label>Daily Target (pieces)</label>
+            <input type="number" id="dailyTarget" class="form-control-customer" placeholder="0" min="0">
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Target Efficiency (%)</label>
+            <input type="number" id="targetEfficiency" class="form-control-customer" placeholder="60" min="0" max="100">
+          </div>
+          <div class="form-group-customer">
+            <label>Number of Lines</label>
+            <input type="number" id="numberOfLines" class="form-control-customer" placeholder="3" min="1">
+          </div>
+        </div>
+
+        <!-- Resources -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB;">Resource Allocation</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Required Machines</label>
+            <input type="number" id="requiredMachines" class="form-control-customer" placeholder="96" min="0">
+          </div>
+          <div class="form-group-customer">
+            <label>Required Manpower</label>
+            <input type="number" id="requiredManpower" class="form-control-customer" placeholder="110" min="0">
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Notes</label>
+            <textarea id="planNotes" class="form-control-customer" rows="3" placeholder="Additional notes for this plan..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add Component Modal -->
+<div class="modal-overlay" id="addComponentModal" style="display: none;">
+  <div class="modal-content-customer" style="max-width: 900px;">
+    <div class="modal-header-customer">
+      <h2>Add New Component</h2>
+      <button class="modal-close-btn" onclick="closeAddComponentModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body-customer">
+      <form id="addComponentForm">
+        <!-- Basic Information -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 0 0 16px 0; padding-bottom: 8px; border-bottom: 2px solid #000000;">Basic Information</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Product Type <span class="required">*</span></label>
+            <select id="productType" class="form-control-customer" required>
+              <option value="">Select product type</option>
+              <option value="womans-pant">WOMANS PANT (ladies)</option>
+              <option value="shirt">Shirt</option>
+              <option value="dress">Dress</option>
+              <option value="romper">Romper</option>
+              <option value="jacket">Jacket</option>
+              <option value="skirt">Skirt</option>
+              <option value="blouse">Blouse</option>
+            </select>
+          </div>
+          <div class="form-group-customer">
+            <label>Component Name <span class="required">*</span></label>
+            <input type="text" id="componentName" class="form-control-customer" placeholder="e.g., Front Body, Back Body, Sleeves" required>
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer span-2">
+            <label>Description</label>
+            <textarea id="componentDescription" class="form-control-customer" rows="2" placeholder="Optional description of the component"></textarea>
+          </div>
+        </div>
+
+        <!-- SAM Values -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 2px solid #000000;">SAM Values</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Machine SAM (minutes) <span class="required">*</span></label>
+            <input type="number" id="machineSAM" class="form-control-customer" value="0" step="0.1" min="0" oninput="calculateTotalSAM()" required>
+          </div>
+          <div class="form-group-customer">
+            <label>Handwork SAM (minutes) <span class="required">*</span></label>
+            <input type="number" id="handworkSAM" class="form-control-customer" value="0" step="0.1" min="0" oninput="calculateTotalSAM()" required>
+          </div>
+          <div class="form-group-customer">
+            <label>Total SAM:</label>
+            <input type="text" id="totalSAM" class="form-control-customer" value="0.0 minutes" readonly style="background-color: #f9fafb;">
+          </div>
+        </div>
+
+        <!-- Production Parameters -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 2px solid #000000;">Production Parameters</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Machines per Line</label>
+            <input type="number" id="machinesPerLine" class="form-control-customer" value="1" min="1" oninput="calculateProduction()">
+          </div>
+          <div class="form-group-customer">
+            <label>Production Lines Required</label>
+            <input type="number" id="productionLines" class="form-control-customer" value="1" min="1" oninput="calculateProduction()">
+          </div>
+          <div class="form-group-customer">
+            <label>Target Efficiency (%)</label>
+            <input type="number" id="targetEfficiency" class="form-control-customer" value="45" min="0" max="100" oninput="calculateProduction()">
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Recut Panels</label>
+            <input type="number" id="recutPanels" class="form-control-customer" value="0" min="0" oninput="calculateProduction()">
+          </div>
+          <div class="form-group-customer">
+            <label>Output per Day per Line:</label>
+            <input type="text" id="outputPerLine" class="form-control-customer" value="— pcs" readonly style="background-color: #f9fafb;">
+            <small style="color: #6b7280; font-size: 11px;">Formula: (600 × Machines × Efficiency%) ÷ Total SAM (10-hour day)</small>
+          </div>
+          <div class="form-group-customer">
+            <label>Daily Production Target:</label>
+            <input type="text" id="dailyTarget" class="form-control-customer" value="— pcs" readonly style="background-color: #f9fafb;">
+            <small style="color: #6b7280; font-size: 11px;">Formula: Output per Line × Production Lines</small>
+          </div>
+        </div>
+
+        <!-- Target Cost per Piece -->
+        <h4 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 24px 0 16px 0; padding-bottom: 8px; border-bottom: 2px solid #000000;">Target Cost per Piece</h4>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Cutting Cost / pc</label>
+            <input type="number" id="cuttingCost" class="form-control-customer" value="0" min="0" step="0.01" oninput="calculateTotalCost()">
+          </div>
+          <div class="form-group-customer">
+            <label>Stitching Cost / pc</label>
+            <input type="number" id="stitchingCost" class="form-control-customer" value="0" min="0" step="0.01" oninput="calculateTotalCost()">
+          </div>
+          <div class="form-group-customer">
+            <label>Finishing Cost / pc</label>
+            <input type="number" id="finishingCost" class="form-control-customer" value="0" min="0" step="0.01" oninput="calculateTotalCost()">
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer span-2">
+            <label>Total Cost per Piece:</label>
+            <input type="text" id="totalCost" class="form-control-customer" value="₹0.00" readonly style="background-color: #f9fafb; font-weight: 600;">
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add Address Modal - DISABLED TO PREVENT CONFLICT -->
+<div class="modal-overlay" id="addAddressModal" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; position: fixed !important; left: -9999px !important; top: -9999px !important;">
+  <div class="modal-content-customer">
+    <div class="modal-header-customer">
+      <h2>Add New Address</h2>
+      <button class="modal-close-btn" onclick="closeAddAddressModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body-customer">
+      <p style="color: #6B7280; font-size: 14px; margin-bottom: 20px;">Add a new address for this customer.</p>
+      
+      <form id="addAddressForm">
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Address Type <span class="required">*</span></label>
+            <select id="addressType" class="form-control-customer" required>
+              <option value="">Select address type</option>
+              <option value="billing">Billing Address</option>
+              <option value="shipping">Shipping Address</option>
+              <option value="warehouse">Warehouse Address</option>
+              <option value="office">Office Address</option>
+              <option value="document">Document Address</option>
+            </select>
+          </div>
+          <div class="form-group-customer">
+            <label>Address Name</label>
+            <input type="text" id="addressName" class="form-control-customer" placeholder="e.g., Main Office, Warehouse 1">
+          </div>
+        </div>
+
+        <div class="form-group-customer">
+          <label>Street Address <span class="required">*</span></label>
+          <input type="text" id="streetAddress" class="form-control-customer" placeholder="Street address" required>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>City <span class="required">*</span></label>
+            <input type="text" id="addressCity" class="form-control-customer" placeholder="City" required>
+          </div>
+          <div class="form-group-customer">
+            <label>State <span class="required">*</span></label>
+            <input type="text" id="addressState" class="form-control-customer" placeholder="State" required>
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Country <span class="required">*</span></label>
+            <select id="addressCountry" class="form-control-customer" required>
+              <option value="">Select country</option>
+              <option value="germany">Germany</option>
+              <option value="belgium">Belgium</option>
+              <option value="india">India</option>
+              <option value="netherlands">Netherlands</option>
+              <option value="france">France</option>
+              <option value="uk">United Kingdom</option>
+              <option value="usa">United States</option>
+            </select>
+          </div>
+          <div class="form-group-customer">
+            <label>Postal Code <span class="required">*</span></label>
+            <input type="text" id="postalCode" class="form-control-customer" placeholder="Postal code" required>
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Contact Person</label>
+            <input type="text" id="addressContactPerson" class="form-control-customer" placeholder="Contact person name">
+          </div>
+          <div class="form-group-customer">
+            <label>Phone</label>
+            <input type="text" id="addressPhone" class="form-control-customer" placeholder="+1 234 567 8900">
+          </div>
+        </div>
+
+        <div class="form-group-customer">
+          <label>Email</label>
+          <input type="email" id="addressEmail" class="form-control-customer" placeholder="email@example.com">
+        </div>
+
+        <div class="form-group-customer" style="margin-top: 16px;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="setPrimaryAddress">
+            <span style="font-size: 14px; color: #374151;">Set as primary address for this type</span>
+          </label>
+        </div>
+
+        <div class="form-row-customer" style="margin-top: 20px;">
+          <div class="form-group-customer" style="display: flex; gap: 10px; align-items: flex-end;">
+            <button type="button" class="btn-cancel" onclick="closeAddAddressModal()" style="flex: 1; padding: 12px; border: 1px solid #d1d5db; background: white; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; color: #374151;">Cancel</button>
+            <button type="button" class="btn-primary-customer" onclick="saveAddress()" style="flex: 1; padding: 12px; border: none; background: #3b82f6; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; color: white;">Save Address</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add Service Provider Modal - DISABLED TO PREVENT CONFLICT -->
+<div class="modal-overlay" id="addProviderModal" style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; position: fixed !important; left: -9999px !important; top: -9999px !important;">
+  <div class="modal-content-customer">
+    <div class="modal-header-customer">
+      <h2>Add New Service Provider</h2>
+      <button class="modal-close-btn" onclick="closeAddProviderModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body-customer">
+      <p style="color: #6B7280; font-size: 14px; margin-bottom: 20px;">Add a new service provider for this customer.</p>
+      
+      <form id="addProviderForm">
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Provider Type <span class="required">*</span></label>
+            <select id="providerType" class="form-control-customer" required>
+              <option value="">Select provider type</option>
+              <option value="freight-forwarder">Freight Forwarder</option>
+              <option value="cha">Clearing House Agent</option>
+              <option value="inspection">Inspection Agency</option>
+              <option value="testing">Testing Laboratory</option>
+              <option value="logistics">Logistics Partner</option>
+            </select>
+          </div>
+          <div class="form-group-customer">
+            <label>Provider Name <span class="required">*</span></label>
+            <input type="text" id="providerName" class="form-control-customer" placeholder="Provider name" required>
+          </div>
+        </div>
+
+        <div class="form-row-customer">
+          <div class="form-group-customer">
+            <label>Contact Person</label>
+            <input type="text" id="providerContactPerson" class="form-control-customer" placeholder="Contact person name">
+          </div>
+          <div class="form-group-customer">
+            <label>Phone</label>
+            <input type="text" id="providerPhone" class="form-control-customer" placeholder="+1 234 567 8900">
+          </div>
+        </div>
+
+        <div class="form-group-customer">
+          <label>Email</label>
+          <input type="email" id="providerEmail" class="form-control-customer" placeholder="email@example.com">
+        </div>
+
+        <div class="form-group-customer">
+          <label>Address</label>
+          <input type="text" id="providerAddress" class="form-control-customer" placeholder="Provider address">
+        </div>
+
+        <div class="form-group-customer">
+          <label>Specialization</label>
+          <textarea id="providerSpecialization" class="form-control-customer" rows="3" placeholder="Areas of expertise, certifications, etc." style="resize: vertical;"></textarea>
+        </div>
+
+        <div class="form-group-customer" style="margin-top: 16px;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="setPreferredProvider">
+            <span style="font-size: 14px; color: #374151;">Mark as preferred provider for this type</span>
+          </label>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/data/customers.js"></script>
+<script src="scripts/dashboard-inline/block-24.js"></script>
+<script src="js/data/home-performance.js"></script>
+<script src="js/modules/home-performance.js"></script>
+<script src="js/nav-sidebar.js"></script>
+</body>
+</html>

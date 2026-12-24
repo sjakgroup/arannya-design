@@ -1,0 +1,312 @@
+/* Shipping Management Cards Styles */
+.shipping-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.shipping-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.shipping-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.shipping-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.shipping-card-header h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.live-badge {
+  font-size: 0.625rem;
+  color: #10b981;
+  font-weight: 500;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.live-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.shipping-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* Card Icons */
+.shipping-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.shipping-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 0 16px 16px 0;
+}
+
+/* Individual Card Colors - matching the image design */
+.shipping-card:nth-child(1) {
+  border-left: 4px solid #6b7280;
+}
+
+.shipping-card:nth-child(1) .shipping-card-header::before {
+  content: '📦';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #f3f4f6;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.shipping-card:nth-child(2) {
+  border-left: 4px solid #10b981;
+}
+
+.shipping-card:nth-child(2) .shipping-card-header::before {
+  content: '📋';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #d1fae5;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.shipping-card:nth-child(3) {
+  border-left: 4px solid #f59e0b;
+}
+
+.shipping-card:nth-child(3) .shipping-card-header::before {
+  content: '⚠️';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #fef3c7;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.shipping-card:nth-child(4) {
+  border-left: 4px solid #ef4444;
+}
+
+.shipping-card:nth-child(4) .shipping-card-header::before {
+  content: '✅';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #fee2e2;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.shipping-card:nth-child(5) {
+  border-left: 4px solid #ec4899;
+}
+
+.shipping-card:nth-child(5) .shipping-card-header::before {
+  content: '🚚';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #fce7f3;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.shipping-card:nth-child(6) {
+  border-left: 4px solid #8b5cf6;
+}
+
+.shipping-card:nth-child(6) .shipping-card-header::before {
+  content: '📅';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #ede9fe;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.shipping-card:nth-child(7) {
+  border-left: 4px solid #06b6d4;
+}
+
+.shipping-card:nth-child(7) .shipping-card-header::before {
+  content: '🎯';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #cffafe;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.shipping-card:nth-child(8) {
+  border-left: 4px solid #14b8a6;
+}
+
+.shipping-card:nth-child(8) .shipping-card-header::before {
+  content: '📍';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #ccfbf1;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.shipping-card:nth-child(9) {
+  border-left: 4px solid #f97316;
+}
+
+.shipping-card:nth-child(9) .shipping-card-header::before {
+  content: '🔍';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #fed7aa;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.shipping-card:nth-child(10) {
+  border-left: 4px solid #84cc16;
+}
+
+.shipping-card:nth-child(10) .shipping-card-header::before {
+  content: '📊';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background: #ecfccb;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .shipping-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+  
+  .shipping-card {
+    padding: 1rem;
+  }
+  
+  .shipping-card-header h3 {
+    font-size: 0.75rem;
+  }
+  
+  .shipping-value {
+    font-size: 1.25rem;
+  }
+  
+  .live-badge {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .shipping-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

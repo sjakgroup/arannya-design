@@ -1,0 +1,110 @@
+<main class="sewing-tv" data-sewing-tv>
+  <div class="sewing-tv-alert" data-tv-alert role="status" aria-live="polite" hidden></div>
+  <div class="sewing-tv-floating-bar" data-tv-floating-bar>
+    <span class="sewing-tv-floating-live"></span>
+    <strong>TV MODE ON</strong>
+    <span data-tv-floating-slide>Slide 1/1</span>
+    <span class="sewing-tv-escape-hint">Esc to exit</span>
+    <button type="button" data-tv-floating-slide-toggle>Auto Slide: ON</button>
+    <button type="button" data-tv-mode-off>TV Mode: OFF</button>
+  </div>
+  <header class="sewing-tv-header">
+    <div class="sewing-tv-header-inner">
+      <div class="sewing-tv-brand">
+        <div class="sewing-tv-mark"><span>LIVE</span><small>TV-01</small></div>
+        <div class="sewing-tv-title-block">
+          <div class="sewing-tv-title-row">
+            <h1 data-tv-unit-title>SEWING FLOOR TV COMMAND</h1>
+            <span class="sewing-tv-live" data-tv-sync-badge><i aria-hidden="true"></i> OPERATOR FEED SYNCED</span>
+          </div>
+          <p class="sewing-tv-shiftline">
+            <span data-tv-date></span>
+            <span data-tv-shift-status>Loading shift status…</span>
+            <span>Hourly Target vs. Actual · WIP · IE Formula Audit · SMV Gold Coins</span>
+            <span data-tv-sync-time></span>
+            <span data-tv-clock></span>
+          </p>
+        </div>
+      </div>
+      <div class="sewing-tv-header-actions">
+        <div class="sewing-tv-date-control">
+          <button class="sewing-tv-control-button" type="button" data-tv-date-live aria-pressed="true">Live: ON</button>
+          <label class="sewing-tv-unit-control">
+            <span>REPORT DATE</span>
+            <input type="date" data-tv-date-input aria-label="Report date" />
+          </label>
+        </div>
+        <label class="sewing-tv-unit-control">
+          <span>MANUFACTURING UNIT</span>
+          <select data-tv-unit aria-label="Manufacturing unit"></select>
+        </label>
+        <div class="sewing-tv-floor-kpis" aria-label="Floor-wide production KPIs">
+          <div class="sewing-tv-floor-kpi"><span>FLOOR OUTPUT</span><strong data-tv-floor-output>—</strong><small>built / day target · pcs</small></div>
+          <div class="sewing-tv-floor-kpi"><span>FLOOR WIP</span><strong data-tv-floor-wip>—</strong><small>physical WIP feed unavailable</small></div>
+          <div class="sewing-tv-floor-kpi"><span>ACTIVE MP</span><strong data-tv-floor-mp>—</strong><small>allocated operators</small></div>
+          <div class="sewing-tv-floor-kpi sewing-tv-coins-kpi"><span>SMV COINS</span><strong data-tv-floor-coins>—</strong><small>earned today</small></div>
+        </div>
+        <button class="sewing-tv-control-button" type="button" data-tv-slide-toggle aria-pressed="true">Auto Slide: ON</button>
+        <button class="sewing-tv-control-button sewing-tv-mode-button" type="button" data-tv-mode-toggle aria-pressed="false">TV Mode: OFF</button>
+        <button class="sewing-tv-feed-toggle" type="button" data-tv-auto-feed aria-pressed="false" title="Auto Feed writes one piece every five seconds to saved daily production actuals.">
+          Auto Feed: <strong data-tv-auto-label>OFF</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sewing-tv-condition-strip" data-tv-condition-strip role="status" aria-live="polite" hidden>
+    <span class="sewing-tv-red-light" aria-hidden="true"></span>
+    <strong>CONDITION · RED ZONE</strong>
+    <span class="sewing-tv-condition-message" data-tv-condition-message></span>
+  </div>
+
+  <section class="sewing-tv-podium" aria-label="Live line performance ranking">
+    <article class="sewing-tv-podium-card podium-best" data-tv-podium="best"></article>
+    <article class="sewing-tv-podium-card podium-middle" data-tv-podium="middle"></article>
+    <article class="sewing-tv-podium-card podium-worst" data-tv-podium="worst"></article>
+  </section>
+
+  <div class="sewing-tv-main">
+    <div class="sewing-tv-slide-bar">
+      <div><strong>Floor Auto-Sliding</strong><span data-tv-slide-info>Showing Page 1 of 1 · Focus: —</span></div>
+      <div class="sewing-tv-slide-actions">
+        <button type="button" data-tv-slide-prev>◀ Prev</button>
+        <button type="button" data-tv-slide-next>Next ▶</button>
+      </div>
+    </div>
+    <section class="sewing-tv-lines" data-tv-lines aria-label="Live sewing line cards">
+      <div class="sewing-tv-empty">Loading approved production lines…</div>
+    </section>
+
+    <section class="sewing-tv-audit-card" aria-labelledby="sewing-tv-audit-title">
+      <div class="sewing-tv-audit-heading">
+        <div>
+          <span class="sewing-tv-eyebrow">LIVE DATA &amp; IE FORMULA CROSS-CHECK</span>
+          <h2 id="sewing-tv-audit-title">Live Data &amp; IE Formula Cross-Check (Real-Time Accuracy Audit)</h2>
+        </div>
+        <div class="sewing-tv-audit-status">
+          <span class="sewing-tv-audit-badge" data-tv-audit-badge>VERIFYING…</span>
+          <span class="sewing-tv-completed-hours" data-tv-completed-shift>Completed Hrs Capped: —</span>
+        </div>
+      </div>
+      <p class="sewing-tv-audit-intro">Verifies <code>∑(H1..H12) = Today Output</code>, <code>Produce Mins = Output × SMV</code>, <code>Avl Mins = Act MP × Completed Hrs × 60</code>, and <code>SMV Eff%</code>. Cards show H1–H8; audit totals include all 12 report hours.</p>
+      <div class="sewing-tv-audit-scroll" tabindex="0" role="region" aria-label="Live IE formula verification table">
+        <table class="sewing-tv-audit-table">
+          <thead>
+            <tr>
+              <th>Line &amp; Style</th><th>Act MP</th><th>SMV</th><th>Hr Tgt</th><th>Target Now</th>
+              <th>Today Output</th><th>Variance</th><th>Target Ach%</th><th>Avl. Mins</th>
+              <th>Produce Mins</th><th>Profit / Loss</th><th>SMV Eff%</th><th>Data Check</th>
+            </tr>
+          </thead>
+          <tbody data-tv-audit-rows>
+            <tr><td colspan="13" class="sewing-tv-empty">Loading verification data…</td></tr>
+          </tbody>
+          <tfoot data-tv-audit-total></tfoot>
+        </table>
+      </div>
+      <p class="sewing-tv-audit-note">Act MP = saved actual manpower (or Tailor + Helper + Checker + Pressman when unavailable) · Target Now = Hr Target × Completed Hrs · Today Output = Σ(H1…H12) · Variance = Today Output − Target Now · Target Ach% = Today Output ÷ Target Now × 100 · Avl. Mins = Act MP × Completed Hrs × 60 · Produce Mins = Today Output × SMV · Profit / Loss = Produce Mins − Avl. Mins · SMV Eff% = Produce Mins ÷ Avl. Mins × 100</p>
+    </section>
+  </div>
+</main>

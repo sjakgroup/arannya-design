@@ -1,0 +1,241 @@
+<section class="content-section ta-tracking-page" id="ta-tracking-section" style="display: none;">
+  <header class="ta-page-header">
+    <div>
+      <div class="ta-page-breadcrumb">Home <span>/</span> T&amp;A Tracker</div>
+      <div class="ta-title-row">
+        <h1>Confirmed Styles T&amp;A</h1>
+        <span class="ta-style-count-pill" data-role="style-count-pill">0 Confirmed Styles</span>
+      </div>
+      <p data-role="page-subtitle">Track pre-production and shipment milestones.</p>
+    </div>
+    <div class="ta-header-actions">
+      <nav class="ta-view-switch" aria-label="T&A view">
+        <button type="button" class="is-active" data-action="set-view" data-view="styles" aria-pressed="true">Style Overview</button>
+        <button type="button" data-action="set-view" data-view="tasks" aria-pressed="false">Action Queue</button>
+      </nav>
+      <button type="button" class="ta-export-btn" data-action="export-excel">Export Excel</button>
+      <button type="button" class="ta-export-btn ta-export-btn-dark" data-action="export-pdf">Export PDF</button>
+      <button type="button" class="ta-export-btn" data-action="open-buyer-lead-time">Buyer Lead Time</button>
+    </div>
+  </header>
+
+  <div class="ta-workbench-message" data-role="page-message" role="status" aria-live="polite" hidden></div>
+
+  <main class="ta-workbench-main">
+    <section class="ta-workbench-kpis" aria-label="Milestone status summary">
+      <button type="button" class="ta-kpi-card is-active" data-action="set-status" data-status="ALL">
+        <span>Confirmed Styles</span><strong data-kpi="styles">0</strong>
+      </button>
+      <button type="button" class="ta-kpi-card is-overdue" data-action="set-status" data-status="Overdue">
+        <span>Overdue Milestones</span><strong data-kpi="overdue">0</strong>
+      </button>
+      <button type="button" class="ta-kpi-card" data-action="set-status" data-status="Due Soon">
+        <span>Due Soon</span><strong data-kpi="due">0</strong>
+      </button>
+      <button type="button" class="ta-kpi-card" data-action="set-status" data-status="Done">
+        <span>Completed Milestones</span><strong data-kpi="done">0</strong>
+      </button>
+      <button type="button" class="ta-kpi-card is-delay" data-action="set-status" data-status="Delay Done">
+        <span>Completed with Delay</span><strong data-kpi="delay">0</strong>
+      </button>
+    </section>
+
+    <section class="ta-filter-panel" aria-label="Filter styles and milestone tasks">
+      <div class="ta-filter-row">
+        <label class="ta-search">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <span class="visually-hidden">Search styles or milestones</span>
+          <input type="search" data-filter="search" placeholder="Search style, buyer, department or milestone">
+        </label>
+        <label><span class="visually-hidden">Filter by buyer</span><select data-filter="buyer"><option value="">All Buyers</option></select></label>
+        <label><span class="visually-hidden">Filter by team</span><select data-filter="team"><option value="">All Teams</option></select></label>
+        <label><span class="visually-hidden">Filter by responsible department</span><select data-filter="department"><option value="">All Departments</option></select></label>
+        <label><span class="visually-hidden">Filter by owner</span><select data-filter="owner"><option value="">All Owners</option></select></label>
+        <label><span class="visually-hidden">Filter by style</span><select data-filter="style"><option value="">All Styles</option></select></label>
+        <label><span class="visually-hidden">Filter by status</span><select data-filter="status">
+          <option value="ALL">All Task Statuses</option>
+          <option value="Done">Done</option>
+          <option value="Delay Done">Delay Done</option>
+          <option value="Overdue">Overdue</option>
+          <option value="Due Soon">Due Soon</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Blocked">Blocked</option>
+        </select></label>
+        <label><span class="visually-hidden">Rows per page</span><select data-filter="page-size">
+          <option value="12">12 / page</option>
+          <option value="25">25 / page</option>
+          <option value="50">50 / page</option>
+          <option value="100">100 / page</option>
+        </select></label>
+      </div>
+      <div class="ta-date-filter-row">
+        <label>PCD From<input type="date" data-filter="pcd-from"></label>
+        <label>To<input type="date" data-filter="pcd-to"></label>
+        <label>FOB From<input type="date" data-filter="fob-from"></label>
+        <label>To<input type="date" data-filter="fob-to"></label>
+        <button type="button" class="ta-clear-button" data-action="clear-filters">Clear filters</button>
+        <span data-role="page-indicator"></span>
+      </div>
+    </section>
+
+    <section class="ta-view-panel" data-view-panel="styles" aria-label="Style milestone overview">
+      <div class="ta-style-legend">
+        <span>Click any milestone to view remarks or update status</span>
+        <span class="ta-legend-dots">
+          <span><i class="is-done"></i>Done</span>
+          <span><i class="is-overdue"></i>Overdue</span>
+          <span><i class="is-due"></i>Due Soon</span>
+          <span><i class="is-pending"></i>Pending</span>
+          <span><i class="is-unset"></i>Not Set</span>
+        </span>
+      </div>
+      <div class="ta-style-grid-scroll" data-role="style-cards"></div>
+      <div class="ta-workbench-empty" data-role="styles-empty" hidden>No styles match your current filters.</div>
+    </section>
+
+    <section class="ta-view-panel" data-view-panel="tasks" hidden aria-label="Milestone action queue">
+      <div class="ta-action-queue-card">
+        <div class="ta-queue-head">
+          <span class="ta-queue-title">Action Queue</span>
+          <span class="ta-queue-count" data-role="queue-count">0 open</span>
+          <span class="ta-queue-note">Sorted by target date · Overdue first</span>
+        </div>
+        <div class="ta-action-queue-scroll">
+          <div class="ta-queue-list" data-role="action-rows"></div>
+          <div class="ta-workbench-empty" data-role="tasks-empty" hidden>No milestones match your filters.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ta-pagination">
+      <span data-role="pagination-summary"></span>
+      <div>
+        <button type="button" class="ta-page-button" data-action="previous-page">Previous</button>
+        <button type="button" class="ta-page-button" data-action="next-page">Next</button>
+      </div>
+    </footer>
+
+    <section class="ta-workbench-detail" data-role="detail-view" hidden aria-label="Selected style milestone details">
+      <div class="ta-detail-pagebar">
+        <button type="button" class="ta-detail-back" data-action="back-to-list"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back</button>
+        <span>Home <span>/</span> T&amp;A Tracker <span>/</span> <strong data-role="selected-style">Style</strong></span>
+      </div>
+      <div data-role="style-detail-mount"></div>
+    </section>
+  </main>
+
+  <div class="ta-workbench-drawer ta-workbench-drawer--modal" data-modal="milestone" hidden>
+    <form class="ta-workbench-drawer-card" data-form="milestone">
+      <header>
+        <div><small data-role="modal-context"></small><h2 data-role="modal-title">Milestone</h2></div>
+        <button type="button" data-action="close-modal" aria-label="Close">&times;</button>
+      </header>
+      <section class="ta-milestone-summary" aria-label="Milestone status summary">
+        <p><strong>Status:</strong> <span data-role="summary-status">Pending</span></p>
+        <p><strong>Planned:</strong> <span data-role="summary-planned">—</span> · <strong>Done:</strong> <span data-role="summary-done">—</span></p>
+        <p class="ta-summary-variance" data-role="summary-variance">Not completed</p>
+        <p><strong>Assigned to:</strong> <span data-role="summary-assigned">Not assigned</span></p>
+        <p><strong>Completed by:</strong> <span data-role="summary-completed-by">—</span></p>
+      </section>
+      <div class="ta-drawer-message" data-role="drawer-message" role="status" aria-live="polite" hidden></div>
+      <div class="ta-drawer-fields" data-role="drawer-edit-fields">
+        <div class="ta-drawer-status">
+          <strong>Update Status</strong>
+          <div class="ta-status-tabs" role="group" aria-label="Update milestone status">
+            <button type="button" data-action="choose-status" data-status="pending">Pending</button>
+            <button type="button" data-action="choose-status" data-status="completed">Completed</button>
+            <button type="button" data-action="choose-status" data-status="not_applicable">Not Applicable</button>
+          </div>
+          <input type="hidden" name="status" value="pending">
+          <p class="ta-completion-note" data-role="completion-note" hidden></p>
+        </div>
+        <div class="ta-drawer-date-grid">
+          <label>Target Date (automatic)<input name="target_date" type="date" disabled></label>
+          <label>Completed On (automatic)<input name="completed_on" type="date" disabled></label>
+        </div>
+        <label>Assigned Individual<select name="assignee_user_id"><option value="">Unassigned</option></select></label>
+        <div class="ta-variance-preview" data-role="variance-preview" hidden></div>
+        <div class="ta-drawer-remarks">
+          <div class="ta-remarks-heading">
+            <label for="ta-milestone-comment">Add New Comment</label>
+            <div class="ta-voice-controls">
+              <select name="voice_language" aria-label="Voice input language">
+                <option value="auto">Auto-detect on-device language</option>
+                <option value="hi-IN">Hindi</option>
+                <option value="en-IN">English (India)</option>
+                <option value="en-US">English (US)</option>
+              </select>
+              <button type="button" data-action="speak-remarks" aria-pressed="false">Speak</button>
+            </div>
+          </div>
+          <textarea id="ta-milestone-comment" name="comment" rows="3" maxlength="2000" placeholder="Type a progress note"></textarea>
+        </div>
+      </div>
+      <section class="ta-milestone-history" aria-label="Milestone change history">
+        <h3>History</h3>
+        <div class="ta-history-list" data-role="history-list"></div>
+      </section>
+      <footer>
+        <button type="button" class="ta-clear-button" data-action="close-modal">Cancel</button>
+        <button type="submit" class="ta-save-button" data-role="save-milestone">Save Changes</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="ta-workbench-drawer" data-modal="lead-time" hidden>
+    <form class="ta-workbench-drawer-card ta-workbench-drawer-card--wide" data-form="lead-time">
+      <header>
+        <div><small data-role="lt-context"></small><h2>Configure Buyer Lead Time</h2></div>
+        <button type="button" data-action="close-lt-modal" aria-label="Close">&times;</button>
+      </header>
+      <div class="ta-drawer-message" data-role="lt-message" role="status" aria-live="polite" hidden></div>
+      <div class="ta-drawer-fields">
+        <div class="ta-lt-template-row">
+          <span data-role="lt-template-label">Standard template: —</span>
+          <button type="button" class="ta-clear-button" data-action="apply-lt-template">Apply standard template</button>
+        </div>
+        <div class="ta-drawer-date-grid">
+          <label>Pre-Production Days<input name="pre_prod_days" type="number" min="1" max="365" value="30" required></label>
+          <label>Production Days<input name="production_days" type="number" min="1" max="365" value="45" required></label>
+          <label>Dispatch Days<input name="finishing_dispatch_days" type="number" min="1" max="365" value="15" required></label>
+        </div>
+        <div class="ta-lt-rules-wrap">
+          <table class="ta-lt-rules">
+            <thead><tr><th>Milestone</th><th>Days</th><th>Timing</th><th>Reference</th><th>Required</th></tr></thead>
+            <tbody data-role="lt-rules"><tr><td colspan="5" class="ta-lt-empty">Apply the standard template or save with no milestones.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <footer>
+        <button type="button" class="ta-clear-button" data-action="close-lt-modal">Cancel</button>
+        <button type="submit" class="ta-save-button" data-role="save-lead-time">Save Lead Time</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="ta-workbench-drawer" data-modal="buyer-lead-time" hidden>
+    <div class="ta-workbench-drawer-card ta-workbench-drawer-card--wide">
+      <header>
+        <div><small>Buyer-wise lead-time cards</small><h2>Buyer Lead Time</h2></div>
+        <button type="button" data-action="close-blt-modal" aria-label="Close">&times;</button>
+      </header>
+      <div class="ta-drawer-message" data-role="blt-message" role="status" aria-live="polite" hidden></div>
+      <div class="ta-drawer-fields">
+        <label>Buyer<select data-role="blt-buyer"><option value="">All Buyers</option></select></label>
+        <div data-role="blt-cards"></div>
+        <div class="ta-blt-new" data-role="blt-new-card" hidden>
+          <strong>New card for this buyer</strong>
+          <div class="ta-drawer-date-grid">
+            <label>Garment type<select data-role="blt-new-style-type"></select></label>
+            <label>Department<select data-role="blt-new-department"></select></label>
+          </div>
+          <button type="button" class="ta-clear-button" data-action="create-blt-template">Create from standard template</button>
+        </div>
+      </div>
+      <footer>
+        <button type="button" class="ta-clear-button" data-action="close-blt-modal">Close</button>
+      </footer>
+    </div>
+  </div>
+</section>

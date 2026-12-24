@@ -1,0 +1,44 @@
+.factory-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.factory-label {
+  font-weight: 500;
+  color: #495057;
+}
+
+.factory-dropdown {
+  padding: 4px 8px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  font-size: 14px;
+  min-width: 150px;
+}
+
+.factory-dropdown:focus {
+  outline: none;
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.loading-text {
+  color: #6c757d;
+  font-style: italic;
+}
+
+.error-text {
+  color: #dc3545;
+}
+
+.no-factories {
+  color: #ffc107;
+  font-weight: 500;
+}

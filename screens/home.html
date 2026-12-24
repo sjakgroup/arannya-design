@@ -1,0 +1,169 @@
+<div class="content-section home-executive-dashboard" id="home-section">
+  <header class="home-executive__header">
+    <div class="home-executive__identity">
+      <div class="home-executive__eyebrow">
+        <span class="home-executive__badge">Executive Command Center</span>
+        <span class="home-executive__pulse"><span></span> Live Order &amp; Shipment Pulse</span>
+      </div>
+      <h1>Merchandising &amp; Operations Overview</h1>
+    </div>
+  </header>
+
+  <section class="summary-cards-container home-executive__kpis" id="homeKpiMetricsGrid" aria-label="Production KPI metrics">
+    <div class="home-performance__message">Loading production metrics…</div>
+  </section>
+
+  <section class="home-performance" aria-labelledby="homePerformanceTitle">
+    <div class="home-performance__header">
+      <div>
+        <h2 id="homePerformanceTitle">Team Performance</h2>
+        <p>Compare Marketing Plan and post-order performance by financial year or quarter.</p>
+      </div>
+      <div class="home-performance__actions">
+        <div class="home-performance__period-filters">
+          <label class="home-executive__filter">
+            Financial Year
+            <select id="homePerformanceFY" aria-label="Team Performance financial year"></select>
+          </label>
+          <label class="home-executive__filter">
+            Period
+            <select id="homePerformanceQuarter" aria-label="Team Performance period">
+              <option value="FY">Full FY</option>
+              <option value="Q1">Q1 · Apr–Jun</option>
+              <option value="Q2">Q2 · Jul–Sep</option>
+              <option value="Q3">Q3 · Oct–Dec</option>
+              <option value="Q4">Q4 · Jan–Mar</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="home-performance__button home-performance__button--secondary" id="homePerformanceRefresh">
+          <i class="fas fa-rotate" aria-hidden="true"></i><span>Refresh</span>
+        </button>
+        <button type="button" class="home-performance__button" id="homePerformanceExport">
+          <i class="fas fa-file-pdf" aria-hidden="true"></i><span>Export PDF Report</span>
+        </button>
+      </div>
+    </div>
+    <div class="home-performance__matrices" id="homePerformanceCards">
+      <div class="home-performance__message">Loading live performance data…</div>
+    </div>
+  </section>
+
+  <section class="home-executive__panel home-executive__conversion" aria-labelledby="homeConversionTitle">
+    <div class="home-executive__panel-header home-executive__conversion-header">
+      <div>
+        <h2 id="homeConversionTitle">Merchandiser Enquiry-to-Confirmation Conversion</h2>
+        <p>Enquiries created in the selected period, current confirmations, open orders, and confirmed FOB value.</p>
+      </div>
+      <div class="home-executive__conversion-filters">
+        <label class="home-executive__filter">
+          <span>Merchandiser</span>
+          <select id="homeConversionMerchandiser" aria-label="Filter by merchandiser">
+            <option value="">All Merchandisers</option>
+          </select>
+        </label>
+        <label class="home-executive__filter">
+          <span>Period Type</span>
+          <select id="homeConversionPeriodType" aria-label="Conversion period type">
+            <option value="MONTH">Month</option>
+            <option value="WEEK">Week</option>
+            <option value="QUARTER">Quarter</option>
+            <option value="YEAR">Calendar Year</option>
+            <option value="FY">Financial Year</option>
+            <option value="CUSTOM">Custom Range</option>
+          </select>
+        </label>
+        <label class="home-executive__filter" id="homeConversionPeriodValueWrapper">
+          <span>Period</span>
+          <select id="homeConversionPeriodValue" aria-label="Select conversion period"></select>
+        </label>
+        <div class="home-executive__conversion-custom" id="homeConversionCustomWrapper" hidden>
+          <label class="home-executive__filter">
+            <span>From</span>
+            <input type="date" id="homeConversionStartDate">
+          </label>
+          <label class="home-executive__filter">
+            <span>To</span>
+            <input type="date" id="homeConversionEndDate">
+          </label>
+          <button type="button" class="home-performance__button" id="homeConversionApply">Apply</button>
+          <button type="button" class="home-performance__button home-performance__button--secondary" id="homeConversionResetDates">Reset Dates</button>
+        </div>
+      </div>
+    </div>
+    <div class="home-executive__conversion-summary" id="homeConversionSummary">
+      <div class="home-performance__message">Loading enquiry conversion…</div>
+    </div>
+    <div class="home-executive__table-scroll">
+      <table class="home-executive__conversion-table">
+        <thead>
+          <tr>
+            <th scope="col">Merchandiser</th>
+            <th scope="col">Team</th>
+            <th scope="col">Enquiries</th>
+            <th scope="col">Confirmed Orders</th>
+            <th scope="col">Pending / Open</th>
+            <th scope="col">Confirmed Value</th>
+            <th scope="col">Conversion</th>
+          </tr>
+        </thead>
+        <tbody id="homeConversionBody">
+          <tr><td colspan="7"><div class="home-performance__message">Loading enquiry conversion…</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="home-executive__ta-and-category">
+    <section class="home-executive__panel home-executive__ppm" aria-labelledby="homePpmTitle">
+      <div class="home-executive__panel-header home-executive__ppm-header">
+        <div>
+          <h2 id="homePpmTitle">T&amp;A Overdue by Activity</h2>
+          <p>Team-wise overdue milestone performance · Click an activity to download its full Excel details</p>
+        </div>
+        <div class="home-executive__ppm-controls">
+          <label class="home-executive__filter">
+            <span>Team</span>
+            <select id="homePpmTeamFilter" aria-label="Filter T&amp;A overdue by team">
+              <option value="">All Teams</option>
+            </select>
+          </label>
+          <label class="home-executive__filter">
+            <span>Overdue</span>
+            <select id="homePpmOverdueFilter" aria-label="Filter T&amp;A milestones by overdue days">
+              <option value="ALL_OVERDUE">All overdue</option>
+              <option value="30_PLUS">30+ days</option>
+              <option value="60_PLUS">60+ days</option>
+              <option value="ALL_TASKS">All tasks (include clear)</option>
+            </select>
+          </label>
+          <button type="button" class="home-performance__button home-performance__button--secondary" id="homePpmReset">
+            Reset
+          </button>
+        </div>
+      </div>
+      <div class="home-executive__ppm-summary">
+        <strong id="homePpmSummary">Loading overdue milestone data…</strong>
+        <span id="homePpmFilterScope">All Teams · All overdue</span>
+      </div>
+      <div class="home-executive__ppm-teams" id="homePpmTeamBreakdown">
+        <div class="home-performance__message">Loading team breakdown…</div>
+      </div>
+      <div class="home-executive__ppm-activities" id="homePpmActivityList">
+        <div class="home-performance__message">Loading overdue activities…</div>
+      </div>
+    </section>
+
+    <section class="home-executive__panel home-category-order-summary" aria-labelledby="homeCategoryOrderTitle">
+      <div class="home-executive__panel-header">
+        <div>
+          <h2 id="homeCategoryOrderTitle">Product Category · Buyer-wise Orders</h2>
+          <p>Click a category to see its buyer-wise order counts, quantity, and FOB value.</p>
+        </div>
+      </div>
+      <div id="homeCategoryBuyerOrderSummary">
+        <div class="home-performance__message">Loading category orders…</div>
+      </div>
+    </section>
+  </div>
+</div>

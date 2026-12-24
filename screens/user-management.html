@@ -1,0 +1,272 @@
+<div class="content-section um-page" id="user-management-section" style="display: block !important; visibility: visible !important; opacity: 1 !important; position: relative !important;">
+  <div class="um-inner">
+
+    <!-- Overview view: header + KPIs + filters + table (hidden when form opens) -->
+    <div id="userListView">
+
+    <!-- Top bar: helper + primary CTA -->
+    <div class="um-topbar">
+      <p class="um-topbar-text">Manage company users, department assignments, factory access, and system permissions.</p>
+      <button type="button" class="um-primary-btn" id="addUserBtn">
+        <i class="fas fa-plus" aria-hidden="true"></i>
+        <span>Add User</span>
+      </button>
+    </div>
+
+    <!-- 5 KPI cards -->
+    <section class="um-kpi-grid" aria-label="User Statistics">
+      <article class="um-kpi">
+        <div class="um-kpi-text">
+          <span class="um-kpi-label">Total Users</span>
+          <strong class="um-kpi-value" id="userTotalMetric">0</strong>
+          <small class="um-kpi-helper">Registered accounts</small>
+        </div>
+        <span class="um-kpi-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+      </article>
+      <article class="um-kpi um-kpi--active">
+        <div class="um-kpi-text">
+          <span class="um-kpi-label">Active Users</span>
+          <strong class="um-kpi-value" id="userActiveMetric">0</strong>
+          <small class="um-kpi-helper">Currently enabled</small>
+        </div>
+        <span class="um-kpi-icon"><i class="fas fa-user-check" aria-hidden="true"></i></span>
+      </article>
+      <article class="um-kpi um-kpi--inactive">
+        <div class="um-kpi-text">
+          <span class="um-kpi-label">Inactive Users</span>
+          <strong class="um-kpi-value" id="userInactiveMetric">0</strong>
+          <small class="um-kpi-helper">Suspended access</small>
+        </div>
+        <span class="um-kpi-icon"><i class="fas fa-user-clock" aria-hidden="true"></i></span>
+      </article>
+      <article class="um-kpi um-kpi--deleted">
+        <div class="um-kpi-text">
+          <span class="um-kpi-label">Deleted Users</span>
+          <strong class="um-kpi-value" id="userDeletedMetric">0</strong>
+          <small class="um-kpi-helper">Archived records</small>
+        </div>
+        <span class="um-kpi-icon"><i class="fas fa-user-times" aria-hidden="true"></i></span>
+      </article>
+      <article class="um-kpi">
+        <div class="um-kpi-text">
+          <span class="um-kpi-label">Roles</span>
+          <strong class="um-kpi-value" id="userRolesMetric">0</strong>
+          <small class="um-kpi-helper">Access-control roles</small>
+        </div>
+        <span class="um-kpi-icon"><i class="fas fa-user-tag" aria-hidden="true"></i></span>
+      </article>
+    </section>
+
+    <!-- Search & filter card -->
+    <section class="um-filter-card" aria-label="Search and Filters">
+      <div class="um-filter-top">
+        <div class="um-search-wrap">
+          <i class="fas fa-search um-search-icon" aria-hidden="true"></i>
+          <input type="text" id="userSearchInput" class="um-search-input" placeholder="Search users by name, email, department, or phone..." autocomplete="off">
+        </div>
+        <button type="button" class="um-dark-btn" id="userSearchBtn">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <span>Search</span>
+        </button>
+      </div>
+      <div class="um-filter-bottom">
+        <div class="um-filter-selects">
+          <select id="roleFilter" class="um-select">
+            <option value="">All Roles</option>
+          </select>
+          <select id="departmentFilter" class="um-select">
+            <option value="">All Departments</option>
+          </select>
+          <select id="statusFilter" class="um-select">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="um-filter-actions">
+          <button type="button" class="um-ghost-btn" onclick="exportUsersExcel && exportUsersExcel()">
+            <i class="fas fa-file-excel" aria-hidden="true"></i>
+            <span>Export Excel</span>
+          </button>
+          <button type="button" class="um-ghost-btn" onclick="exportUsersPdf && exportUsersPdf()">
+            <i class="fas fa-file-pdf" aria-hidden="true"></i>
+            <span>Export PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Users table card -->
+    <section class="um-table-card" aria-label="Organization Users">
+        <div class="um-table-head">
+          <div>
+            <h2>Organization Users</h2>
+            <p>Review user accounts, roles, departments, factory access, and status.</p>
+          </div>
+          <button type="button" class="um-dark-btn um-dark-btn--sm" onclick="document.getElementById('addUserBtn') && document.getElementById('addUserBtn').click()">
+            <i class="fas fa-plus" aria-hidden="true"></i>
+            <span>Add User</span>
+          </button>
+        </div>
+
+        <div class="um-status-tabs" role="tablist" aria-label="User status">
+          <button type="button" id="tab-active-users" class="um-status-tab is-active" onclick="switchUserStatusTab('active')" role="tab" aria-selected="true">
+            <span>Active</span>
+            <span class="um-tab-badge" id="activeUserTabCount">0</span>
+          </button>
+          <button type="button" id="tab-inactive-users" class="um-status-tab" onclick="switchUserStatusTab('inactive')" role="tab" aria-selected="false">
+            <span>Inactive</span>
+            <span class="um-tab-badge" id="inactiveUserTabCount">0</span>
+          </button>
+        </div>
+
+        <div class="um-table-scroll">
+          <table class="um-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Department &amp; Title</th>
+                <th>Phone</th>
+                <th>Location Access</th>
+                <th class="um-th-actions">Status &amp; Actions</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody">
+              <!-- Dynamic user rows loaded by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Add / Edit user form view -->
+    <div id="addUserFormView" role="region" aria-labelledby="userFormTitle" style="display: none;">
+      <div class="um-form-card">
+        <div class="section-header user-form-panel-header um-form-head">
+          <div class="user-form-panel-heading">
+            <span class="user-form-panel-icon"><i class="fas fa-user-plus" aria-hidden="true"></i></span>
+            <div>
+              <div class="user-form-breadcrumb">
+                <span>User Management</span>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                <span id="formBreadcrumbLabel">Create Account</span>
+              </div>
+              <h2 id="userFormTitle">Add New User</h2>
+              <p class="text-muted">Create a user account and configure organization access.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="cancelAddUser">
+            <i class="fas fa-times" aria-hidden="true"></i> Cancel
+          </button>
+        </div>
+        <div class="card-body um-form-body">
+          <form id="addUserForm">
+            <!-- Step 1: Personal Information -->
+            <div class="form-section">
+              <h4 class="section-title"><span class="user-form-step" aria-hidden="true">1</span>Personal Information</h4>
+              <p class="user-section-description">Basic identity and contact details for the user.</p>
+              <div class="form-row user-personal-fields">
+                <div class="form-group">
+                  <label for="userFirstName">First Name <span class="required">*</span></label>
+                  <input type="text" id="userFirstName" name="firstName" placeholder="Enter first name" required>
+                </div>
+                <div class="form-group">
+                  <label for="userLastName">Last Name <span class="required">*</span></label>
+                  <input type="text" id="userLastName" name="lastName" placeholder="Enter last name" required>
+                </div>
+                <div class="form-group">
+                  <label for="userEmail">Email <span class="required">*</span></label>
+                  <input type="email" id="userEmail" name="email" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="userPhone">Phone Number</label>
+                  <div class="phone-input">
+                    <span class="phone-prefix">+91</span>
+                    <input type="tel" id="userPhone" name="phone" placeholder="Enter phone number">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Professional Information & Role -->
+            <div class="form-section">
+              <h4 class="section-title"><span class="user-form-step" aria-hidden="true">2</span>Professional Information &amp; Role</h4>
+              <p class="user-section-description">Department assignment, designation, and system access.</p>
+              <div class="form-row user-professional-fields">
+                <div class="form-group">
+                  <label for="userDepartment">Department</label>
+                  <select id="userDepartment" name="department" class="form-select">
+                    <option value="">Select Department</option>
+                    <!-- Departments loaded dynamically from database -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="userJobTitle">Job Title</label>
+                  <input type="text" id="userJobTitle" name="jobTitle" placeholder="Enter job title">
+                </div>
+                <div class="form-group">
+                  <label for="userSystemRole">System Role <span class="required">*</span></label>
+                  <select id="userSystemRole" name="systemRole" class="form-select" required>
+                    <option value="">Select Role</option>
+                    <!-- System roles loaded dynamically from database -->
+                  </select>
+                  <small class="form-hint">Determines module and approval permissions.</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Factory Access -->
+            <div class="form-section">
+              <h4 class="section-title"><span class="user-form-step" aria-hidden="true">3</span>Factory Access</h4>
+              <p class="user-section-description">Select the factories this user can access.</p>
+              <div id="factoryAccessList" class="checkbox-group">
+                <!-- Factories loaded here dynamically -->
+                <div class="loading-factories">
+                  <i class="fas fa-spinner fa-spin"></i> Loading factories...
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Security & Credentials -->
+            <div class="form-section">
+              <h4 class="section-title"><span class="user-form-step" aria-hidden="true">4</span>Security &amp; Credentials</h4>
+              <p class="user-section-description">Set the initial password for the new user.</p>
+              <div class="form-row user-security-fields">
+                <div class="form-group">
+                  <div class="user-password-label-row">
+                    <label for="userPassword">Temporary Password <span class="required">*</span></label>
+                    <button type="button" class="user-generate-password" id="generateUserPasswordBtn">Auto-Generate</button>
+                  </div>
+                  <div class="user-password-control">
+                    <input type="password" id="userPassword" name="password" required minlength="8" placeholder="Minimum 8 characters">
+                    <button type="button" class="toggle-password" aria-label="Show password" title="Show password">
+                      <i class="fas fa-eye" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                  <div class="user-password-strength" aria-live="polite">
+                    <div class="user-password-strength-track" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+                      <div id="passwordStrengthBar" class="password-strength-bar"></div>
+                    </div>
+                    <small id="passwordHint" class="form-hint">At least 8 characters. Use a mix of character types for a stronger password.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+              <button type="button" id="cancelForm" class="btn btn-secondary">Cancel</button>
+              <button type="submit" class="btn btn-primary"><i class="fas fa-check" aria-hidden="true"></i> Create User</button>
+            </div>
+
+            <!-- Hidden field to store selected factories -->
+            <input type="hidden" id="selectedFactories" name="selectedFactories">
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

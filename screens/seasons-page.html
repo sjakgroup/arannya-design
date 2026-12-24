@@ -1,0 +1,92 @@
+<style>
+  #seasons-page .season-action-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #475569;
+    cursor: pointer;
+  }
+
+  #seasons-page .season-action-edit:hover {
+    background: #eff6ff;
+    color: #2563eb;
+  }
+
+  #seasons-page .season-action-delete:hover {
+    background: #fef2f2;
+    color: #dc2626;
+  }
+
+  #seasons-page .season-action-icon:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+</style>
+
+<div class="content-section" id="seasons-page" style="display: none; padding: 24px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px;">
+    <div>
+      <h1 style="margin:0;color:#111827;font-size:28px;">Seasons</h1>
+      <div style="margin-top:5px;color:#64748b;">Manage seasonal collections and timelines</div>
+    </div>
+    <button class="btn btn-primary" type="button" onclick="openSeasonForm()" style="display:flex;align-items:center;gap:8px;">
+      <i class="fas fa-plus"></i>
+      Add Season
+    </button>
+  </div>
+
+  <div class="dashboard-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:20px;">
+    <article style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px;">
+      <div style="color:#64748b;font-size:13px;">Total Seasons</div>
+      <strong id="totalSeasonsCount" style="display:block;margin-top:8px;font-size:28px;color:#111827;">0</strong>
+    </article>
+    <article style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px;">
+      <div style="color:#64748b;font-size:13px;">Active Customers</div>
+      <strong id="activeCustomersCount" style="display:block;margin-top:8px;font-size:28px;color:#111827;">0</strong>
+    </article>
+    <article style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px;">
+      <div style="color:#64748b;font-size:13px;">Global Seasons</div>
+      <strong id="globalSeasonsCount" style="display:block;margin-top:8px;font-size:28px;color:#111827;">0</strong>
+    </article>
+    <article style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px;">
+      <div style="color:#64748b;font-size:13px;">Buyer-Specific</div>
+      <strong id="buyerSpecificSeasonsCount" style="display:block;margin-top:8px;font-size:28px;color:#111827;">0</strong>
+    </article>
+  </div>
+
+  <section style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px;margin-bottom:20px;">
+    <h2 style="margin:0 0 16px;font-size:18px;color:#111827;">Search &amp; Filter</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <input type="search" id="seasonSearchInput" placeholder="Search seasons by name or description..." oninput="filterSeasons()" style="flex:1;min-width:240px;padding:11px 14px;border:1px solid #cbd5e1;border-radius:7px;">
+      <select id="customerFilter" onchange="filterSeasons()" aria-label="Filter by customer" style="min-width:220px;padding:11px 14px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;">
+        <option value="">All Buyers</option>
+      </select>
+    </div>
+  </section>
+
+  <section style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px;">
+    <h2 style="margin:0;color:#111827;font-size:20px;">Seasons List</h2>
+    <div id="seasonsFoundCount" style="margin:5px 0 14px;color:#64748b;font-size:13px;">0 season(s) found</div>
+    <div style="overflow-x:auto;">
+      <table class="data-table" style="width:100%;min-width:700px;">
+        <thead>
+          <tr>
+            <th>Season Name</th>
+            <th>Customer / Buyer</th>
+            <th>Description</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="seasonsTableBody">
+          <tr><td colspan="5" style="text-align:center;padding:24px;">Loading seasons...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

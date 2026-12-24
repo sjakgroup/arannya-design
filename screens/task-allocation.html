@@ -1,0 +1,120 @@
+<section class="content-section task-allocation-manager" id="task-allocation-page" style="display: none;">
+  <header class="task-allocation-header">
+    <div>
+      <div class="task-allocation-breadcrumb">Masters <span>/</span> Task Allocation Matrix</div>
+      <h1>Task Allocation Matrix</h1>
+      <p>Define the responsible department, individual, and manufacturing unit for each milestone and approval task.</p>
+    </div>
+  </header>
+
+  <div class="task-allocation-message" data-role="message" role="status" aria-live="polite" hidden></div>
+
+  <nav class="task-allocation-tabs" aria-label="Task allocation views">
+    <button type="button" data-tab="milestone" class="is-active">Milestone Allocation</button>
+    <button type="button" data-tab="approval">Approval Allocation</button>
+  </nav>
+
+  <section class="task-allocation-card">
+    <header class="task-allocation-card-header">
+      <div>
+        <h2 data-role="matrix-title">Milestone Allocation</h2>
+        <p data-role="matrix-description">Assign departments and individuals to milestones for each buyer department.</p>
+      </div>
+      <div class="task-allocation-actions">
+        <button type="button" class="task-allocation-button" data-action="add-task"><i class="fas fa-plus"></i> Add Task</button>
+        <button type="button" class="task-allocation-button" data-action="bulk"><i class="fas fa-layer-group"></i> Bulk Assign</button>
+        <button type="button" class="task-allocation-button" data-action="excel"><i class="fas fa-file-excel"></i> Export Excel</button>
+        <button type="button" class="task-allocation-button" data-action="pdf"><i class="fas fa-file-pdf"></i> Export PDF</button>
+      </div>
+    </header>
+
+    <div class="task-allocation-toolbar">
+      <label class="task-allocation-search">
+        <i class="fas fa-search"></i>
+        <span class="visually-hidden">Search buyers or departments</span>
+        <input type="search" data-filter="search" placeholder="Search buyers or departments...">
+      </label>
+      <label>
+        <span class="visually-hidden">Filter buyer</span>
+        <select data-filter="buyer"><option value="">All Buyers</option></select>
+      </label>
+      <label class="task-allocation-checkbox"><input type="checkbox" data-filter="inactive" checked> Include inactive buyers</label>
+      <label>
+        <span class="visually-hidden">Filter department</span>
+        <select data-filter="department"><option value="">All Responsible Departments</option></select>
+      </label>
+      <label class="task-allocation-checkbox"><input type="checkbox" data-filter="unassigned"> Unassigned only</label>
+    </div>
+
+    <div class="task-allocation-stat"><strong data-role="assigned-count">0</strong> / <span data-role="total-count">0</span> assigned</div>
+    <div class="task-allocation-table-wrap" data-role="matrix"></div>
+  </section>
+
+  <div class="task-allocation-modal" data-modal="assignment" hidden>
+    <form class="task-allocation-modal-card" data-form="assignment">
+      <header>
+        <div>
+          <span data-role="assignment-context"></span>
+          <h2 data-role="assignment-title">Assign Task</h2>
+        </div>
+        <button type="button" data-action="close-modal" aria-label="Close">&times;</button>
+      </header>
+      <label>Department
+        <select name="responsible_department_id" required><option value="">Select department</option></select>
+      </label>
+      <label>Assigned Individual
+        <select name="assignee_user_id"></select>
+      </label>
+      <footer>
+        <button type="button" class="task-allocation-button is-danger" data-action="unassign">Unassign Cell</button>
+        <span></span>
+        <button type="button" class="task-allocation-button" data-action="close-modal">Cancel</button>
+        <button type="submit" class="task-allocation-button is-primary">Save Assignment</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="task-allocation-modal" data-modal="task" hidden>
+    <form class="task-allocation-modal-card" data-form="task">
+      <header>
+        <div><h2>Add Matrix Task</h2><p>Create a milestone task for the Milestone Allocation matrix.</p></div>
+        <button type="button" data-action="close-modal" aria-label="Close">&times;</button>
+      </header>
+      <label>Task Name<input name="name" type="text" maxlength="120" required placeholder="e.g. AWB Handover"></label>
+      <label>Stage / Group
+        <select name="section">
+          <option value="PPM Readiness">PPM Readiness</option>
+          <option value="Shipment Readiness">Shipment Readiness</option>
+          <option value="__custom">Custom stage…</option>
+        </select>
+      </label>
+      <label data-role="custom-section-wrap" hidden>Custom Stage<input name="custom_section" type="text" maxlength="60" placeholder="e.g. Documentation"></label>
+      <label>Default Lead Days<input name="lead_days" type="number" min="0" max="120" step="1" placeholder="Optional"></label>
+      <label>Initial Buyer (optional)<select name="customer_id"><option value="">No initial assignment</option></select></label>
+      <label>Buyer Department<select name="buyer_department_id"><option value="">Select buyer first</option></select></label>
+      <label>Responsible Department<select name="responsible_department_id"><option value="">No responsible department</option></select></label>
+      <label>Assigned Individual<select name="assignee_user_id"><option value="">No individual</option></select></label>
+      <footer>
+        <button type="button" class="task-allocation-button" data-action="close-modal">Cancel</button>
+        <button type="submit" class="task-allocation-button is-primary">Add Task</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="task-allocation-modal" data-modal="bulk" hidden>
+    <form class="task-allocation-modal-card" data-form="bulk">
+      <header>
+        <div><h2>Bulk Assign Matrix Rules</h2><p>Assign an owner across all departments of a buyer.</p></div>
+        <button type="button" data-action="close-modal" aria-label="Close">&times;</button>
+      </header>
+      <label>Target Buyer<select name="customer_id"></select></label>
+      <label>Readiness Stage<select name="section"><option value="">All Sections</option></select></label>
+      <label>Department<select name="responsible_department_id" required><option value="">Select department</option></select></label>
+      <label>Assigned Individual<select name="assignee_user_id"></select></label>
+      <footer>
+        <button type="button" class="task-allocation-button" data-action="close-modal">Cancel</button>
+        <button type="submit" class="task-allocation-button is-primary">Apply Bulk Assignment</button>
+      </footer>
+    </form>
+  </div>
+</section>

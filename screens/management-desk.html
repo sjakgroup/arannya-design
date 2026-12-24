@@ -1,0 +1,2101 @@
+<div class="content-section" id="management-desk-section">
+      <!-- Search Bar -->
+      <div class="search-bar-top">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search orders, enquiries, shipments...">
+      </div>
+
+      <!-- FY Header -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding: 16px 20px; background: white; border: 1px solid #e5e7eb; border-radius: 12px;">
+        <div>
+          <h2 style="margin: 0; font-size: 24px; font-weight: 700; color: #1f2937;">Management Dashboard</h2>
+          <div style="display: flex; align-items: center; gap: 12px; margin-top: 8px;">
+            <span style="font-size: 18px; font-weight: 600; color: #64748b;">2026-2027</span>
+            <i class="fas fa-star" style="color: #fbbf24;"></i>
+            <span style="font-size: 14px; color: #64748b;">FY</span>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; gap: 8px;">
+            <button onclick="updateMetrics('all')" class="fy-btn active" data-period="all" style="padding: 8px 16px; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 14px; font-weight: 500; color: #1f2937; background: white; cursor: pointer; transition: all 0.2s;">All FY</button>
+            <button onclick="updateMetrics('q1')" class="fy-btn" data-period="q1" style="padding: 8px 16px; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 14px; font-weight: 500; color: #1f2937; background: white; cursor: pointer; transition: all 0.2s;">Q1</button>
+            <button onclick="updateMetrics('q2')" class="fy-btn" data-period="q2" style="padding: 8px 16px; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 14px; font-weight: 500; color: #1f2937; background: white; cursor: pointer; transition: all 0.2s;">Q2</button>
+            <button onclick="updateMetrics('q3')" class="fy-btn" data-period="q3" style="padding: 8px 16px; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 14px; font-weight: 500; color: #1f2937; background: white; cursor: pointer; transition: all 0.2s;">Q3</button>
+            <button onclick="updateMetrics('q4')" class="fy-btn" data-period="q4" style="padding: 8px 16px; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 14px; font-weight: 500; color: #1f2937; background: white; cursor: pointer; transition: all 0.2s;">Q4</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrics Cards Grid - First Row (5 cards) -->
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 16px;">
+        <!-- Total Booked -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; margin-bottom: 8px;">Total Booked</div>
+          <div style="font-size: 28px; font-weight: 700; color: #1f2937; margin-bottom: 4px;" id="totalBookedValue">₹3.71 Cr</div>
+          <div style="font-size: 14px; color: #64748b;" id="totalBookedDetails">81.4K pcs · 19 styles</div>
+        </div>
+
+        <!-- Enquiries -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; margin-bottom: 8px;">Enquiries</div>
+          <div style="font-size: 28px; font-weight: 700; color: #1f2937; margin-bottom: 4px;" id="enquiriesValue">₹17.07 Cr</div>
+          <div style="font-size: 14px; color: #64748b;" id="enquiriesDetails">2.7L pcs · 26 styles</div>
+        </div>
+
+        <!-- Shipped -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; margin-bottom: 8px;">Shipped</div>
+          <div style="font-size: 28px; font-weight: 700; color: #1f2937; margin-bottom: 4px;" id="shippedValue">₹8.52 L</div>
+          <div style="font-size: 14px; color: #64748b;" id="shippedDetails">1.2K pcs · 1 invoices</div>
+        </div>
+
+        <!-- Orders in Hand -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; margin-bottom: 8px;">Orders in Hand</div>
+          <div style="font-size: 28px; font-weight: 700; color: #1f2937; margin-bottom: 4px;" id="ordersInHandValue">₹3.62 Cr</div>
+          <div style="font-size: 14px; color: #64748b;" id="ordersInHandDetails">80.2K pcs · pending to ship</div>
+        </div>
+
+        <!-- Order to Ship -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b;">Order to Ship</div>
+            <div style="background: #10b981; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;" id="orderToShipPercent">100%</div>
+          </div>
+          <div style="font-size: 20px; font-weight: 700; color: #1f2937; margin-bottom: 4px;" id="orderToShipValue">1.2K / 1.2K</div>
+          <div style="font-size: 13px; color: #64748b;">shipped vs PO qty</div>
+        </div>
+      </div>
+
+      <!-- Metrics Cards Grid - Second Row (5 cards) -->
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px;">
+        <!-- OTIF -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b;">OTIF</div>
+            <div style="background: #10b981; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;" id="otifPercent">100%</div>
+          </div>
+          <div style="font-size: 20px; font-weight: 700; color: #1f2937; margin-bottom: 4px;" id="otifValue">1 shipped POs</div>
+          <div style="font-size: 13px; color: #64748b;">on time, in full</div>
+        </div>
+
+        <!-- On-time Delivery -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b;">On-time Delivery</div>
+            <div style="background: #10b981; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;" id="onTimeDeliveryPercent">100%</div>
+          </div>
+          <div style="font-size: 20px; font-weight: 700; color: #1f2937; margin-bottom: 4px;" id="onTimeDeliveryValue">1 invoices</div>
+          <div style="font-size: 13px; color: #64748b;">on-time delivery rate</div>
+        </div>
+
+        <!-- On-time PCD -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b;">On-time PCD</div>
+            <div style="background: #ef4444; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;" id="onTimePcdPercent">0%</div>
+          </div>
+          <div style="font-size: 20px; font-weight: 700; color: #1f2937; margin-bottom: 4px;" id="onTimePcdValue">0/17 recorded</div>
+          <div style="font-size: 13px; color: #ef4444;" id="onTimePcdDetails">15 late</div>
+        </div>
+
+        <!-- Lead Time -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b;">Lead Time</div>
+            <div style="background: #3b82f6; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;" id="leadTimeValue">57 days</div>
+          </div>
+          <div style="font-size: 20px; font-weight: 700; color: #1f2937; margin-bottom: 4px;" id="leadTimeDetails">PCD 19 · FOB 38</div>
+          <div style="font-size: 13px; color: #64748b;">average lead time</div>
+        </div>
+
+        <!-- Air (Factory) -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b;">Air (Factory)</div>
+            <div style="background: #64748b; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;" id="airFactoryValue">0 pcs</div>
+          </div>
+          <div style="font-size: 20px; font-weight: 700; color: #1f2937; margin-bottom: 4px;">factory a/c</div>
+          <div style="font-size: 13px; color: #64748b;">air shipments</div>
+        </div>
+      </div>
+
+      <script>
+        // Load Recently Confirmed Orders from Supabase
+        async function loadRecentlyConfirmedOrders() {
+          try {
+            console.log('Loading recently confirmed orders from Supabase...');
+            const supabase = await window.ensureSupabaseClient();
+            
+            const { data: orders, error } = await supabase
+              .from('style_orders')
+              .select('*')
+              .eq('order_stage', 'confirmed')
+              .order('created_at', { ascending: false })
+              .limit(7);
+
+            if (error) {
+              console.error('Error fetching confirmed orders:', error);
+              return;
+            }
+
+            const ordersList = document.getElementById('recentlyConfirmedOrdersList');
+            if (!ordersList) return;
+
+            if (!orders || orders.length === 0) {
+              ordersList.innerHTML = `
+                <div style="text-align: center; padding: 40px; color: #9ca3af;">
+                  <i class="fas fa-inbox" style="font-size: 48px; margin-bottom: 16px;"></i>
+                  <p>No confirmed orders yet</p>
+                </div>
+              `;
+              return;
+            }
+
+            let ordersHTML = '';
+            orders.forEach(order => {
+              const orderDate = order.created_at ? new Date(order.created_at).toLocaleDateString() : 'N/A';
+              const quantity = order.order_quantity || order.quantity || 0;
+              const buyer = order.customer || 'Unknown Buyer';
+              const styleNumber = order.style_number || 'N/A';
+              const product = order.product || 'N/A';
+              const season = order.season || order.collection || 'N/A';
+              const status = order.order_stage || 'Confirmed';
+              const imageUrl = order.image_url || order.product_image || order.style_image || null;
+              
+              // Image HTML - use actual image if available, otherwise placeholder
+              const imageHTML = imageUrl 
+                ? `<img src="${imageUrl}" alt="${styleNumber}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 60%22%3E%3Crect fill=%22%23f3f4f6%22 width=%2260%22 height=%2260%22 rx=%228%22/%3E%3Ctext x=%2230%22 y=%2235%22 text-anchor=%22middle%22 fill=%22%239ca3af%22 font-size=%2220%22%3E👕%3C/text%3E%3C/svg%22'; this.onerror=null;">`
+                : `<div style="width: 60px; height: 60px; background: #f3f4f6; border-radius: 8px; border: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-tshirt" style="color: #9ca3af; font-size: 24px;"></i>
+                  </div>`;
+              
+              ordersHTML += `
+                <div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-bottom: 1px solid #f3f4f6; transition: background 0.2s ease; cursor: pointer;" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='white'" onclick="openStyleOrderOverview('${styleNumber}')">
+                  ${imageHTML}
+                  <div style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                      <div>
+                        <div style="font-weight: 700; color: #1f2937; font-size: 16px; margin-bottom: 4px;">${styleNumber}</div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                          <span style="background: #10b981; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">${status}</span>
+                          <span style="color: #6b7280; font-size: 13px;">${buyer}</span>
+                        </div>
+                      </div>
+                      <div style="text-align: right;">
+                        <div style="font-weight: 700; color: #1f2937; font-size: 18px;">${quantity.toLocaleString()} pcs</div>
+                      </div>
+                    </div>
+                    <div style="display: flex; gap: 16px; color: #6b7280; font-size: 13px;">
+                      <span>• ${product}</span>
+                      <span>• ${season}</span>
+                      <span>• ${orderDate}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            });
+
+            ordersList.innerHTML = ordersHTML;
+            console.log('✅ Recently confirmed orders loaded from Supabase:', orders.length);
+
+          } catch (error) {
+            console.error('Error loading recently confirmed orders:', error);
+          }
+        }
+
+        // Load Orders by Category from Supabase
+        async function loadOrdersByCategory() {
+          try {
+            console.log('🔄 Loading orders by category from Supabase...');
+            const supabase = await window.ensureSupabaseClient();
+            
+            console.log('📡 Fetching all orders from style_orders table...');
+            const { data: orders, error } = await supabase
+              .from('style_orders')
+              .select('*');
+
+            if (error) {
+              console.error('❌ Error fetching orders by category:', error);
+              console.error('Error details:', JSON.stringify(error, null, 2));
+              return;
+            }
+
+            const confirmedOrders = (orders || []).filter(order => order.order_stage === 'confirmed');
+            console.log('📊 Total orders fetched:', orders ? orders.length : 0);
+            if (confirmedOrders.length > 0) {
+              console.log('📋 Sample confirmed order data:', confirmedOrders[0]);
+              console.log('🔍 Available fields:', Object.keys(confirmedOrders[0]));
+            }
+
+            const categoryList = document.getElementById('ordersByCategoryList');
+            if (!categoryList) {
+              console.error('❌ ordersByCategoryList element not found');
+              return;
+            }
+
+            if (confirmedOrders.length === 0) {
+              console.warn('⚠️ No orders found in database');
+              categoryList.innerHTML = `
+                <div style="text-align: center; padding: 40px; color: #9ca3af;">
+                  <i class="fas fa-folder-open" style="font-size: 48px; margin-bottom: 16px;"></i>
+                  <p>No category data available</p>
+                </div>
+              `;
+              return;
+            }
+
+            // Group orders by product category
+            const categoryData = {};
+            confirmedOrders.forEach(order => {
+              const product = order.product || 'Uncategorized';
+              const quantity = parseInt(order.order_quantity || order.quantity) || 0;
+              
+              if (!categoryData[product]) {
+                categoryData[product] = {
+                  totalQuantity: 0,
+                  orderCount: 0
+                };
+              }
+              categoryData[product].totalQuantity += quantity;
+              categoryData[product].orderCount += 1;
+            });
+
+            console.log('📦 Category data grouped:', Object.keys(categoryData));
+
+            // Convert to array and sort by quantity
+            const categories = Object.entries(categoryData)
+              .map(([name, data]) => ({ name, ...data }))
+              .sort((a, b) => b.totalQuantity - a.totalQuantity);
+
+            console.log('📊 Categories sorted:', categories.length, 'categories');
+
+            if (categories.length === 0) {
+              console.warn('⚠️ No categories found after grouping');
+              categoryList.innerHTML = `
+                <div style="text-align: center; padding: 40px; color: #9ca3af;">
+                  <i class="fas fa-folder-open" style="font-size: 48px; margin-bottom: 16px;"></i>
+                  <p>No category data available</p>
+                </div>
+              `;
+              return;
+            }
+
+            const maxQuantity = Math.max(...categories.map(c => c.totalQuantity));
+            console.log('📈 Max quantity:', maxQuantity);
+            
+            let categoryHTML = '';
+            categories.forEach(category => {
+              const percentage = (category.totalQuantity / maxQuantity) * 100;
+              const categoryColors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#f97316', '#ec4899', '#84cc16', '#14b8a6', '#f59e0b'];
+              const colorIndex = categories.indexOf(category) % categoryColors.length;
+              const barColor = categoryColors[colorIndex];
+              
+              categoryHTML += `
+                <div style="margin-bottom: 16px; padding: 12px; background: #f9fafb; border-radius: 8px; transition: all 0.2s ease; cursor: pointer;" onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='#f9fafb'" onclick="navigateToStyleOrders('confirmed')">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <div style="font-weight: 600; color: #1f2937; font-size: 14px;">${category.name}</div>
+                    <div style="font-weight: 700; color: #374151; font-size: 13px;">${category.totalQuantity.toLocaleString()} pcs</div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="flex: 1; height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden;">
+                      <div style="height: 100%; background: ${barColor}; border-radius: 3px; width: ${percentage}%; transition: width 0.5s ease;"></div>
+                    </div>
+                    <div style="font-size: 11px; color: #6b7280; min-width: 60px;">${category.orderCount} orders</div>
+                  </div>
+                </div>
+              `;
+            });
+
+            categoryList.innerHTML = categoryHTML;
+            console.log('✅ Orders by category loaded from Supabase:', categories.length, 'categories displayed');
+
+          } catch (error) {
+            console.error('❌ Error loading orders by category:', error);
+            console.error('Error stack:', error.stack);
+          }
+        }
+
+        // Open specific style order overview
+        function openStyleOrderOverview(styleNumber) {
+          console.log('Opening style order overview for:', styleNumber);
+          
+          // Navigate to style orders section with confirmed tab
+          navigateToStyleOrders('confirmed');
+          
+          // After navigation, trigger viewStyleOrder to open the overview
+          setTimeout(() => {
+            if (typeof viewStyleOrder === 'function') {
+              viewStyleOrder(styleNumber);
+            } else {
+              console.error('viewStyleOrder function not available');
+            }
+          }, 500);
+        }
+
+        // Navigate to Style Orders Screen with specific tab
+        function navigateToStyleOrders(tabName = 'confirmed') {
+          console.log('Navigating to Style Orders screen with tab:', tabName);
+          
+          // Hide all sections
+          document.querySelectorAll('.content-section').forEach(section => {
+            section.style.display = 'none';
+          });
+          
+          // Show style orders section
+          const styleOrdersSection = document.getElementById('style-orders-section');
+          if (styleOrdersSection) {
+            styleOrdersSection.style.display = 'block';
+            console.log('✅ Navigated to Style Orders section');
+          } else {
+            console.error('❌ Style Orders section not found');
+            // Fallback: try to find the section by other means
+            const fallbackSection = document.querySelector('[id*="style-orders"]') || 
+                                   document.querySelector('[id*="style_order"]') ||
+                                   document.querySelector('.content-section:nth-child(2)');
+            if (fallbackSection) {
+              fallbackSection.style.display = 'block';
+              console.log('✅ Navigated to fallback section');
+            }
+          }
+          
+          // Update active nav item
+          document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+          });
+          
+          const styleOrdersNavItem = document.querySelector('.nav-item[data-section="style-orders"]') ||
+                                    document.querySelector('.nav-item[data-section="style_orders"]');
+          if (styleOrdersNavItem) {
+            styleOrdersNavItem.classList.add('active');
+          }
+          
+          // Click on the specific tab to activate it
+          setTimeout(() => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+              if (tab.textContent.trim().toLowerCase() === tabName.toLowerCase()) {
+                tab.click();
+                console.log('✅ Activated tab:', tabName);
+              }
+            });
+          }, 300);
+        }
+
+        // Load Home Dashboard Data
+        async function loadHomeDashboardData() {
+          console.log('🏠 Loading home dashboard data...');
+          await loadRecentlyConfirmedOrders();
+          await loadOrdersByCategory();
+          await updateHomeMetricCards();
+          console.log('✅ Home dashboard data loaded');
+        }
+
+        // Update Home Metric Cards
+        async function updateHomeMetricCards() {
+          try {
+            console.log('🏠 Updating home metric cards...');
+            
+            const supabase = await window.ensureSupabaseClient();
+            
+            // Fetch all style orders
+            const { data: orders, error } = await supabase
+              .from('style_orders')
+              .select('*');
+            
+            if (error) {
+              console.error('Error fetching orders for home metrics:', error);
+              return;
+            }
+            
+            console.log('📊 Orders for home metrics:', orders?.length || 0);
+            
+            // Store orders data globally for popup functions
+            window.ordersData = orders || [];
+            const confirmedOrders = (orders || []).filter(order => order.order_stage === 'confirmed');
+            
+            if (!orders || orders.length === 0) {
+              console.warn('⚠️ No orders found in database');
+              return;
+            }
+            
+            // Calculate this week's date range
+            const today = new Date();
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - today.getDay());
+            startOfWeek.setHours(0, 0, 0, 0);
+            const endOfWeek = new Date(startOfWeek);
+            endOfWeek.setDate(startOfWeek.getDate() + 6);
+            endOfWeek.setHours(23, 59, 59, 999);
+            
+            // This Week's Shipments - orders with FOB date or PCD date this week OR shipped this week
+            const thisWeekShipments = confirmedOrders.filter(o => {
+              const fobDate = o.fob_date ? new Date(o.fob_date) : null;
+              const pcdDate = o.est_pcd_date ? new Date(o.est_pcd_date) : null;
+              const shippedDate = o.shipped_date ? new Date(o.shipped_date) : null;
+              
+              const fobThisWeek = fobDate && fobDate >= startOfWeek && fobDate <= endOfWeek;
+              const pcdThisWeek = pcdDate && pcdDate >= startOfWeek && pcdDate <= endOfWeek;
+              const shippedThisWeek = shippedDate && shippedDate >= startOfWeek && shippedDate <= endOfWeek;
+              
+              return fobThisWeek || pcdThisWeek || shippedThisWeek;
+            }).length || 0;
+            
+            // Next Week's Shipments - orders with FOB date or PCD date next week OR shipped next week
+            const nextWeekStart = new Date(endOfWeek);
+            nextWeekStart.setDate(endOfWeek.getDate() + 1);
+            nextWeekStart.setHours(0, 0, 0, 0);
+            const nextWeekEnd = new Date(nextWeekStart);
+            nextWeekEnd.setDate(nextWeekStart.getDate() + 6);
+            nextWeekEnd.setHours(23, 59, 59, 999);
+            
+            const nextWeekShipments = confirmedOrders.filter(o => {
+              const fobDate = o.fob_date ? new Date(o.fob_date) : null;
+              const pcdDate = o.est_pcd_date ? new Date(o.est_pcd_date) : null;
+              const shippedDate = o.shipped_date ? new Date(o.shipped_date) : null;
+              
+              const fobNextWeek = fobDate && fobDate >= nextWeekStart && fobDate <= nextWeekEnd;
+              const pcdNextWeek = pcdDate && pcdDate >= nextWeekStart && pcdDate <= nextWeekEnd;
+              const shippedNextWeek = shippedDate && shippedDate >= nextWeekStart && shippedDate <= nextWeekEnd;
+              
+              return fobNextWeek || pcdNextWeek || shippedNextWeek;
+            }).length || 0;
+            
+            // Total shipments for both weeks
+            const weekShipments = thisWeekShipments + nextWeekShipments;
+            
+            console.log('📅 Date range for this week:', {
+              startOfWeek: startOfWeek.toISOString(),
+              endOfWeek: endOfWeek.toISOString(),
+              today: new Date().toISOString()
+            });
+            
+            console.log('📅 Date range for next week:', {
+              nextWeekStart: nextWeekStart.toISOString(),
+              nextWeekEnd: nextWeekEnd.toISOString()
+            });
+            
+            console.log('🔍 This week shipments debug:', confirmedOrders.filter(o => {
+              const fobDate = o.fob_date ? new Date(o.fob_date) : null;
+              const pcdDate = o.est_pcd_date ? new Date(o.est_pcd_date) : null;
+              const shippedDate = o.shipped_date ? new Date(o.shipped_date) : null;
+              
+              const fobThisWeek = fobDate && fobDate >= startOfWeek && fobDate <= endOfWeek;
+              const pcdThisWeek = pcdDate && pcdDate >= startOfWeek && pcdDate <= endOfWeek;
+              const shippedThisWeek = shippedDate && shippedDate >= startOfWeek && shippedDate <= endOfWeek;
+              
+              return fobThisWeek || pcdThisWeek || shippedThisWeek;
+            }).map(o => ({
+              style: o.style_no,
+              fob_date: o.fob_date,
+              est_pcd_date: o.est_pcd_date,
+              shipped_date: o.shipped_date
+            })));
+            
+            console.log('🔍 Next week shipments debug:', confirmedOrders.filter(o => {
+              const fobDate = o.fob_date ? new Date(o.fob_date) : null;
+              const pcdDate = o.est_pcd_date ? new Date(o.est_pcd_date) : null;
+              const shippedDate = o.shipped_date ? new Date(o.shipped_date) : null;
+              
+              const fobNextWeek = fobDate && fobDate >= nextWeekStart && fobDate <= nextWeekEnd;
+              const pcdNextWeek = pcdDate && pcdDate >= nextWeekStart && pcdDate <= nextWeekEnd;
+              const shippedNextWeek = shippedDate && shippedDate >= nextWeekStart && shippedDate <= nextWeekEnd;
+              
+              return fobNextWeek || pcdNextWeek || shippedNextWeek;
+            }).map(o => ({
+              style: o.style_no,
+              fob_date: o.fob_date,
+              est_pcd_date: o.est_pcd_date,
+              shipped_date: o.shipped_date
+            })));
+            
+            // Pending to Ship - confirmed orders not yet shipped (quantity)
+            const pendingToShip = confirmedOrders.filter(o =>
+              o.order_stage === 'confirmed' && (!o.shipped_date || new Date(o.shipped_date) > new Date())
+            ).length || 0;
+            
+            const pendingToShipQty = confirmedOrders.filter(o =>
+              o.order_stage === 'confirmed' && (!o.shipped_date || new Date(o.shipped_date) > new Date())
+            ).reduce((sum, o) => sum + (o.order_quantity || o.quantity || 0), 0) || 0;
+            
+            // Active Orders - orders in production
+            const activeOrders = confirmedOrders.length;
+            
+            // Total Confirmed - confirmed orders (quantity)
+            const totalConfirmed = confirmedOrders.length;
+            
+            const totalConfirmedQty = confirmedOrders
+              .reduce((sum, o) => sum + (o.order_quantity || o.quantity || 0), 0) || 0;
+            
+            // Overdue POs - confirmed orders past their PCD date
+            const overduePOs = confirmedOrders.filter(o => {
+              return o.order_stage === 'confirmed' && o.est_pcd_date && new Date(o.est_pcd_date) < new Date();
+            }).length || 0;
+            
+            // PCDs This Week - orders with PCD date this week
+            const pcdsThisWeek = confirmedOrders.filter(o => {
+              if (!o.est_pcd_date) return false;
+              const pcdDate = new Date(o.est_pcd_date);
+              return pcdDate >= startOfWeek && pcdDate <= endOfWeek;
+            }).length || 0;
+            
+            // Week Shipments Quantity - total quantity for this and next week shipments
+            const weekShipmentsQty = confirmedOrders.filter(o => {
+              if (!o.fob_date && !o.est_pcd_date && !o.shipped_date) return false;
+              
+              const fobDate = o.fob_date ? new Date(o.fob_date) : null;
+              const pcdDate = o.est_pcd_date ? new Date(o.est_pcd_date) : null;
+              const shippedDate = o.shipped_date ? new Date(o.shipped_date) : null;
+              
+              const fobThisWeek = fobDate && fobDate >= startOfWeek && fobDate <= endOfWeek;
+              const pcdThisWeek = pcdDate && pcdDate >= startOfWeek && pcdDate <= endOfWeek;
+              const shippedThisWeek = shippedDate && shippedDate >= startOfWeek && shippedDate <= endOfWeek;
+              
+              const fobNextWeek = fobDate && fobDate >= nextWeekStart && fobDate <= nextWeekEnd;
+              const pcdNextWeek = pcdDate && pcdDate >= nextWeekStart && pcdDate <= nextWeekEnd;
+              const shippedNextWeek = shippedDate && shippedDate >= nextWeekStart && shippedDate <= nextWeekEnd;
+              
+              return fobThisWeek || pcdThisWeek || shippedThisWeek || fobNextWeek || pcdNextWeek || shippedNextWeek;
+            }).reduce((sum, o) => sum + (o.order_quantity || o.quantity || 0), 0) || 0;
+            
+            // Delayed Quantity - confirmed orders past their PCD date
+            const delayedQuantity = confirmedOrders.filter(o => {
+              return o.order_stage === 'confirmed' && o.est_pcd_date && new Date(o.est_pcd_date) < new Date();
+            }).reduce((sum, o) => sum + (o.order_quantity || o.quantity || 0), 0) || 0;
+            
+            // MIS PCD - confirmed orders with PCD dates
+            const misPCD = confirmedOrders.filter(o => {
+              return o.order_stage === 'confirmed' && o.est_pcd_date;
+            }).length || 0;
+            
+            console.log('📊 Home metrics calculated:', {
+              thisWeekShipments,
+              nextWeekShipments,
+              weekShipments,
+              weekShipmentsQty,
+              pendingToShip,
+              pendingToShipQty,
+              activeOrders,
+              totalConfirmed,
+              totalConfirmedQty,
+              overduePOs,
+              pcdsThisWeek,
+              delayedQuantity,
+              misPCD
+            });
+            
+            // Update metric card values
+            const homeWeekShipmentsEl = document.getElementById('homeWeekShipments');
+            const homePendingToShipEl = document.getElementById('homePendingToShip');
+            const homeActiveOrdersEl = document.getElementById('homeActiveOrders');
+            const homeTotalConfirmedEl = document.getElementById('homeTotalConfirmed');
+            const homeOverduePOsEl = document.getElementById('homeOverduePOs');
+            const homePCDsThisWeekEl = document.getElementById('homePCDsThisWeek');
+            const homeDelayedQuantityEl = document.getElementById('homeDelayedQuantity');
+            const homeMISPCDEl = document.getElementById('homeMISPCD');
+            
+            if (homeWeekShipmentsEl) {
+              homeWeekShipmentsEl.textContent = weekShipmentsQty.toLocaleString();
+              console.log('✅ Updated This Week\'s Shipments to:', weekShipmentsQty.toLocaleString());
+            }
+            
+            const homeWeekShipmentsQtyEl = document.getElementById('homeWeekShipmentsQty');
+            if (homeWeekShipmentsQtyEl) {
+              homeWeekShipmentsQtyEl.textContent = weekShipments + ' shipments scheduled';
+              console.log('✅ Updated Week Shipments details to:', weekShipments + ' shipments scheduled');
+            }
+            
+            if (homePendingToShipEl) {
+              homePendingToShipEl.textContent = pendingToShipQty.toLocaleString();
+              console.log('✅ Updated Pending to Ship to:', pendingToShipQty.toLocaleString());
+            }
+            
+            const homePendingToShipQtyEl = document.getElementById('homePendingToShipQty');
+            if (homePendingToShipQtyEl) {
+              homePendingToShipQtyEl.textContent = pendingToShip + ' orders awaiting shipment';
+              console.log('✅ Updated Pending to Ship details to:', pendingToShip + ' orders awaiting shipment');
+            }
+            
+            if (homeActiveOrdersEl) {
+              homeActiveOrdersEl.textContent = activeOrders;
+              console.log('✅ Updated Active Orders to:', activeOrders);
+            }
+            
+            if (homeTotalConfirmedEl) {
+              homeTotalConfirmedEl.textContent = totalConfirmedQty.toLocaleString();
+              console.log('✅ Updated Total Confirmed to:', totalConfirmedQty.toLocaleString());
+            }
+            
+            const homeTotalConfirmedQtyEl = document.getElementById('homeTotalConfirmedQty');
+            if (homeTotalConfirmedQtyEl) {
+              homeTotalConfirmedQtyEl.textContent = totalConfirmed + ' orders confirmed';
+              console.log('✅ Updated Total Confirmed details to:', totalConfirmed + ' orders confirmed');
+            }
+            
+            if (homeOverduePOsEl) {
+              homeOverduePOsEl.textContent = overduePOs;
+              console.log('✅ Updated Overdue POs to:', overduePOs);
+            }
+            
+            if (homePCDsThisWeekEl) {
+              homePCDsThisWeekEl.textContent = pcdsThisWeek;
+              console.log('✅ Updated PCDs This Week to:', pcdsThisWeek);
+            }
+            
+            if (homeDelayedQuantityEl) {
+              homeDelayedQuantityEl.textContent = delayedQuantity.toLocaleString();
+              console.log('✅ Updated Delayed Quantity to:', delayedQuantity.toLocaleString());
+            }
+            
+            if (homeMISPCDEl) {
+              homeMISPCDEl.textContent = misPCD;
+              console.log('✅ Updated MIS PCD to:', misPCD);
+            }
+            
+            console.log('✅ Home metric cards updated successfully');
+            
+          } catch (error) {
+            console.error('❌ Error updating home metric cards:', error);
+          }
+        }
+
+        // Request ID to prevent stale responses from overwriting newer data
+        let metricsRequestId = 0;
+        let managementBusinessAnalyticsRequest = null;
+
+        async function loadManagementBusinessDistribution() {
+          const countryBody = document.querySelector('[data-three-t-country-distribution]');
+          const trendBody = document.querySelector('[data-three-t-customer-trends]');
+          if (!countryBody && !trendBody) return;
+          if (managementBusinessAnalyticsRequest) return managementBusinessAnalyticsRequest;
+
+          const request = (async function() {
+            if (countryBody) countryBody.innerHTML = '<tr><td colspan="6">Loading country distribution…</td></tr>';
+            if (trendBody) trendBody.innerHTML = '<tr><td colspan="5">Loading customer trends…</td></tr>';
+            try {
+              if (!window.threeTPlanDashboardApi?.loadBusinessDistribution
+                || !window.threeTPlanDashboardAnalytics?.renderBusinessDistribution) {
+                throw new Error('Business analytics service is unavailable. Refresh the application and retry.');
+              }
+              const data = await window.threeTPlanDashboardApi.loadBusinessDistribution();
+              window.threeTPlanDashboardAnalytics.renderBusinessDistribution(countryBody, trendBody, data);
+            } catch (error) {
+              const message = error instanceof Error ? error.message : 'Please try again.';
+              [[countryBody, 6], [trendBody, 5]].forEach(([tbody, columnCount]) => {
+                if (!tbody) return;
+                const row = document.createElement('tr');
+                const cell = document.createElement('td');
+                cell.colSpan = columnCount;
+                cell.textContent = `Business analytics could not be loaded: ${message}`;
+                row.appendChild(cell);
+                tbody.replaceChildren(row);
+              });
+            }
+          })();
+          managementBusinessAnalyticsRequest = request;
+          try {
+            await request;
+          } finally {
+            if (managementBusinessAnalyticsRequest === request) {
+              managementBusinessAnalyticsRequest = null;
+            }
+          }
+        }
+
+        // Load Management Dashboard Data from Supabase
+        async function loadManagementDashboardData(period = 'all') {
+          const requestId = ++metricsRequestId;
+          loadManagementBusinessDistribution();
+          try {
+            console.log('Loading management dashboard data for period:', period, 'Request ID:', requestId);
+
+            const supabase = await window.ensureSupabaseClient();
+
+            // Fetch all style orders
+            const { data: orders, error } = await supabase
+              .from('style_orders')
+              .select('*');
+
+            // Fetch invoices for shipped calculation
+            const { data: invoices, error: invoiceError } = await supabase
+              .from('invoices')
+              .select(`
+                *,
+                invoice_items (*)
+              `)
+              .eq('company_id', 'c67ce8ee-3b5c-49ea-9b1c-a59e2c26377d')
+              .order('created_at', { ascending: false });
+
+            if (invoiceError) {
+              console.error('Error loading invoices:', invoiceError);
+            } else {
+              console.log('Loaded invoices for management dashboard:', invoices);
+            }
+
+            if (error) {
+              console.error('Error fetching style orders:', error);
+              console.error('Error details:', JSON.stringify(error, null, 2));
+              return;
+            }
+            
+            if (!orders || orders.length === 0) {
+              console.warn('No style orders found in the database');
+              console.log('Setting default zero values');
+              updateMetricsUI(getZeroMetrics());
+              return;
+            }
+
+            console.log('Total orders fetched:', orders ? orders.length : 0);
+            
+            // Debug: List all orders with their status
+            console.log('📋 ALL ORDERS DEBUG:');
+            orders.forEach((order, index) => {
+              const status = (order.order_stage || '').toLowerCase();
+              console.log(`Order ${index}: Style=${order.style_number}, Stage=${order.order_stage}, Status=${status}, FOB=${order.fob_price}, Rate=${order.exchange_rate}, Qty=${order.order_quantity || order.quantity}`);
+            });
+            
+            if (orders && orders.length > 0) {
+              console.log('Sample order:', orders[0]);
+              console.log('All order stages:', [...new Set(orders.map(o => o.order_stage || o.status))]);
+              console.log('Order fields available:', Object.keys(orders[0]));
+              console.log('Air shipment related fields:', {
+                shipment_mode: orders[0].shipment_mode,
+                shipping_method: orders[0].shipping_method,
+                transport_mode: orders[0].transport_mode,
+                is_air_shipment: orders[0].is_air_shipment,
+                air_shipment: orders[0].air_shipment
+              });
+            } else {
+              console.warn('No orders found or error fetching orders');
+            }
+
+            // Filter orders based on period
+            let filteredOrders = orders || [];
+            if (period !== 'all') {
+              const currentYear = new Date().getFullYear();
+              const quarterMonths = {
+                'q1': [4, 5, 6],    // Apr, May, Jun
+                'q2': [7, 8, 9],    // Jul, Aug, Sep
+                'q3': [10, 11, 12], // Oct, Nov, Dec
+                'q4': [1, 2, 3]     // Jan, Feb, Mar
+              };
+
+              filteredOrders = orders.filter(order => {
+                // Use order_confirmation_date or created_at for filtering
+                const orderDate = order.order_confirmation_date ? new Date(order.order_confirmation_date) : 
+                                  (order.created_at ? new Date(order.created_at) : null);
+                
+                if (!orderDate) return false;
+                
+                const orderMonth = orderDate.getMonth() + 1;
+                const orderYear = orderDate.getFullYear();
+
+                // For Q4, check if it's next year
+                if (period === 'q4') {
+                  return (orderMonth === 1 || orderMonth === 2 || orderMonth === 3) && (orderYear === currentYear || orderYear === currentYear + 1);
+                }
+
+                return quarterMonths[period].includes(orderMonth) && orderYear === currentYear;
+              });
+            }
+
+            console.log('Filtered orders:', filteredOrders.length);
+
+            // Calculate metrics with invoice data
+            const metrics = calculateMetrics(filteredOrders, invoices || []);
+            console.log('Calculated metrics:', metrics);
+            
+            // Only update UI if this is still the latest request
+            if (requestId === metricsRequestId) {
+              console.log('✅ Updating UI for request ID:', requestId);
+              updateMetricsUI(metrics);
+            } else {
+              console.log('⚠️ Skipping UI update - stale request:', requestId, 'Latest:', metricsRequestId);
+            }
+
+          } catch (error) {
+            console.error('Error loading management dashboard data:', error);
+          }
+        }
+
+        function getZeroMetrics() {
+          return {
+            totalBooked: {
+              value: '₹0.00',
+              details: '0 pcs · 0 styles'
+            },
+            enquiries: {
+              value: '₹0.00',
+              details: '0 pcs · 0 styles'
+            },
+            shipped: {
+              value: '₹0.00',
+              details: '0 pcs · 0 invoices'
+            },
+            ordersInHand: {
+              value: '₹0.00',
+              details: '0 pcs · pending to ship'
+            },
+            orderToShip: {
+              percent: '0%',
+              value: '0 / 0'
+            },
+            otif: {
+              percent: '0%',
+              value: '0 shipped POs'
+            },
+            onTimeDelivery: {
+              percent: '0%',
+              value: '0 invoices'
+            },
+            onTimePcd: {
+              percent: '0%',
+              value: '0/0 recorded',
+              details: '0 late'
+            },
+            leadTime: {
+              value: '0 days',
+              details: 'No data'
+            },
+            airFactory: {
+              value: '0 pcs'
+            }
+          };
+        }
+
+        function calculateMetrics(orders, invoices = []) {
+          console.log('Calculating metrics for', orders.length, 'orders');
+          console.log('Using', invoices.length, 'invoices for shipped calculation');
+
+          // Initialize counters
+          let totalBookedValue = 0;
+          let totalBookedQty = 0;
+          let totalBookedStyles = 0;
+          let enquiriesValue = 0;
+          let enquiriesQty = 0;
+          let enquiriesStyles = 0;
+          let shippedValue = 0;
+          let shippedQty = 0;
+          let shippedInvoices = 0;
+          let ordersInHandValue = 0;
+          let ordersInHandQty = 0;
+          let totalPOQty = 0;
+          let shippedPOQty = 0;
+          let shippedPOs = 0;
+          let totalPOs = 0;
+          let onTimeInvoices = 0;
+          let totalInvoices = 0;
+          let onTimePCD = 0;
+          let totalPCDRecorded = 0;
+          let latePCD = 0;
+          let totalLeadTime = 0;
+          let leadTimeCount = 0;
+          let airFactoryQty = 0;
+
+          const bookedStyles = new Set();
+          const enquiryStyles = new Set();
+
+          orders.forEach(order => {
+            const orderStage = (order.order_stage || '').toLowerCase();
+            const fobPrice = parseFloat(order.fob_price || 0) || 0;
+            const exchangeRate = parseFloat(order.exchange_rate || 1) || 1;
+            const qty = parseInt(order.order_quantity || order.quantity || 0) || 0;
+            const poQty = parseInt(order.order_quantity || order.quantity || 0) || 0;
+            
+            // Calculate value in INR (FOB price * exchange rate * quantity)
+            const value = fobPrice * exchangeRate * qty;
+
+            console.log('📊 Processing ALL orders:', {
+              style: order.style_number,
+              order_stage: order.order_stage,
+              fobPrice: fobPrice,
+              exchangeRate: exchangeRate,
+              qty: qty,
+              calculatedValue: value,
+              isEnquiry: orderStage === 'active-enquiry' || orderStage === 'enquiry',
+              isConfirmed: orderStage === 'confirmed',
+              fullOrder: order
+            });
+
+            // Total Booked (Confirmed orders only - exclude enquiries)
+            if (orderStage === 'confirmed') {
+              totalBookedValue += value;
+              totalBookedQty += qty;
+              if (order.style_number) bookedStyles.add(order.style_number);
+              
+              console.log('📦 Total Booked - Adding Confirmed orders:', {
+                style: order.style_number,
+                order_stage: order.order_stage,
+                fobPrice: fobPrice,
+                exchangeRate: exchangeRate,
+                qty: qty,
+                value: value,
+                runningTotal: totalBookedValue,
+                uniqueStyles: Array.from(bookedStyles).length,
+                allBookedStyles: Array.from(bookedStyles)
+              });
+              console.log('📦 Total Booked details:', 
+                `Style: ${order.style_number}, Stage: ${order.order_stage}, FOB: ${fobPrice}, Rate: ${exchangeRate}, Qty: ${qty}, Value: ${value}, Running Total: ${totalBookedValue}`);
+            }
+
+            // Enquiries (Enquiry status only) - exclude from total booked
+            if (orderStage === 'active-enquiry' || orderStage === 'enquiry') {
+              enquiriesValue += value;
+              enquiriesQty += qty;
+              if (order.style_number) enquiryStyles.add(order.style_number);
+              
+              console.log('🔍 ENQUIRY ORDER COUNTED:', {
+                style: order.style_number,
+                order_stage: order.order_stage,
+                fobPrice: fobPrice,
+                exchangeRate: exchangeRate,
+                qty: qty,
+                value: value,
+                runningEnquiryTotal: enquiriesValue,
+                calculation: `${fobPrice} × ${exchangeRate} × ${qty} = ${value}`,
+                allEnquiryStyles: Array.from(enquiryStyles)
+              });
+              console.log('🔍 Enquiry details:', 
+                `Style: ${order.style_number}, Stage: ${order.order_stage}, FOB: ${fobPrice}, Rate: ${exchangeRate}, Qty: ${qty}, Value: ${value}, Running Total: ${enquiriesValue}`);
+            }
+
+            // Shipped - Based on generated invoice qty and value
+            // Calculate from invoice data instead of order status
+            shippedValue = 0;
+            shippedQty = 0;
+            shippedInvoices = invoices.length;
+
+            console.log('🚚 Calculating shipped from invoices:', invoices.length, 'invoices');
+
+            invoices.forEach(invoice => {
+              if (invoice.invoice_items && invoice.invoice_items.length > 0) {
+                invoice.invoice_items.forEach(item => {
+                  const itemQty = parseInt(item.quantity || 0) || 0;
+                  const itemRate = parseFloat(item.rate || 0) || 0;
+                  const itemValue = itemQty * itemRate;
+
+                  shippedQty += itemQty;
+                  shippedValue += itemValue;
+
+                  console.log('🚚 Shipped - Invoice Item:', {
+                    invoiceNo: invoice.invoice_no,
+                    style: item.style_no,
+                    qty: itemQty,
+                    rate: itemRate,
+                    value: itemValue,
+                    runningShippedTotal: shippedValue
+                  });
+                });
+              }
+            });
+
+            // Use invoice shipped quantity for Order to Ship calculation (more accurate)
+            shippedPOQty = shippedQty;
+
+            // Order to Ship - shipped vs PO qty (only for confirmed orders)
+            if (orderStage === 'confirmed') {
+              totalPOQty += poQty || qty;
+              totalPOs++;
+            }
+
+            // OTIF & On-time Delivery - Now using invoice data instead of order status
+            totalInvoices = invoices.length;
+            onTimeInvoices = 0;
+            lateInvoices = 0;
+            
+            console.log('📊 Calculating OTIF and On-time Delivery from invoices:', invoices.length, 'invoices');
+            
+            invoices.forEach(invoice => {
+              const invoiceDate = invoice.invoice_date ? new Date(invoice.invoice_date) : null;
+              const pcdDate = invoice.pcd_date ? new Date(invoice.pcd_date) : null;
+              
+              if (invoiceDate && pcdDate) {
+                if (invoiceDate <= pcdDate) {
+                  onTimeInvoices++;
+                  console.log('✅ On-time invoice:', {
+                    invoiceNo: invoice.invoice_no,
+                    invoiceDate: invoiceDate,
+                    pcdDate: pcdDate,
+                    isOnTime: true
+                  });
+                } else {
+                  lateInvoices++;
+                  console.log('❌ Late invoice:', {
+                    invoiceNo: invoice.invoice_no,
+                    invoiceDate: invoiceDate,
+                    pcdDate: pcdDate,
+                    isOnTime: false
+                  });
+                }
+              } else if (invoiceDate) {
+                // If no PCD, assume on time
+                onTimeInvoices++;
+                console.log('✅ On-time invoice (No PCD):', {
+                  invoiceNo: invoice.invoice_no,
+                  invoiceDate: invoiceDate
+                });
+              }
+            });
+
+            // On-time PCD - Now using invoice data instead of order status
+            totalPCDRecorded = 0;
+            onTimePCD = 0;
+            latePCD = 0;
+            
+            console.log('📊 Calculating On-time PCD from invoices:', invoices.length, 'invoices');
+            
+            invoices.forEach(invoice => {
+              if (invoice.pcd_date) {
+                totalPCDRecorded++;
+                
+                const pcdDate = new Date(invoice.pcd_date);
+                const invoiceDate = invoice.invoice_date ? new Date(invoice.invoice_date) : null;
+                
+                if (invoiceDate && invoiceDate <= pcdDate) {
+                  onTimePCD++;
+                  console.log('✅ On-time PCD:', {
+                    invoiceNo: invoice.invoice_no,
+                    invoiceDate: invoiceDate,
+                    pcdDate: pcdDate,
+                    isOnTime: true
+                  });
+                } else {
+                  latePCD++;
+                  console.log('❌ Late PCD:', {
+                    invoiceNo: invoice.invoice_no,
+                    invoiceDate: invoiceDate,
+                    pcdDate: pcdDate,
+                    isOnTime: false
+                  });
+                }
+              }
+            });
+
+            // Lead Time
+            if (order.est_pcd_date && order.fob_date) {
+              const pcdDate = new Date(order.est_pcd_date);
+              const fobDate = new Date(order.fob_date);
+              const leadTime = Math.ceil((fobDate - pcdDate) / (1000 * 60 * 60 * 24));
+              if (leadTime > 0) {
+                totalLeadTime += leadTime;
+                leadTimeCount++;
+              }
+            }
+
+            // Air Factory - Comprehensive air shipment detection
+            let isAirShipment = false;
+            let airReason = '';
+            
+            // Check various shipment-related fields
+            const shipmentMode = (order.shipment_mode || order.shipping_method || order.transport_mode || '').toLowerCase();
+            const deliveryMode = (order.delivery_mode || order.freight_mode || '').toLowerCase();
+            const logisticsType = (order.logistics_type || order.logistics || '').toLowerCase();
+            
+            console.log('✈️ Checking air shipment for:', {
+              style: order.style_number,
+              shipmentMode: shipmentMode,
+              deliveryMode: deliveryMode,
+              logisticsType: logisticsType,
+              isAirShipment: order.is_air_shipment,
+              airShipment: order.air_shipment,
+              priority: order.priority
+            });
+            
+            // Direct field checks
+            if (order.is_air_shipment === true || order.air_shipment === true) {
+              isAirShipment = true;
+              airReason = 'direct flag';
+            }
+            // String field checks
+            else if (shipmentMode.includes('air') || shipmentMode.includes('air freight') || shipmentMode.includes('air cargo')) {
+              isAirShipment = true;
+              airReason = 'shipment_mode';
+            }
+            else if (deliveryMode.includes('air') || deliveryMode.includes('air freight')) {
+              isAirShipment = true;
+              airReason = 'delivery_mode';
+            }
+            else if (logisticsType.includes('air') || logisticsType.includes('air freight')) {
+              isAirShipment = true;
+              airReason = 'logistics_type';
+            }
+            // Urgent orders with very short lead times (less than 7 days)
+            else if (order.est_pcd_date && order.fob_date) {
+              const leadTime = new Date(order.fob_date) - new Date(order.est_pcd_date);
+              if (leadTime > 0 && leadTime < (7 * 24 * 60 * 60 * 1000)) {
+                isAirShipment = true;
+                airReason = 'urgent (short lead time)';
+              }
+            }
+            // High priority or rush orders
+            else if (order.priority === 'high' || order.priority === 'urgent' || order.is_rush === true) {
+              isAirShipment = true;
+              airReason = 'high priority';
+            }
+            // Check for common air shipment patterns in any text field
+            else {
+              const allText = [
+                order.comments || '',
+                order.remarks || '',
+                order.notes || '',
+                order.shipping_notes || ''
+              ].join(' ').toLowerCase();
+              
+              if (allText.includes('air') || allText.includes('air freight') || allText.includes('air cargo')) {
+                isAirShipment = true;
+                airReason = 'notes/comments';
+              }
+            }
+            
+            if (isAirShipment) {
+              airFactoryQty += qty;
+              console.log('✈️ Air shipment DETECTED:', {
+                style: order.style_number,
+                qty: qty,
+                reason: airReason,
+                shipmentMode: shipmentMode,
+                deliveryMode: deliveryMode,
+                priority: order.priority,
+                totalAirQty: airFactoryQty
+              });
+            } else {
+              console.log('🚢 Not air shipment:', {
+                style: order.style_number,
+                qty: qty
+              });
+            }
+          });
+
+          // Also check air shipment from invoice data
+          invoices.forEach(invoice => {
+            const shipmentMode = (invoice.shipment_mode || invoice.shipping_method || '').toLowerCase();
+            const deliveryMode = (invoice.delivery_mode || '').toLowerCase();
+            
+            if (shipmentMode.includes('air') || deliveryMode.includes('air') || 
+                invoice.is_air_shipment === true || invoice.air_shipment === true) {
+              if (invoice.invoice_items && invoice.invoice_items.length > 0) {
+                invoice.invoice_items.forEach(item => {
+                  const itemQty = parseInt(item.quantity || 0) || 0;
+                  airFactoryQty += itemQty;
+                  console.log('✈️ Air shipment from invoice:', {
+                    invoiceNo: invoice.invoice_no,
+                    style: item.style_no,
+                    qty: itemQty,
+                    totalAirQty: airFactoryQty
+                  });
+                });
+              }
+            }
+          });
+
+          totalBookedStyles = bookedStyles.size;
+          enquiriesStyles = enquiryStyles.size;
+
+          // Orders in Hand - Total Confirmed Order Value - Total Shipped Value
+          ordersInHandValue = totalBookedValue - shippedValue;
+          ordersInHandQty = totalBookedQty - shippedQty;
+          
+          console.log('📦 Orders in Hand Calculation:', {
+            totalBookedValue: totalBookedValue,
+            shippedValue: shippedValue,
+            ordersInHandValue: ordersInHandValue,
+            totalBookedQty: totalBookedQty,
+            shippedQty: shippedQty,
+            ordersInHandQty: ordersInHandQty
+          });
+
+          console.log('📊 FINAL CALCULATED TOTALS:', {
+            totalBooked: {
+              value: totalBookedValue,
+              qty: totalBookedQty,
+              styles: totalBookedStyles,
+              uniqueStyleNumbers: Array.from(bookedStyles)
+            },
+            enquiries: {
+              value: enquiriesValue,
+              qty: enquiriesQty,
+              styles: enquiriesStyles,
+              uniqueStyleNumbers: Array.from(enquiryStyles)
+            },
+            ordersInHand: {
+              value: ordersInHandValue,
+              qty: ordersInHandQty
+            }
+          });
+          console.log('📊 Final Summary:', 
+            `Total Booked: ₹${totalBookedValue.toLocaleString()} (${totalBookedQty} pcs, ${totalBookedStyles} styles: ${Array.from(bookedStyles).join(', ')})`);
+          console.log('📊 Final Summary:', 
+            `Enquiries: ₹${enquiriesValue.toLocaleString()} (${enquiriesQty} pcs, ${enquiriesStyles} styles: ${Array.from(enquiryStyles).join(', ')})`);
+          console.log('📊 Final Summary:', 
+            `Orders in Hand: ₹${ordersInHandValue.toLocaleString()} (${ordersInHandQty} pcs)`);
+
+          // Calculate percentages
+          const orderToShipPercent = totalPOQty > 0 ? Math.round((shippedPOQty / totalPOQty) * 100) : 0;
+          const otifPercent = totalPOs > 0 ? Math.round((shippedPOs / totalPOs) * 100) : 0;
+          const onTimeDeliveryPercent = totalInvoices > 0 ? Math.round((onTimeInvoices / totalInvoices) * 100) : 0;
+          const onTimePcdPercent = totalPCDRecorded > 0 ? Math.round((onTimePCD / totalPCDRecorded) * 100) : 0;
+          const avgLeadTime = leadTimeCount > 0 ? Math.round(totalLeadTime / leadTimeCount) : 0;
+
+          // Format values
+          const formatCurrency = (val) => {
+            if (val >= 10000000) return '₹' + (val / 10000000).toFixed(2) + ' Cr';
+            if (val >= 100000) return '₹' + (val / 100000).toFixed(2) + ' L';
+            if (val >= 1000) return '₹' + (val / 1000).toFixed(2) + ' K';
+            return '₹' + val.toFixed(2);
+          };
+
+          const formatQty = (qty) => {
+            if (qty >= 100000) return (qty / 100000).toFixed(1) + 'L';
+            if (qty >= 1000) return (qty / 1000).toFixed(1) + 'K';
+            return qty.toString();
+          };
+
+          return {
+            totalBooked: {
+              value: formatCurrency(totalBookedValue),
+              details: `${formatQty(totalBookedQty)} pcs · ${totalBookedStyles} styles`
+            },
+            enquiries: {
+              value: formatCurrency(enquiriesValue),
+              details: `${formatQty(enquiriesQty)} pcs · ${enquiriesStyles} styles`
+            },
+            shipped: {
+              value: formatCurrency(shippedValue),
+              details: `${formatQty(shippedQty)} pcs · ${shippedInvoices} invoices`
+            },
+            ordersInHand: {
+              value: formatCurrency(ordersInHandValue),
+              details: `${formatQty(ordersInHandQty)} pcs · pending to ship`
+            },
+            orderToShip: {
+              percent: orderToShipPercent + '%',
+              value: `${formatQty(shippedPOQty)} / ${formatQty(totalPOQty)}`
+            },
+            otif: {
+              percent: otifPercent + '%',
+              value: `${shippedPOs} shipped POs`
+            },
+            onTimeDelivery: {
+              percent: onTimeDeliveryPercent + '%',
+              value: `${onTimeInvoices} invoices`
+            },
+            onTimePcd: {
+              percent: onTimePcdPercent + '%',
+              value: `${onTimePCD}/${totalPCDRecorded} recorded`,
+              details: `${latePCD} late`
+            },
+            leadTime: {
+              value: avgLeadTime + ' days',
+              details: avgLeadTime > 0 ? `PCD ${avgLeadTime - 30} · FOB 30` : 'No data'
+            },
+            airFactory: {
+              value: formatQty(airFactoryQty) + ' pcs'
+            }
+          };
+        }
+
+        function updateMetricsUI(metrics) {
+          console.log('🔄 Updating metrics UI:', metrics);
+          
+          // Update main metrics
+          const totalBookedValueEl = document.getElementById('totalBookedValue');
+          const totalBookedDetailsEl = document.getElementById('totalBookedDetails');
+          if (totalBookedValueEl) totalBookedValueEl.textContent = metrics.totalBooked.value;
+          if (totalBookedDetailsEl) totalBookedDetailsEl.textContent = metrics.totalBooked.details;
+
+          const enquiriesValueEl = document.getElementById('enquiriesValue');
+          const enquiriesDetailsEl = document.getElementById('enquiriesDetails');
+          if (enquiriesValueEl) enquiriesValueEl.textContent = metrics.enquiries.value;
+          if (enquiriesDetailsEl) enquiriesDetailsEl.textContent = metrics.enquiries.details;
+
+          const shippedValueEl = document.getElementById('shippedValue');
+          const shippedDetailsEl = document.getElementById('shippedDetails');
+          if (shippedValueEl) shippedValueEl.textContent = metrics.shipped.value;
+          if (shippedDetailsEl) shippedDetailsEl.textContent = metrics.shipped.details;
+
+          const ordersInHandValueEl = document.getElementById('ordersInHandValue');
+          const ordersInHandDetailsEl = document.getElementById('ordersInHandDetails');
+          if (ordersInHandValueEl) ordersInHandValueEl.textContent = metrics.ordersInHand.value;
+          if (ordersInHandDetailsEl) ordersInHandDetailsEl.textContent = metrics.ordersInHand.details;
+
+          // Update secondary metrics
+          document.getElementById('orderToShipPercent').textContent = metrics.orderToShip.percent;
+          document.getElementById('orderToShipValue').textContent = metrics.orderToShip.value;
+
+          document.getElementById('otifPercent').textContent = metrics.otif.percent;
+          document.getElementById('otifValue').textContent = metrics.otif.value;
+
+          document.getElementById('onTimeDeliveryPercent').textContent = metrics.onTimeDelivery.percent;
+          document.getElementById('onTimeDeliveryValue').textContent = metrics.onTimeDelivery.value;
+
+          // Update tertiary metrics
+          document.getElementById('onTimePcdPercent').textContent = metrics.onTimePcd.percent;
+          document.getElementById('onTimePcdValue').textContent = metrics.onTimePcd.value;
+          document.getElementById('onTimePcdDetails').textContent = metrics.onTimePcd.details;
+
+          document.getElementById('leadTimeValue').textContent = metrics.leadTime.value;
+          document.getElementById('leadTimeDetails').textContent = metrics.leadTime.details;
+
+          document.getElementById('airFactoryValue').textContent = metrics.airFactory.value;
+        }
+
+        // Update Order Status Overview
+        async function updateOrderStatusOverview() {
+          try {
+            const supabase = await window.ensureSupabaseClient();
+            const { data: orders, error } = await supabase
+              .from('style_orders')
+              .select('order_stage');
+
+            if (error) {
+              console.error('Error fetching order status data:', error);
+              return;
+            }
+
+            if (!orders || orders.length === 0) {
+              console.warn('No orders found for status overview');
+              return;
+            }
+
+            // Count orders by status
+            const statusCounts = {
+              confirmed: 0,
+              enquiry: 0,
+              'active-enquiry': 0,
+              completed: 0,
+              dropped: 0,
+              pending: 0,
+              'in-production': 0
+            };
+
+            orders.forEach(order => {
+              const status = (order.order_stage || '').toLowerCase();
+              if (statusCounts.hasOwnProperty(status)) {
+                statusCounts[status]++;
+              }
+            });
+
+            // Combine enquiry and active-enquiry
+            const totalEnquiry = statusCounts.enquiry + statusCounts['active-enquiry'];
+            const totalOrders = orders.length;
+
+            // Calculate percentages
+            const confirmedPercent = totalOrders > 0 ? Math.round((statusCounts.confirmed / totalOrders) * 100) : 0;
+            const enquiryPercent = totalOrders > 0 ? Math.round((totalEnquiry / totalOrders) * 100) : 0;
+            const completePercent = totalOrders > 0 ? Math.round((statusCounts.completed / totalOrders) * 100) : 0;
+            const droppedPercent = totalOrders > 0 ? Math.round((statusCounts.dropped / totalOrders) * 100) : 0;
+
+            // Update UI
+            document.getElementById('confirmedCount').textContent = statusCounts.confirmed;
+            document.getElementById('confirmedBar').style.width = confirmedPercent + '%';
+
+            document.getElementById('activeEnquiryCount').textContent = totalEnquiry;
+            document.getElementById('activeEnquiryBar').style.width = enquiryPercent + '%';
+
+            document.getElementById('completeCount').textContent = statusCounts.completed;
+            document.getElementById('completeBar').style.width = completePercent + '%';
+
+            document.getElementById('droppedCount').textContent = statusCounts.dropped;
+            document.getElementById('droppedBar').style.width = droppedPercent + '%';
+
+            console.log('Order status overview updated:', {
+              confirmed: statusCounts.confirmed,
+              enquiry: totalEnquiry,
+              completed: statusCounts.completed,
+              dropped: statusCounts.dropped
+            });
+
+          } catch (error) {
+            console.error('Error updating order status overview:', error);
+          }
+        }
+
+        // Update Financial Year Booking Matrix
+        let currentMatrixTab = 'Style Bookings';
+        let currentSelectedYear = '2025-2026';
+        let availableYears = [];
+
+        async function updateFinancialMatrix(tabType = 'Style Bookings', selectedYear = null) {
+          try {
+            currentMatrixTab = tabType;
+            if (selectedYear) {
+              currentSelectedYear = selectedYear;
+            }
+
+            const supabase = await window.ensureSupabaseClient();
+            const { data: orders, error } = await supabase
+              .from('style_orders')
+              .select('customer, order_quantity, fob_price, exchange_rate, order_confirmation_date, fob_date, order_stage, est_pcd_date');
+
+            // Fetch invoices for Actual Shipping and Pending Ship calculations
+            const { data: invoices, error: invoiceError } = await supabase
+              .from('invoices')
+              .select(`
+                *,
+                invoice_items (*)
+              `)
+              .eq('company_id', 'c67ce8ee-3b5c-49ea-9b1c-a59e2c26377d')
+              .order('created_at', { ascending: false });
+
+            if (invoiceError) {
+              console.error('Error loading invoices for financial matrix:', invoiceError);
+            } else {
+              console.log('Loaded invoices for financial matrix:', invoices.length, 'invoices');
+            }
+
+            if (error) {
+              console.error('Error fetching financial matrix data:', error);
+              return;
+            }
+
+            if (!orders || orders.length === 0) {
+              console.warn('No orders found for financial matrix');
+              document.getElementById('financialMatrixBody').innerHTML = '<tr><td colspan="13" style="text-align: center; padding: 20px;">No data available</td></tr>';
+              return;
+            }
+
+            // Extract available years from order dates
+            const years = new Set();
+            orders.forEach(order => {
+              const dates = [order.order_confirmation_date, order.fob_date, order.est_pcd_date];
+              dates.forEach(date => {
+                if (date) {
+                  const year = new Date(date).getFullYear();
+                  const financialYear = year >= 4 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
+                  years.add(financialYear);
+                }
+              });
+            });
+            
+            availableYears = Array.from(years).sort();
+            if (availableYears.length === 0) {
+              const currentYear = new Date().getFullYear();
+              const financialYear = currentYear >= 4 ? `${currentYear}-${currentYear + 1}` : `${currentYear - 1}-${currentYear}`;
+              availableYears = [financialYear];
+            }
+            
+            // Make available years globally accessible for the dropdown
+            window.availableYears = availableYears;
+
+            // Update year selector if not set
+            if (!selectedYear && availableYears.length > 0) {
+              currentSelectedYear = availableYears[availableYears.length - 1]; // Default to latest year
+              document.getElementById('selectedYear').textContent = currentSelectedYear;
+            }
+
+            // Filter orders by selected financial year
+            const [startYear, endYear] = currentSelectedYear.split('-').map(Number);
+            const filteredOrders = orders.filter(order => {
+              const dates = [order.order_confirmation_date, order.fob_date, order.est_pcd_date];
+              return dates.some(date => {
+                if (!date) return false;
+                const year = new Date(date).getFullYear();
+                const financialYear = year >= 4 ? `${year}-${year + 1}` : `${year - 1}-${year}`;
+                return financialYear === currentSelectedYear;
+              });
+            });
+
+            // Group orders by customer
+            const customerData = {};
+            const months = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+            const monthNumbers = { 'Apr': 4, 'May': 5, 'Jun': 6, 'Jul': 7, 'Aug': 8, 'Sep': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12, 'Jan': 1, 'Feb': 2, 'Mar': 3 };
+
+            filteredOrders.forEach(order => {
+              const customer = order.customer || 'Unknown';
+              if (!customerData[customer]) {
+                customerData[customer] = {
+                  name: customer,
+                  monthly: {}
+                };
+                months.forEach(month => {
+                  customerData[customer].monthly[month] = { qty: 0, value: 0 };
+                });
+              }
+
+              // Determine date and value based on tab type
+              let orderDate, qty, value;
+              
+              switch(tabType) {
+                case 'Style Bookings':
+                  orderDate = order.order_confirmation_date;
+                  qty = parseInt(order.order_quantity || 0) || 0;
+                  value = qty * (parseFloat(order.fob_price || 0) || 0) * (parseFloat(order.exchange_rate || 1) || 1);
+                  break;
+                case 'PO Bookings':
+                  orderDate = order.order_confirmation_date;
+                  qty = parseInt(order.order_quantity || 0) || 0;
+                  value = qty * (parseFloat(order.fob_price || 0) || 0) * (parseFloat(order.exchange_rate || 1) || 1);
+                  break;
+                case 'Target Shipping Dates':
+                  orderDate = order.fob_date;
+                  qty = parseInt(order.order_quantity || 0) || 0;
+                  value = qty * (parseFloat(order.fob_price || 0) || 0) * (parseFloat(order.exchange_rate || 1) || 1);
+                  break;
+                case 'Actual Shipping':
+                  // Use invoice data for actual shipping
+                  if (invoices && invoices.length > 0) {
+                    orderDate = order.fob_date;
+                    // Check if this order was shipped via invoices
+                    const shippedInInvoice = invoices.some(invoice => {
+                      if (invoice.invoice_items && invoice.invoice_items.length > 0) {
+                        return invoice.invoice_items.some(item => item.style_no === order.style_number);
+                      }
+                      return false;
+                    });
+                    
+                    if (shippedInInvoice) {
+                      // Get total shipped quantity from invoices
+                      let totalShippedQty = 0;
+                      let totalShippedValue = 0;
+                      invoices.forEach(invoice => {
+                        if (invoice.invoice_items && invoice.invoice_items.length > 0) {
+                          invoice.invoice_items.forEach(item => {
+                            if (item.style_no === order.style_number) {
+                              const itemQty = parseInt(item.quantity || 0) || 0;
+                              const itemRate = parseFloat(item.rate || 0) || 0;
+                              totalShippedQty += itemQty;
+                              totalShippedValue += itemQty * itemRate;
+                            }
+                          });
+                        }
+                      });
+                      qty = totalShippedQty;
+                      value = totalShippedValue;
+                    } else {
+                      qty = 0;
+                      value = 0;
+                    }
+                  } else {
+                    // Fallback to order status if no invoices
+                    orderDate = order.fob_date;
+                    qty = (order.order_stage === 'completed') ? (parseInt(order.order_quantity || 0) || 0) : 0;
+                    value = qty * (parseFloat(order.fob_price || 0) || 0) * (parseFloat(order.exchange_rate || 1) || 1);
+                  }
+                  break;
+                case 'Pending Ship':
+                  // Calculate pending based on orders minus shipped from invoices
+                  if (invoices && invoices.length > 0) {
+                    orderDate = order.fob_date;
+                    // Get total shipped quantity from invoices
+                    let totalShippedQty = 0;
+                    invoices.forEach(invoice => {
+                      if (invoice.invoice_items && invoice.invoice_items.length > 0) {
+                        invoice.invoice_items.forEach(item => {
+                          if (item.style_no === order.style_number) {
+                            totalShippedQty += parseInt(item.quantity || 0) || 0;
+                          }
+                        });
+                      }
+                    });
+                    
+                    const totalQty = parseInt(order.order_quantity || 0) || 0;
+                    const pendingQty = Math.max(0, totalQty - totalShippedQty);
+                    qty = (order.order_stage === 'confirmed') ? pendingQty : 0;
+                    value = qty * (parseFloat(order.fob_price || 0) || 0) * (parseFloat(order.exchange_rate || 1) || 1);
+                  } else {
+                    // Fallback to order status if no invoices
+                    orderDate = order.fob_date;
+                    qty = (order.order_stage === 'confirmed' && order.order_stage !== 'completed') ? (parseInt(order.order_quantity || 0) || 0) : 0;
+                    value = qty * (parseFloat(order.fob_price || 0) || 0) * (parseFloat(order.exchange_rate || 1) || 1);
+                  }
+                  break;
+                case 'Mfg Pipeline':
+                  orderDate = order.est_pcd_date;
+                  qty = (order.order_stage === 'confirmed' || order.order_stage === 'in-production') ? (parseInt(order.order_quantity || 0) || 0) : 0;
+                  value = qty * (parseFloat(order.fob_price || 0) || 0) * (parseFloat(order.exchange_rate || 1) || 1);
+                  break;
+                default:
+                  orderDate = order.order_confirmation_date;
+                  qty = parseInt(order.order_quantity || 0) || 0;
+                  value = qty * (parseFloat(order.fob_price || 0) || 0) * (parseFloat(order.exchange_rate || 1) || 1);
+              }
+
+              if (orderDate) {
+                const date = new Date(orderDate);
+                const month = date.getMonth() + 1; // 1-12
+                const monthName = Object.keys(monthNumbers).find(key => monthNumbers[key] === month);
+                
+                if (monthName && customerData[customer].monthly[monthName]) {
+                  customerData[customer].monthly[monthName].qty += qty;
+                  customerData[customer].monthly[monthName].value += value;
+                }
+              }
+            });
+
+            // Generate table rows
+            let tableHTML = '';
+            let grandTotal = { qty: 0, value: 0 };
+
+            // Format values for display
+            const formatValue = (val) => {
+              if (val >= 10000000) return '₹' + (val / 10000000).toFixed(2) + ' Cr';
+              if (val >= 100000) return '₹' + (val / 100000).toFixed(2) + ' L';
+              if (val >= 1000) return '₹' + (val / 1000).toFixed(2) + ' K';
+              return '₹' + val.toFixed(2);
+            };
+
+            Object.values(customerData).forEach(customer => {
+              let customerTotal = { qty: 0, value: 0 };
+              let rowHTML = `<tr>
+                <td class="buyer-info">
+                  <div class="buyer-code">${customer.name.substring(0, 4).toUpperCase()}</div>
+                  <div class="buyer-name">${customer.name}</div>
+                </td>`;
+
+              months.forEach(month => {
+                const monthData = customer.monthly[month];
+                customerTotal.qty += monthData.qty;
+                customerTotal.value += monthData.value;
+                grandTotal.qty += monthData.qty;
+                grandTotal.value += monthData.value;
+
+                const displayValue = monthData.value > 0 ? `<strong>${formatValue(monthData.value)}</strong>` : '';
+                rowHTML += `<td>${displayValue}</td>`;
+              });
+
+              rowHTML += `<td><strong>${customerTotal.value > 0 ? formatValue(customerTotal.value) : ''}</strong></td></tr>`;
+              tableHTML += rowHTML;
+            });
+
+            // Add total row with enhanced summary
+            let totalRowHTML = `<tr class="total-row">
+              <td class="buyer-info">
+                <div class="buyer-code">Total</div>
+                <div class="buyer-summary">${grandTotal.qty} pcs | ${formatValue(grandTotal.value)}</div>
+              </td>`;
+            
+            months.forEach(() => {
+              totalRowHTML += `<td></td>`;
+            });
+            
+            totalRowHTML += `<td><strong>${grandTotal.value > 0 ? formatValue(grandTotal.value) : ''}</strong></td></tr>`;
+            tableHTML += totalRowHTML;
+
+            document.getElementById('financialMatrixBody').innerHTML = tableHTML;
+            console.log(`Financial matrix updated for ${tabType} (${currentSelectedYear}) with real data`);
+            console.log(`Total: ${grandTotal.qty} pcs, ${formatValue(grandTotal.value)}`);
+
+          } catch (error) {
+            console.error('Error updating financial matrix:', error);
+          }
+        }
+
+        // Setup tab switching for financial matrix
+        function setupFinancialMatrixTabs() {
+          const tabButtons = document.querySelectorAll('.booking-type-tabs .tab-btn');
+          tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+              // Remove active class from all buttons
+              tabButtons.forEach(btn => btn.classList.remove('active'));
+              // Add active class to clicked button
+              this.classList.add('active');
+              // Update matrix with new tab type
+              updateFinancialMatrix(this.textContent);
+            });
+          });
+        }
+
+        // Setup year selector dropdown
+        function setupYearSelector() {
+          const yearSelector = document.getElementById('yearSelector');
+          if (!yearSelector) return;
+
+          // Create dropdown if it doesn't exist
+          let dropdown = document.getElementById('yearDropdown');
+          if (!dropdown) {
+            dropdown = document.createElement('div');
+            dropdown.id = 'yearDropdown';
+            dropdown.className = 'year-dropdown';
+            dropdown.style.display = 'none';
+            yearSelector.appendChild(dropdown);
+          }
+
+          yearSelector.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const isVisible = dropdown.style.display === 'block';
+            dropdown.style.display = isVisible ? 'none' : 'block';
+            
+            if (!isVisible) {
+              // Populate dropdown with available years
+              dropdown.innerHTML = '';
+              availableYears.forEach(year => {
+                const item = document.createElement('div');
+                item.className = 'year-dropdown-item';
+                item.textContent = year;
+                item.addEventListener('click', function(e) {
+                  e.stopPropagation();
+                  document.getElementById('selectedYear').textContent = year;
+                  dropdown.style.display = 'none';
+                  updateFinancialMatrix(currentMatrixTab, year);
+                });
+                dropdown.appendChild(item);
+              });
+            }
+          });
+
+          // Close dropdown when clicking outside
+          document.addEventListener('click', function() {
+            dropdown.style.display = 'none';
+          });
+        }
+
+        // Update Capacity Utilization with real data
+        async function updateCapacityUtilization() {
+          try {
+            const supabase = await window.ensureSupabaseClient();
+            const { data: orders, error } = await supabase
+              .from('style_orders')
+              .select('order_quantity, est_pcd_date, fob_date, order_stage');
+
+            if (error) {
+              console.error('Error fetching capacity utilization data:', error);
+              return;
+            }
+
+            if (!orders || orders.length === 0) {
+              console.warn('No orders found for capacity utilization');
+              return;
+            }
+
+            // Define monthly capacity (example: 50,000 pieces per month)
+            const monthlyCapacity = 50000;
+            const months = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+            const monthNumbers = { 'Apr': 4, 'May': 5, 'Jun': 6, 'Jul': 7, 'Aug': 8, 'Sep': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12, 'Jan': 1, 'Feb': 2, 'Mar': 3 };
+
+            // Calculate monthly utilization
+            const monthlyUtilization = {};
+            months.forEach(month => {
+              monthlyUtilization[month] = {
+                planning: 0,
+                shipping: 0,
+                pcb: 0,
+                minute: 0
+              };
+            });
+
+            orders.forEach(order => {
+              const qty = parseInt(order.order_quantity || 0) || 0;
+              if (qty === 0) return;
+
+              // Planning phase (based on order confirmation or estimated PCD)
+              const planningDate = order.est_pcd_date;
+              if (planningDate) {
+                const date = new Date(planningDate);
+                const month = date.getMonth() + 1;
+                const monthName = Object.keys(monthNumbers).find(key => monthNumbers[key] === month);
+                if (monthName) {
+                  monthlyUtilization[monthName].planning += qty;
+                }
+              }
+
+              // Shipping phase (based on FOB date)
+              const shippingDate = order.fob_date;
+              if (shippingDate) {
+                const date = new Date(shippingDate);
+                const month = date.getMonth() + 1;
+                const monthName = Object.keys(monthNumbers).find(key => monthNumbers[key] === month);
+                if (monthName) {
+                  monthlyUtilization[monthName].shipping += qty;
+                }
+              }
+
+              // PCB (Production Completion - based on PCD date)
+              const pcbDate = order.est_pcd_date;
+              if (pcbDate) {
+                const date = new Date(pcbDate);
+                const month = date.getMonth() + 1;
+                const monthName = Object.keys(monthNumbers).find(key => monthNumbers[key] === month);
+                if (monthName) {
+                  monthlyUtilization[monthName].pcb += qty;
+                }
+              }
+
+              // Minute (sewing capacity - simplified as 70% of planning)
+              const minuteDate = order.est_pcd_date;
+              if (minuteDate) {
+                const date = new Date(minuteDate);
+                const month = date.getMonth() + 1;
+                const monthName = Object.keys(monthNumbers).find(key => monthNumbers[key] === month);
+                if (monthName) {
+                  monthlyUtilization[monthName].minute += Math.round(qty * 0.7);
+                }
+              }
+            });
+
+            // Update the chart
+            updateCapacityChart(monthlyUtilization, monthlyCapacity);
+            console.log('Capacity utilization updated with real data');
+
+          } catch (error) {
+            console.error('Error updating capacity utilization:', error);
+          }
+        }
+
+        function updateCapacityChart(utilizationData, capacity) {
+          const months = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+          
+          // Calculate SVG points for each line
+          const planningPoints = months.map((month, index) => {
+            const percentage = Math.min((utilizationData[month].planning / capacity) * 100, 100);
+            const x = (index / (months.length - 1)) * 400;
+            const y = 200 - (percentage / 100) * 200;
+            return `${x},${y}`;
+          }).join(' ');
+
+          const shippingPoints = months.map((month, index) => {
+            const percentage = Math.min((utilizationData[month].shipping / capacity) * 100, 100);
+            const x = (index / (months.length - 1)) * 400;
+            const y = 200 - (percentage / 100) * 200;
+            return `${x},${y}`;
+          }).join(' ');
+
+          const pcbPoints = months.map((month, index) => {
+            const percentage = Math.min((utilizationData[month].pcb / capacity) * 100, 100);
+            const x = (index / (months.length - 1)) * 400;
+            const y = 200 - (percentage / 100) * 200;
+            return `${x},${y}`;
+          }).join(' ');
+
+          const minutePoints = months.map((month, index) => {
+            const percentage = Math.min((utilizationData[month].minute / capacity) * 100, 100);
+            const x = (index / (months.length - 1)) * 400;
+            const y = 200 - (percentage / 100) * 200;
+            return `${x},${y}`;
+          }).join(' ');
+
+          // Update SVG
+          const svgElement = document.querySelector('.capacity-chart svg');
+          if (svgElement) {
+            svgElement.innerHTML = `
+              <!-- Planning Line (Blue) -->
+              <polyline fill="none" stroke="#3b82f6" stroke-width="2" points="${planningPoints}"/>
+              <!-- Shipping Line (Green) -->
+              <polyline fill="none" stroke="#10b981" stroke-width="2" points="${shippingPoints}"/>
+              <!-- PCB Line (Orange) -->
+              <polyline fill="none" stroke="#f59e0b" stroke-width="2" points="${pcbPoints}"/>
+              <!-- Minute Line (Purple) -->
+              <polyline fill="none" stroke="#8b5cf6" stroke-width="2" points="${minutePoints}"/>
+            `;
+          }
+        }
+
+        function updateMetrics(period) {
+          // Update button active states
+          document.querySelectorAll('.fy-btn').forEach(btn => {
+            btn.classList.remove('active');
+            btn.style.background = 'white';
+            btn.style.color = '#1f2937';
+            btn.style.borderColor = '#e5e7eb';
+          });
+
+          const activeBtn = document.querySelector(`.fy-btn[data-period="${period}"]`);
+          if (activeBtn) {
+            activeBtn.classList.add('active');
+            activeBtn.style.background = '#3b82f6';
+            activeBtn.style.color = 'white';
+            activeBtn.style.borderColor = '#3b82f6';
+          }
+
+          // Load actual data from Supabase
+          loadManagementDashboardData(period);
+          
+          // Update financial matrix
+          updateFinancialMatrix();
+          
+          // Setup financial matrix tabs
+          setupFinancialMatrixTabs();
+          
+          // Setup year selector
+          setupYearSelector();
+        }
+
+        // Load data when Management Desk section is shown
+        document.addEventListener('DOMContentLoaded', function() {
+          // Listen for section changes for home section
+          const homeObserver = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+              if (mutation.target.id === 'home-section' && mutation.target.style.display !== 'none') {
+                console.log('🏠 Home section displayed, loading data...');
+                loadHomeDashboardData();
+              }
+            });
+          });
+
+          const homeSection = document.getElementById('home-section');
+          if (homeSection) {
+            homeObserver.observe(homeSection, { attributes: true, attributeFilter: ['style'] });
+            console.log('✅ Home section observer attached');
+          } else {
+            console.warn('⚠️ Home section not found');
+          }
+
+          // Listen for section changes for management desk
+          const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+              if (mutation.target.id === 'management-desk-section' && mutation.target.style.display !== 'none') {
+                loadManagementDashboardData('all');
+              }
+            });
+          });
+
+          const managementSection = document.getElementById('management-desk-section');
+          if (managementSection) {
+            observer.observe(managementSection, { attributes: true, attributeFilter: ['style'] });
+          }
+
+          // Also try to load when the section is navigated to
+          const navItems = document.querySelectorAll('.nav-item');
+          navItems.forEach(item => {
+            item.addEventListener('click', function() {
+              const sectionId = this.dataset.section;
+              if (sectionId === 'management-desk') {
+                setTimeout(() => loadManagementDashboardData('all'), 100);
+              }
+              if (sectionId === 'home') {
+                setTimeout(() => loadHomeDashboardData(), 100);
+              }
+              if (sectionId === 'factory-plan') {
+                setTimeout(() => {
+                  // Close ALL modals first to prevent Edit Department modal from opening
+                  const allModals = document.querySelectorAll('.modal-overlay, [class*="modal"]');
+                  allModals.forEach(modal => {
+                    modal.style.display = 'none';
+                    modal.classList.remove('active');
+                  });
+                  
+                  // Hide all sections
+                  document.querySelectorAll('.content-section').forEach(section => {
+                    section.style.display = 'none';
+                  });
+                  // Show factory-plan section
+                  const factoryPlanSection = document.getElementById('factory-plan-section');
+                  if (factoryPlanSection) {
+                    factoryPlanSection.style.display = 'block';
+                    // Default to factory-allocation tab
+                    switchFactoryPlanTab('factory-allocation');
+                  }
+                }, 100);
+              }
+              if (sectionId === 'style-orders') {
+                console.log('Style Orders section clicked - resetting to main view');
+                // Clear any stored style order data to prevent auto-opening
+                localStorage.removeItem('currentStyleOrderId');
+                localStorage.removeItem('currentStyleNumber');
+                sessionStorage.removeItem('autoOpenStyleOrder');
+                console.log('Cleared stored style order data');
+                // Reset to main style orders view
+                if (window.closeStyleOrderTabs) {
+                  window.closeStyleOrderTabs();
+                }
+                // Load style orders data
+                setTimeout(() => {
+                  loadStyleOrdersData('active-enquiry');
+                }, 100);
+              }
+              if (sectionId === 'tools') {
+                console.log('Tools section clicked');
+                // Show the tools section
+                document.querySelectorAll('.content-section').forEach(section => {
+                  section.style.display = 'none';
+                });
+                const toolsSection = document.getElementById('tools-section');
+                if (toolsSection) {
+                  toolsSection.style.display = 'block';
+                }
+              }
+              if (sectionId === 'reports') {
+                console.log('Reports section clicked');
+                // Show the reports section
+                document.querySelectorAll('.content-section').forEach(section => {
+                  section.style.display = 'none';
+                });
+                const reportsSection = document.getElementById('reports-section');
+                if (reportsSection) {
+                  reportsSection.style.display = 'block';
+                }
+              }
+            });
+          });
+        });
+      </script>
+
+      <!-- Single Column Layout (Image Style) -->
+      <div class="single-column-layout">
+        <!-- Top Row: Business Distribution and Customer Trends -->
+        <div class="top-row-grid management-business-analytics">
+<article class="three-t-card">
+        <div class="three-t-card-heading"><div><h3>Country-wise Business Distribution</h3><p>Customers are grouped by country in their customer master profile; invoice value and quantity remain grouped by stored invoice currency.</p></div></div>
+        <div class="three-t-table-wrap"><table><thead><tr><th>Country</th><th>Currency</th><th class="is-number">Invoice Value</th><th class="is-number">Invoice Qty</th><th class="is-number">Invoices</th><th class="is-number">Value Share</th></tr></thead><tbody data-three-t-country-distribution></tbody></table></div>
+      </article>
+
+<article class="three-t-card">
+  <div class="three-t-card-heading">
+    <div>
+      <h3>Customer Business Trend &amp; Retention</h3>
+      <p>Compare each customer’s invoice value with the same period in the previous FY; country and currency are shown for context.</p>
+    </div>
+    <div class="three-t-business-filters">
+      <label>Financial Year<select data-three-t-trend-year aria-label="Customer trend financial year"></select></label>
+      <label>Period<select data-three-t-trend-period aria-label="Customer trend period">
+        <option value="FY">Full FY</option>
+        <option value="Q1">Q1 · Apr–Jun</option>
+        <option value="Q2">Q2 · Jul–Sep</option>
+        <option value="Q3">Q3 · Oct–Dec</option>
+        <option value="Q4">Q4 · Jan–Mar</option>
+      </select></label>
+    </div>
+  </div>
+  <div class="three-t-table-wrap"><table><thead><tr><th>Customer · Country</th><th class="is-number" data-three-t-trend-current-label>Current Period</th><th class="is-number" data-three-t-trend-previous-label>Same Period Last FY</th><th class="is-number">Change</th><th>Tracking</th></tr></thead><tbody data-three-t-customer-trends></tbody></table></div>
+      </article>
+        </div>
+        <!-- Remaining Cards (Full Width) -->
+        <!-- Financial Year Booking Matrix -->
+        <div class="section-card">
+          <div class="section-header">
+            <h3>Financial Year Booking Matrix</h3>
+            <div class="header-controls">
+              <div class="year-selector" id="yearSelector">
+                <span id="selectedYear">2025-2026</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="booking-type-tabs">
+                <button class="tab-btn active">Style Bookings</button>
+                <button class="tab-btn">PO Bookings</button>
+                <button class="tab-btn">Target Shipping Dates</button>
+                <button class="tab-btn">Actual Shipping</button>
+                <button class="tab-btn">Pending Ship</button>
+                <button class="tab-btn">Mfg Pipeline</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Exact Image Table -->
+          <div class="matrix-table-container">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th class="buyer-col">Buyer</th>
+                  <th>Apr</th>
+                  <th>May</th>
+                  <th>Jun</th>
+                  <th>Jul</th>
+                  <th>Aug</th>
+                  <th>Sep</th>
+                  <th>Oct</th>
+                  <th>Nov</th>
+                  <th>Dec</th>
+                  <th>Jan</th>
+                  <th>Feb</th>
+                  <th>Mar</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="financialMatrixBody">
+                <!-- Dynamic content will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        </div>
+
+    </div>

@@ -1,0 +1,729 @@
+.sewing-tv {
+  --tv-ink: #14221d;
+  --tv-muted: #63716b;
+  --tv-line: #e2e9e5;
+  --tv-bg: #f3f7f4;
+  --tv-green: #087443;
+  --tv-amber: #a35b05;
+  --tv-rose: #b4233b;
+  width: 100%;
+  min-height: 100vh;
+  padding: 18px 22px 28px;
+  color: var(--tv-ink);
+  background: var(--tv-bg);
+  font-family: Inter, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sewing-tv *,
+.sewing-tv *::before,
+.sewing-tv *::after { box-sizing: border-box; }
+
+.sewing-tv [hidden] { display: none !important; }
+
+.sewing-tv-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(270px, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  margin: -18px -22px 16px;
+  padding: 16px 22px 13px;
+  border-bottom: 1px solid var(--tv-line);
+  background: rgb(255 255 255 / 97%);
+  box-shadow: 0 4px 16px rgb(20 34 29 / 5%);
+}
+
+.sewing-tv-title-block { min-width: 0; }
+.sewing-tv-eyebrow { color: #64736c; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.sewing-tv-title-block h1 { margin: 3px 0 7px; font-size: clamp(17px, 1.5vw, 23px); font-weight: 850; letter-spacing: -.025em; }
+.sewing-tv-shiftline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--tv-muted); font-size: 11px; font-weight: 650; }
+.sewing-tv-live { display: inline-flex; align-items: center; gap: 6px; color: #087443; }
+.sewing-tv-live i { width: 7px; height: 7px; border-radius: 50%; background: #12a76a; box-shadow: 0 0 0 3px #d9f5e7; }
+.sewing-tv-live.is-error { color: #b4233b; }
+.sewing-tv-live.is-error i { background: #d4475a; box-shadow: 0 0 0 3px #ffe4e7; }
+
+.sewing-tv-feed-toggle {
+  justify-self: end;
+  padding: 9px 13px;
+  border: 1px solid #d5dfd9;
+  border-radius: 9px;
+  background: #fff;
+  color: #34443c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.sewing-tv-feed-toggle[aria-pressed="true"] { border-color: #087443; background: #e8f7ef; color: #06613a; }
+.sewing-tv-feed-toggle:focus-visible,
+.sewing-tv button:focus-visible { outline: 3px solid #68b7f7; outline-offset: 2px; }
+
+.sewing-tv-floor-kpis {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 9px;
+}
+.sewing-tv-floor-kpi { display: grid; min-height: 66px; padding: 9px 12px; border: 1px solid #e8eeea; border-radius: 10px; background: #fbfdfb; }
+.sewing-tv-floor-kpi span { color: #68766f; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.sewing-tv-floor-kpi strong { margin-top: 2px; font-size: 20px; font-weight: 850; line-height: 1.05; }
+.sewing-tv-floor-kpi small { margin-top: 2px; color: #7a8781; font-size: 9px; }
+.sewing-tv-coins-kpi strong { color: #9a6200; }
+
+.sewing-tv-alert { margin: 0 0 12px; padding: 10px 13px; border: 1px solid #efb6bd; border-radius: 8px; background: #fff2f3; color: #8d1c2a; font-size: 12px; font-weight: 650; }
+.sewing-tv-alert.is-success { border-color: #b6e4c8; background: #ecf9f0; color: #087443; }
+.sewing-tv-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.sewing-tv-podium-card { min-height: 102px; padding: 13px 15px; border: 1px solid var(--tv-line); border-top: 3px solid #aeb9b3; border-radius: 11px; background: #fff; box-shadow: 0 2px 8px rgb(20 34 29 / 3%); }
+.sewing-tv-podium-card.podium-best { border-top-color: #0b8b55; }
+.sewing-tv-podium-card.podium-middle { border-top-color: #d58a13; }
+.sewing-tv-podium-card.podium-worst { border-top-color: #d4475a; }
+.sewing-tv-podium-label { color: var(--tv-muted); font-size: 9px; font-weight: 850; letter-spacing: .1em; }
+.sewing-tv-podium-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 7px; }
+.sewing-tv-podium-line strong { font-size: 18px; font-weight: 850; }
+.sewing-tv-podium-line b { font-size: 20px; }
+.sewing-tv-podium-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 4px; color: var(--tv-muted); font-size: 10px; font-weight: 650; }
+
+.sewing-tv-lines { display: grid; grid-template-columns: repeat(3, minmax(320px, 1fr)); align-items: start; gap: 14px; }
+.sewing-tv-line-card { min-width: 0; overflow: hidden; border: 1px solid var(--tv-line); border-left: 4px solid #8a9b91; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px rgb(20 34 29 / 4%); }
+.sewing-tv-line-card.rank-best { border-left-color: #0b8b55; }
+.sewing-tv-line-card.rank-middle { border-left-color: #d58a13; }
+.sewing-tv-line-card.rank-worst { border-left-color: #d4475a; }
+.sewing-tv-card-head { display: flex; align-items: center; gap: 8px; padding: 11px 12px; border-bottom: 1px solid #edf1ee; }
+.sewing-tv-line-number { display: grid; min-width: 44px; height: 32px; padding: 0 7px; place-items: center; border-radius: 8px; background: #f0f4f1; font-size: 12px; font-weight: 850; }
+.sewing-tv-rank-pill { padding: 5px 7px; border-radius: 999px; background: #f4f5f5; color: #52615a; font-size: 8px; font-weight: 850; letter-spacing: .05em; }
+.rank-best .sewing-tv-rank-pill { background: #e6f7ed; color: #087443; }
+.rank-middle .sewing-tv-rank-pill { background: #fff4dc; color: #925300; }
+.rank-worst .sewing-tv-rank-pill { background: #fff0f1; color: #aa2638; }
+.sewing-tv-card-coins { margin-left: auto; color: #9a6200; font-size: 12px; font-weight: 850; white-space: nowrap; }
+.sewing-tv-card-coins.coin-pop { animation: sewing-coin-pop .48s ease-out; }
+@keyframes sewing-coin-pop { 0% { transform: scale(1); } 45% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+.sewing-tv-style-block { display: grid; grid-template-columns: 55px minmax(0, 1fr); gap: 10px; padding: 11px 12px 9px; }
+.sewing-tv-garment { display: grid; width: 55px; height: 57px; place-items: center; border: 1px solid #edf1ee; border-radius: 8px; background: #f9fbf9; }
+.sewing-tv-garment svg { width: 41px; height: 44px; }
+.sewing-tv-style-info { min-width: 0; }
+.sewing-tv-style-info strong { display: block; overflow: hidden; font-size: 12px; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+.sewing-tv-style-info > span { display: block; overflow: hidden; margin-top: 2px; color: var(--tv-muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.sewing-tv-style-meta { display: flex; flex-wrap: wrap; gap: 3px 9px; margin-top: 5px; color: #748078; font-size: 9px; }
+.sewing-tv-order-progress { margin: 0 12px 10px; }
+.sewing-tv-progress-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; color: #5f6e66; font-size: 9px; font-weight: 700; }
+.sewing-tv-progress-track { height: 5px; overflow: hidden; border-radius: 9px; background: #edf2ee; }
+.sewing-tv-progress-fill { height: 100%; border-radius: inherit; background: #14945a; }
+
+.sewing-tv-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 0 12px 10px; }
+.sewing-tv-kpi-tile { min-height: 57px; padding: 8px 9px; border: 1px solid #edf1ee; border-radius: 8px; background: #fafcfa; }
+.sewing-tv-kpi-tile span { display: block; color: #738078; font-size: 8px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.sewing-tv-kpi-tile strong { display: block; margin-top: 5px; font-size: 15px; font-weight: 850; }
+.sewing-tv-kpi-tile small { display: block; margin-top: 2px; color: #728078; font-size: 9px; }
+.sewing-tv-positive { color: #087443 !important; }
+.sewing-tv-negative { color: #b4233b !important; }
+.sewing-tv-wip-unavailable { color: #777 !important; font-size: 12px !important; }
+
+.sewing-tv-hourly { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; padding: 0 12px 10px; }
+.sewing-tv-hour { min-width: 0; padding: 5px 2px; border: 1px solid #e9eeeb; border-radius: 6px; background: #f9fbfa; text-align: center; }
+.sewing-tv-hour span { display: block; color: #78857e; font-size: 8px; font-weight: 800; }
+.sewing-tv-hour strong { display: block; margin-top: 3px; font-size: 8px; font-weight: 850; white-space: nowrap; }
+.sewing-tv-hour small { display: block; margin-top: 3px; font-size: 7px; font-weight: 750; line-height: 1.2; white-space: nowrap; }
+.sewing-tv-hour.is-met { border-color: #b9e8cc; background: #e9f8ef; color: #087443; }
+.sewing-tv-hour.is-behind { border-color: #f2c0c6; background: #fff0f1; color: #b4233b; }
+.sewing-tv-hour.is-active { border-color: #e7ae4b; background: #fff4d8; color: #845000; box-shadow: inset 0 0 0 1px #e7ae4b; }
+.sewing-tv-hour.is-upcoming { color: #9ba59f; }
+.sewing-tv-hour-positive { color: #087443; }
+.sewing-tv-hour-negative { color: #b4233b; }
+
+.sewing-tv-manpower { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 8px 12px; border-top: 1px solid #edf1ee; color: #66746d; font-size: 9px; }
+.sewing-tv-manpower strong { color: #283a31; }
+.sewing-tv-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px 11px; }
+.sewing-tv-card-actions small { color: #76827c; font-size: 9px; }
+.sewing-tv-feed-one { padding: 8px 10px; border: 0; border-radius: 8px; background: #122a20; color: #fff; font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
+.sewing-tv-feed-one:disabled { background: #aab4ae; cursor: not-allowed; }
+
+.sewing-tv-audit-card { margin-top: 16px; overflow: hidden; border: 1px solid var(--tv-line); border-radius: 12px; background: #fff; }
+.sewing-tv-audit-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; }
+.sewing-tv-audit-heading h2 { margin: 3px 0 0; font-size: 17px; font-weight: 850; }
+.sewing-tv-audit-badge { padding: 7px 10px; border-radius: 999px; background: #e7f7ed; color: #087443; font-size: 9px; font-weight: 850; letter-spacing: .06em; white-space: nowrap; }
+.sewing-tv-audit-badge.audit-error { background: #fff0f1; color: #b4233b; }
+.sewing-tv-audit-scroll { overflow: auto; max-height: 410px; border-top: 1px solid #e9eeeb; }
+.sewing-tv-audit-table { width: 100%; min-width: 1450px; border-collapse: separate; border-spacing: 0; font-size: 10px; white-space: nowrap; }
+.sewing-tv-audit-table th { position: sticky; z-index: 1; top: 0; padding: 8px 7px; background: #f1f5f2; color: #4a5b52; font-size: 8px; font-weight: 850; text-align: right; }
+.sewing-tv-audit-table th:first-child,
+.sewing-tv-audit-table td:first-child { position: sticky; left: 0; text-align: left; }
+.sewing-tv-audit-table th:first-child { z-index: 3; background: #eaf0ec; }
+.sewing-tv-audit-table td { padding: 7px; border-top: 1px solid #edf1ee; color: #34443c; text-align: right; }
+.sewing-tv-audit-table td:first-child { z-index: 2; background: #fff; font-weight: 800; }
+.sewing-tv-audit-table tfoot td { position: sticky; z-index: 2; bottom: 0; border-top: 2px solid #22352b; background: #172820; color: #fff; font-weight: 850; }
+.sewing-tv-audit-table tfoot td:first-child { z-index: 3; background: #172820; color: #fff; }
+.sewing-tv-data-ok { color: #087443 !important; font-weight: 850; }
+.sewing-tv-data-warn { color: #b4233b !important; font-weight: 850; }
+.sewing-tv-audit-note { margin: 0; padding: 10px 14px 12px; color: #738078; font-size: 9px; line-height: 1.6; }
+.sewing-tv-empty { grid-column: 1 / -1; padding: 24px; border: 1px dashed #cbd6cf; border-radius: 10px; color: #6a7971; background: #fff; font-size: 12px; text-align: center; }
+
+@media (max-width: 1100px) {
+  .sewing-tv-lines { grid-template-columns: repeat(2, minmax(300px, 1fr)); }
+}
+@media (max-width: 740px) {
+  .sewing-tv { padding: 12px; }
+  .sewing-tv-header { position: relative; grid-template-columns: 1fr auto; margin: -12px -12px 12px; padding: 13px 12px; }
+  .sewing-tv-floor-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sewing-tv-podium { grid-template-columns: 1fr; gap: 7px; }
+  .sewing-tv-podium-card { min-height: auto; }
+  .sewing-tv-lines { grid-template-columns: 1fr; }
+}
+@media (max-width: 440px) {
+  .sewing-tv-header { grid-template-columns: 1fr; }
+  .sewing-tv-feed-toggle { justify-self: start; }
+  .sewing-tv-floor-kpis { grid-column: 1; }
+}
+@media (min-width: 1800px) {
+  .sewing-tv { padding-right: 30px; padding-left: 30px; }
+  .sewing-tv-lines { gap: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sewing-tv-card-coins.coin-pop { animation: none; }
+}
+
+/* Match the supplied TV reference: wide slate canvas, compact command bar and denser cards. */
+.sewing-tv {
+  --tv-ink: #0f172a;
+  --tv-muted: #64748b;
+  --tv-line: #e2e8f0;
+  --tv-bg: #f3f5f9;
+  --tv-green: #059669;
+  --tv-amber: #d97706;
+  --tv-rose: #e11d48;
+  padding: 0 0 22px;
+  background: #f3f5f9;
+  color: #0f172a;
+}
+
+.sewing-tv-header {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-bottom-color: #e2e8f0;
+  box-shadow: none;
+}
+
+.sewing-tv-header-inner {
+  display: flex;
+  width: 100%;
+  min-height: 78px;
+  padding: 11px 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+}
+
+.sewing-tv-brand { display: flex; min-width: 280px; align-items: center; gap: 12px; }
+.sewing-tv-mark {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #020617;
+  color: #fff;
+  font-weight: 900;
+  line-height: 1;
+}
+.sewing-tv-mark span { font-size: 13px; letter-spacing: -.04em; }
+.sewing-tv-mark small { margin-top: 3px; color: #fbbf24; font-size: 8px; letter-spacing: .14em; }
+.sewing-tv-title-block { min-width: 0; }
+.sewing-tv-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
+.sewing-tv-title-block h1 { margin: 0; color: #020617; font-size: clamp(15px, 1.15vw, 20px); font-weight: 900; letter-spacing: -.035em; }
+.sewing-tv-eyebrow { display: none; }
+.sewing-tv-live {
+  padding: 3px 9px;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 10px;
+  font-weight: 800;
+}
+.sewing-tv-live i { width: 7px; height: 7px; background: #10b981; box-shadow: 0 0 0 2px #d1fae5; }
+.sewing-tv-live.is-error { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
+.sewing-tv-live.is-error i { background: #e11d48; box-shadow: 0 0 0 2px #ffe4e6; }
+.sewing-tv-shiftline {
+  display: flex;
+  margin: 3px 0 0;
+  align-items: center;
+  gap: 4px 8px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.sewing-tv-shiftline > span + span::before { content: "·"; margin-right: 8px; color: #94a3b8; }
+
+.sewing-tv-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.sewing-tv-unit-control { display: flex; min-width: 165px; flex-direction: column; gap: 3px; color: #64748b; font-size: 8px; font-weight: 850; letter-spacing: .07em; }
+.sewing-tv-unit-control select { max-width: 210px; padding: 8px 27px 8px 9px; border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; color: #0f172a; font: inherit; font-size: 10px; font-weight: 750; letter-spacing: 0; }
+.sewing-tv-unit-control select:disabled { background: #f1f5f9; color: #64748b; }
+.sewing-tv-date-control { display: flex; align-items: flex-end; gap: 8px; }
+.sewing-tv-unit-control input[type="date"] { max-width: 150px; padding: 8px 9px; border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; color: #0f172a; font: inherit; font-size: 10px; font-weight: 750; letter-spacing: 0; }
+.sewing-tv-floor-kpis {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 0;
+  padding: 6px 11px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.sewing-tv-floor-kpi {
+  display: flex;
+  min-width: 94px;
+  min-height: 36px;
+  padding: 0 11px;
+  flex-direction: column;
+  justify-content: center;
+  border: 0;
+  border-right: 1px solid #e2e8f0;
+  border-radius: 0;
+  background: transparent;
+}
+.sewing-tv-floor-kpi:last-child { min-width: 88px; border-right: 0; }
+.sewing-tv-floor-kpi span { color: #94a3b8; font-size: 9px; letter-spacing: .08em; }
+.sewing-tv-floor-kpi strong { margin-top: 2px; color: #0f172a; font-size: 14px; font-weight: 900; white-space: nowrap; }
+.sewing-tv-floor-kpi small { display: none; }
+.sewing-tv-coins-kpi span,
+.sewing-tv-coins-kpi strong { color: #d97706; }
+
+.sewing-tv-feed-toggle {
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: #020617;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+.sewing-tv-feed-toggle:hover { background: #1e293b; }
+.sewing-tv-feed-toggle[aria-pressed="true"] { border-color: #020617; background: #020617; color: #fff; }
+.sewing-tv-feed-toggle strong { color: #fbbf24; }
+
+.sewing-tv-podium { padding: 15px 24px 0; gap: 12px; margin-bottom: 0; }
+.sewing-tv-podium-card {
+  display: flex;
+  min-height: 76px;
+  padding: 10px 13px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 2px solid #cbd5e1;
+  border-top: 2px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.sewing-tv-podium-card.podium-best { border-color: #a7f3d0; background: #fff; }
+.sewing-tv-podium-card.podium-middle { border-color: #fde68a; background: #fff; }
+.sewing-tv-podium-card.podium-worst { border-color: #fecdd3; background: #fff; }
+.sewing-tv-podium-copy { min-width: 0; }
+.sewing-tv-podium-badge {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.podium-badge-best { background: #059669; color: #fff; }
+.podium-badge-middle { background: #f59e0b; color: #0f172a; }
+.podium-badge-worst { background: #e11d48; color: #fff; }
+.sewing-tv-podium-line { margin-top: 5px; }
+.sewing-tv-podium-line strong { overflow: hidden; font-size: 12px; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
+.sewing-tv-podium-line strong span { color: #475569; font-weight: 600; }
+.sewing-tv-podium-score { flex: 0 0 auto; text-align: right; }
+.sewing-tv-podium-score b { display: block; color: #0f172a; font-size: 20px; font-weight: 900; }
+.sewing-tv-podium-score span { display: block; margin-top: 1px; color: #475569; font-size: 9px; font-weight: 650; white-space: nowrap; }
+.sewing-tv-podium-meta { display: none; }
+
+.sewing-tv-lines { padding: 15px 24px 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sewing-tv-line-card {
+  display: flex;
+  padding: 14px;
+  flex-direction: column;
+  gap: 12px;
+  border: 2px solid #e2e8f0;
+  border-left-width: 2px;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.sewing-tv-line-card.sewing-tv-rank-best { border-color: #10b981; box-shadow: 0 0 0 2px rgb(16 185 129 / 10%); }
+.sewing-tv-line-card.sewing-tv-rank-middle { border-color: #fbbf24; }
+.sewing-tv-line-card.sewing-tv-rank-worst { border-color: #f43f5e; box-shadow: 0 0 0 2px rgb(244 63 94 / 8%); }
+.sewing-tv-line-card.sewing-tv-rank-fallback { border-color: #94a3b8; }
+.sewing-tv-card-head {
+  display: flex;
+  min-height: 48px;
+  padding: 8px 10px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+.sewing-tv-card-head.sewing-tv-rank-best { border-color: #a7f3d0; background: #ecfdf5; }
+.sewing-tv-card-head.sewing-tv-rank-middle { border-color: #fde68a; background: #fffbeb; }
+.sewing-tv-card-head.sewing-tv-rank-worst { border-color: #fecdd3; background: #fff1f2; }
+.sewing-tv-card-head.sewing-tv-rank-fallback { border-color: #cbd5e1; background: #f8fafc; }
+.sewing-tv-card-rank { display: flex; min-width: 0; align-items: center; gap: 6px; }
+.sewing-tv-line-number { min-width: auto; height: auto; padding: 6px 8px; border-radius: 7px; background: #020617; color: #fff; font-size: 10px; white-space: nowrap; }
+.sewing-tv-rank-pill { padding: 5px 7px; border-radius: 6px; background: #059669; color: #fff; font-size: 8px; letter-spacing: 0; white-space: nowrap; }
+.sewing-tv-rank-middle .sewing-tv-rank-pill { background: #f59e0b; color: #0f172a; }
+.sewing-tv-rank-worst .sewing-tv-rank-pill { background: #e11d48; color: #fff; }
+.sewing-tv-rank-fallback .sewing-tv-rank-pill { background: #64748b; color: #fff; }
+.sewing-tv-card-coins {
+  display: flex;
+  margin-left: 0;
+  padding: 4px 8px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #fcd34d;
+  border-radius: 10px;
+  background: #fef3c7;
+  color: #92400e;
+}
+.sewing-tv-card-coins > span { font-size: 17px; }
+.sewing-tv-card-coins small { display: block; color: #92400e; font-size: 7px; font-weight: 850; letter-spacing: .08em; }
+.sewing-tv-card-coins strong { display: block; color: #451a03; font-size: 10px; font-weight: 900; white-space: nowrap; }
+
+.sewing-tv-style-block {
+  display: flex;
+  padding: 11px;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.sewing-tv-garment { width: 80px; height: 80px; flex: 0 0 80px; border-color: #e2e8f0; border-radius: 11px; background: #fff; }
+.sewing-tv-garment svg { width: 68px; height: 68px; }
+.sewing-tv-style-info { flex: 1; }
+.sewing-tv-style-info strong { margin-top: 2px; color: #020617; font-size: 13px; font-weight: 900; }
+.sewing-tv-style-info .sewing-tv-buyer-color { color: #4f46e5; font-size: 10px; font-weight: 700; }
+.sewing-tv-style-meta { margin-top: 4px; gap: 4px 11px; color: #475569; font-size: 10px; }
+.sewing-tv-style-meta b { color: #0f172a; }
+.sewing-tv-order-progress { margin: 7px 0 0; }
+.sewing-tv-order-missing { margin-top: 7px; color: #64748b; font-size: 9px; font-weight: 650; line-height: 1.4; }
+.sewing-tv-progress-label { margin-bottom: 4px; color: #475569; font-size: 9px; }
+.sewing-tv-progress-label strong { color: #047857; }
+.sewing-tv-progress-track { height: 7px; background: #e2e8f0; }
+.sewing-tv-progress-fill { background: #059669; }
+
+.sewing-tv-kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; padding: 0; text-align: center; }
+.sewing-tv-kpi-tile {
+  display: flex;
+  min-width: 0;
+  min-height: 79px;
+  padding: 8px 5px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.sewing-tv-kpi-tile span { color: #64748b; font-size: 8px; letter-spacing: .045em; }
+.sewing-tv-kpi-tile strong { margin-top: 3px; color: #0f172a; font-size: 14px; font-weight: 900; white-space: nowrap; }
+.sewing-tv-kpi-tile strong small { display: inline; color: #94a3b8; font-size: 9px; font-weight: 650; }
+.sewing-tv-kpi-tile b { margin-top: 2px; color: #64748b; font-size: 8px; font-weight: 650; line-height: 1.2; }
+.sewing-tv-kpi-tile .sewing-tv-positive { color: #059669 !important; }
+.sewing-tv-kpi-tile .sewing-tv-negative { color: #e11d48 !important; }
+.sewing-tv-kpi-tile strong.sewing-tv-wip-unavailable { color: #0284c7 !important; font-size: 13px !important; }
+.sewing-tv-kpi-tile strong.sewing-tv-efficiency { color: #059669; }
+
+.sewing-tv-hourly-panel { padding: 10px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+.sewing-tv-hourly-heading { display: flex; margin-bottom: 8px; align-items: center; gap: 8px; color: #475569; font-size: 9px; }
+.sewing-tv-hourly-heading strong { color: #334155; font-size: 8px; letter-spacing: .08em; }
+.sewing-tv-hourly-heading span { font-weight: 700; }
+.sewing-tv-hourly-heading b { margin-left: auto; padding: 3px 6px; border-radius: 5px; background: #fef3c7; color: #78350f; font-size: 8px; white-space: nowrap; }
+.sewing-tv-hourly { gap: 5px; padding: 0; }
+.sewing-tv-hour { padding: 5px 2px; border-radius: 7px; background: #fff; }
+.sewing-tv-hour span { font-size: 8px; }
+.sewing-tv-hour strong { font-size: 7px; white-space: normal; }
+.sewing-tv-hour small { font-size: 6px; white-space: normal; overflow-wrap: anywhere; }
+.sewing-tv-hour.is-met { border-color: #34d399; background: #ecfdf5; color: #065f46; }
+.sewing-tv-hour.is-behind { border-color: #fb7185; background: #fff1f2; color: #9f1239; }
+.sewing-tv-hour.is-active { border-color: #fbbf24; background: #fef3c7; color: #78350f; box-shadow: none; }
+.sewing-tv-hour.is-upcoming { border-color: #e2e8f0; background: #fff; color: #cbd5e1; }
+
+.sewing-tv-card-footer { display: flex; padding-top: 9px; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid #f1f5f9; }
+.sewing-tv-manpower { padding: 0; align-items: center; gap: 5px 9px; border-top: 0; color: #475569; font-size: 9px; }
+.sewing-tv-manpower strong { color: #020617; }
+.sewing-tv-total-mp { padding: 4px 7px; border-radius: 6px; background: #0f172a; color: #fff; font-weight: 800; white-space: nowrap; }
+.sewing-tv-feed-one { padding: 7px 9px; border-radius: 8px; background: #059669; font-size: 9px; white-space: nowrap; }
+.sewing-tv-feed-one:hover { background: #10b981; }
+.sewing-tv-feed-one:disabled { background: #94a3b8; }
+
+.sewing-tv-audit-card { margin: 0 24px; border-color: #e2e8f0; border-radius: 16px; }
+.sewing-tv-audit-heading { padding: 13px 18px 8px; background: rgb(248 250 252 / 70%); }
+.sewing-tv-audit-heading h2 { margin: 0; color: #0f172a; font-size: 14px; font-weight: 850; }
+.sewing-tv-audit-status { display: flex; align-items: center; gap: 12px; }
+.sewing-tv-audit-badge { border: 1px solid #a7f3d0; padding: 4px 9px; background: #ecfdf5; color: #047857; font-size: 10px; }
+.sewing-tv-audit-badge.audit-error { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
+.sewing-tv-completed-hours { color: #64748b; font-size: 10px; font-weight: 650; white-space: nowrap; }
+.sewing-tv-audit-intro { margin: 0; padding: 0 18px 10px; border-bottom: 1px solid #e2e8f0; color: #64748b; font-size: 9px; line-height: 1.5; }
+.sewing-tv-audit-intro code { color: #334155; font-size: 9px; font-weight: 700; }
+.sewing-tv-audit-scroll { max-height: 410px; border-top: 0; }
+.sewing-tv-audit-table { width: 100%; min-width: 1080px; font-size: 10px; }
+.sewing-tv-audit-table th { padding: 9px 10px; background: #f1f5f9; color: #334155; font-size: 9px; }
+.sewing-tv-audit-table td { padding: 9px 10px; }
+.sewing-tv-audit-table tfoot td { position: static; padding: 9px 10px; background: #0f172a; }
+.sewing-tv-audit-table tfoot td:first-child { position: sticky; left: 0; background: #0f172a; }
+.sewing-tv-audit-note { padding: 10px 18px 13px; color: #64748b; font-size: 9px; }
+.sewing-tv-empty { border-color: #cbd5e1; color: #64748b; }
+
+@media (max-width: 1350px) {
+  .sewing-tv-header-inner { align-items: flex-start; }
+  .sewing-tv-header-actions { flex-wrap: wrap; }
+  .sewing-tv-floor-kpi { min-width: 82px; padding: 0 8px; }
+  .sewing-tv-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .sewing-tv-header-inner { flex-direction: column; }
+  .sewing-tv-header-actions { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 740px) {
+  .sewing-tv { padding: 0 0 16px; }
+  .sewing-tv-header { position: sticky; }
+  .sewing-tv-header-inner { padding: 11px 14px; }
+  .sewing-tv-brand { min-width: 0; }
+  .sewing-tv-title-row { align-items: flex-start; }
+  .sewing-tv-shiftline { flex-wrap: wrap; }
+  .sewing-tv-header-actions { align-items: stretch; gap: 8px; }
+  .sewing-tv-unit-control { min-width: 100%; }
+  .sewing-tv-unit-control select { max-width: 100%; }
+  .sewing-tv-floor-kpis { flex: 1; flex-wrap: wrap; padding: 4px; }
+  .sewing-tv-floor-kpi { min-width: 50%; flex: 1 1 50%; padding: 4px 7px; border-right: 0; }
+  .sewing-tv-feed-toggle { align-self: center; }
+  .sewing-tv-podium { padding: 12px 14px 0; grid-template-columns: 1fr; gap: 8px; }
+  .sewing-tv-lines { padding: 12px 14px; grid-template-columns: 1fr; }
+  .sewing-tv-audit-card { margin: 0 14px; }
+  .sewing-tv-audit-status { flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+  .sewing-tv-completed-hours { white-space: normal; text-align: right; }
+}
+@media (max-width: 520px) {
+  .sewing-tv-header-actions { flex-direction: column; align-items: stretch; }
+  .sewing-tv-feed-toggle { align-self: stretch; }
+  .sewing-tv-style-block { align-items: flex-start; }
+  .sewing-tv-garment { width: 64px; height: 64px; flex-basis: 64px; }
+  .sewing-tv-garment svg { width: 54px; height: 54px; }
+  .sewing-tv-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sewing-tv-card-footer { align-items: flex-start; flex-direction: column; }
+  .sewing-tv-manpower { gap: 6px; }
+  .sewing-tv-feed-one { align-self: flex-end; }
+}
+
+.sewing-tv-control-button {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 850;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sewing-tv-control-button[aria-pressed="true"] { border-color: #0f172a; background: #0f172a; color: #fff; }
+.sewing-tv-mode-button[aria-pressed="true"] { border-color: #4f46e5; background: #4f46e5; color: #fff; }
+.sewing-tv-slide-bar {
+  display: flex;
+  margin: 14px 24px 0;
+  padding: 8px 13px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #fff;
+  color: #334155;
+  font-size: 10px;
+}
+.sewing-tv-slide-bar > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sewing-tv-slide-bar strong { color: #0f172a; font-weight: 850; }
+.sewing-tv-slide-bar span { padding: 3px 7px; border-radius: 5px; background: #f1f5f9; color: #475569; font-weight: 700; }
+.sewing-tv-slide-actions { display: flex; gap: 6px; }
+.sewing-tv-slide-actions button,
+.sewing-tv-floating-bar button {
+  padding: 5px 9px;
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.sewing-tv-slide-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.sewing-tv-line-card.tv-slide-active { outline: 3px solid #0f172a; outline-offset: 2px; }
+.sewing-tv-floating-bar {
+  position: fixed;
+  z-index: 10001;
+  right: 16px;
+  bottom: 16px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid #334155;
+  border-radius: 13px;
+  background: rgb(2 6 23 / 96%);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 25%);
+  color: #fff;
+  font-size: 9px;
+}
+.sewing-tv-floating-live { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgb(52 211 153 / 18%); }
+.sewing-tv-floating-bar > span:not(.sewing-tv-floating-live) { color: #cbd5e1; white-space: nowrap; }
+.sewing-tv-floating-bar button { border-color: #475569; background: #1e293b; color: #fff; }
+.sewing-tv-floating-bar button:last-child { border-color: #e11d48; background: #e11d48; }
+.sewing-tv-condition-strip {
+  display: flex;
+  min-height: 34px;
+  margin: 10px 24px 0;
+  padding: 7px 11px;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fff1f2;
+  color: #9f1239;
+  font-size: 10px;
+}
+.sewing-tv-condition-strip strong { flex: 0 0 auto; font-size: 9px; font-weight: 900; letter-spacing: .04em; }
+.sewing-tv-condition-message { overflow: hidden; color: #7f1d1d; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.sewing-tv-red-light,
+.sewing-tv-zone-indicator i { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #e11d48; }
+.sewing-tv-red-light { animation: sewing-tv-red-blink 1s ease-in-out infinite; }
+.sewing-tv-zone-indicator {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  color: #475569;
+  font-size: 7px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.sewing-tv-zone-indicator i { width: 7px; height: 7px; flex-basis: 7px; background: #10b981; }
+.sewing-tv-zone-red { color: #be123c; }
+.sewing-tv-zone-red i { background: #e11d48; animation: sewing-tv-red-blink 1s ease-in-out infinite; }
+.sewing-tv-zone-yellow { color: #a16207; }
+.sewing-tv-zone-yellow i { background: #eab308; }
+.sewing-tv-zone-green { color: #047857; }
+.sewing-tv-zone-green i { background: #10b981; }
+@keyframes sewing-tv-red-blink { 50% { opacity: .35; transform: scale(.88); } }
+.sewing-tv.tv-fullscreen-active {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: auto;
+  padding: 12px 0 22px;
+  background: #f3f5f9;
+}
+.sewing-tv.tv-fullscreen-active .sewing-tv-header,
+.sewing-tv.tv-fullscreen-active .sewing-tv-audit-card { display: none !important; }
+.sewing-tv.tv-fullscreen-active .sewing-tv-floating-bar { display: flex; }
+
+@media (max-width: 740px) {
+  .sewing-tv-slide-bar { margin: 12px 14px 0; align-items: flex-start; }
+  .sewing-tv-slide-bar > div:first-child { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .sewing-tv-condition-strip { margin: 9px 14px 0; }
+}
+@media (max-width: 520px) {
+  .sewing-tv-control-button { align-self: stretch; }
+  .sewing-tv-floating-bar { right: 8px; bottom: 8px; left: 8px; justify-content: center; gap: 5px; padding: 8px 6px; }
+  .sewing-tv-floating-bar button { padding: 5px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sewing-tv-red-light,
+  .sewing-tv-zone-red i { animation: none; }
+  .sewing-tv-card-coins.coin-pop { animation: none; }
+}
+
+/* Readability scale-up: line cards, KPIs, hourly output and audit table */
+.sewing-tv-rank-pill { font-size: 9.5px; }
+.sewing-tv-line-number { font-size: 11.5px; }
+.sewing-tv-card-coins small { font-size: 8.5px; }
+.sewing-tv-card-coins strong { font-size: 12px; }
+.sewing-tv-style-info strong { font-size: 15px; }
+.sewing-tv-style-info .sewing-tv-buyer-color { font-size: 11.5px; }
+.sewing-tv-style-meta { font-size: 11px; }
+.sewing-tv-order-missing { font-size: 10.5px; }
+.sewing-tv-progress-label { font-size: 10.5px; }
+.sewing-tv-kpi-tile { min-height: 92px; }
+.sewing-tv-kpi-tile span { font-size: 9.5px; }
+.sewing-tv-kpi-tile strong { font-size: 17px; }
+.sewing-tv-kpi-tile strong small { font-size: 10.5px; }
+.sewing-tv-kpi-tile b { font-size: 9.5px; }
+.sewing-tv-kpi-tile strong.sewing-tv-wip-unavailable { font-size: 14px !important; }
+.sewing-tv-hourly-heading { font-size: 11px; }
+.sewing-tv-hourly-heading strong { font-size: 10px; }
+.sewing-tv-hourly-heading b { font-size: 10px; }
+.sewing-tv-hour { padding: 7px 3px; border-width: 1.5px; }
+.sewing-tv-hour span { font-size: 11px; font-weight: 900; color: #334155; }
+.sewing-tv-hour strong { font-size: 11.5px; font-weight: 900; color: #0f172a; }
+.sewing-tv-hour small { font-size: 9.5px; font-weight: 800; }
+.sewing-tv-hour.is-upcoming { border-color: #cbd5e1; background: #f8fafc; color: #475569; }
+.sewing-tv-hour.is-upcoming span,
+.sewing-tv-hour.is-upcoming strong { color: #475569; }
+.sewing-tv-hour.is-met { border-color: #059669; }
+.sewing-tv-hour.is-behind { border-color: #e11d48; }
+.sewing-tv-hour.is-active { border-color: #d97706; box-shadow: inset 0 0 0 1.5px #d97706; }
+.sewing-tv-manpower { font-size: 10.5px; }
+.sewing-tv-total-mp { font-size: 10px; }
+.sewing-tv-feed-one { padding: 8px 11px; font-size: 10.5px; }
+.sewing-tv-podium-badge { font-size: 10px; }
+.sewing-tv-podium-line strong { font-size: 14px; }
+.sewing-tv-podium-score b { font-size: 22px; }
+.sewing-tv-podium-score span { font-size: 10px; }
+.sewing-tv-floor-kpi span { font-size: 10px; }
+.sewing-tv-floor-kpi strong { font-size: 16px; }
+.sewing-tv-unit-control { font-size: 9px; }
+.sewing-tv-unit-control select,
+.sewing-tv-unit-control input[type="date"] { font-size: 11px; padding: 9px 10px; }
+.sewing-tv-shiftline { font-size: 11px; }
+.sewing-tv-audit-heading h2 { font-size: 15px; }
+.sewing-tv-audit-badge,
+.sewing-tv-completed-hours { font-size: 11px; }
+.sewing-tv-audit-intro,
+.sewing-tv-audit-intro code,
+.sewing-tv-audit-note { font-size: 10px; }
+.sewing-tv-audit-table { font-size: 11px; }
+.sewing-tv-audit-table th { font-size: 10px; }
+
+/* ---- Hourly Output: compact 4-line H1-H8 tiles ---- */
+.sewing-tv-hourly { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 1100px) { .sewing-tv-hourly { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.sewing-tv-hour { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 86px; padding: 8px 4px; }
+.sewing-tv-hour span { font-size: 11px; font-weight: 900; color: #334155; letter-spacing: .04em; }
+.sewing-tv-hour strong { font-size: 19px; font-weight: 900; line-height: 1.1; color: #0f172a; }
+.sewing-tv-hour small { font-size: 10.5px; font-weight: 800; color: #475569; }
+.sewing-tv-hour .sewing-tv-hour-pl { display: block; margin-top: 1px; font-style: normal; font-size: 10.5px; font-weight: 850; }
+.sewing-tv-hour .sewing-tv-hour-pl.is-pos { color: #047857; }
+.sewing-tv-hour .sewing-tv-hour-pl.is-neg { color: #be123c; }
+.sewing-tv-hour.is-met { border-color: #059669; background: #ecfdf5; }
+.sewing-tv-hour.is-met span, .sewing-tv-hour.is-met strong { color: #065f46; }
+.sewing-tv-hour.is-behind { border-color: #e11d48; background: #fff1f2; }
+.sewing-tv-hour.is-behind span, .sewing-tv-hour.is-behind strong { color: #9f1239; }
+.sewing-tv-hour.is-active { border-color: #d97706; background: #fffbeb; box-shadow: inset 0 0 0 2px #f59e0b; }
+.sewing-tv-hour.is-active span, .sewing-tv-hour.is-active strong { color: #78350f; }
+.sewing-tv-hour.is-upcoming { border-color: #e2e8f0; background: #ffffff; color: #94a3b8; }
+.sewing-tv-hour.is-upcoming span, .sewing-tv-hour.is-upcoming strong, .sewing-tv-hour.is-upcoming small { color: #94a3b8; }

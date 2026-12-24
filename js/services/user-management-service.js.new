@@ -1,0 +1,152 @@
+import { supabase } from '../supabaseClient.js';
+
+export class UserManagementService {
+  /**
+   * Create a new user (admin only)
+   * @param {Object} userData - User data including email, profile info
+   * @param {boolean} isAdmin - Whether this is an admin user (first-time registration)
+   * @returns {Promise<{success: boolean, data: Object|null, error: string|null}>}
+   */
+  static async createUser(userData, isAdmin = false) {
+    try {
+      console.log('Creating user with data:', JSON.stringify(userData, null, 2));
+      
+      // Generate a random password for non-admin users (admin will set their own password)
+      const password = isAdmin ? userData.password : this.generateRandomPassword();
+      
+      // 1. Create auth user
+      const { data: authData, error: authError } = await supabase.auth.admin.createUser({
+        email: userData.email,
+        password: password,
+        email_confirm: true, // Skip email confirmation
+        user_metadata: {
+          first_name: userData.firstName,
+          last_name: userData.lastName,
+          role: isAdmin ? 'admin' : (userData.role || 'user'),
+          is_admin_created: !isAdmin // Mark as admin-created if not admin
+        }
+      });
+
+      if (authError) {
+        console.error('Auth error:', authError);
+        throw new Error(authError.message || 'Failed to create auth user');
+      }
+
+      console.log('Auth user created:', authData.user.id);
+
+      // 2. Create profile in public.users table
+      const { data: userProfile, error: profileError } = await supabase
+        .from('users')
+        .insert([{
+          auth_user_id: authData.user.id,
+          email: userData.email,
+          first_name: userData.firstName,
+          last_name: userData.lastName,
+          role: isAdmin ? 'admin' : (userData.role || 'user'),
+          company_id: userData.companyId,
+          is_active: true,
+          created_by: userData.createdBy,
+          is_admin_created: !isAdmin, // Mark as admin-created if not admin
+          requires_password_reset: !isAdmin // Require password reset for non-admin users
+        }])
+        .select()
+        .single();
+
+      if (profileError) {
+        console.error('Profile creation error:', profileError);
+        // Clean up auth user if profile creation fails
+        await supabase.auth.admin.deleteUser(authData.user.id);
+        throw new Error(profileError.message || 'Failed to create user profile');
+      }
+
+      console.log('User profile created:', userProfile.id);
+
+      // 3. If factories are specified, grant access
+      if (userData.factories && userData.factories.length > 0) {
+        const factoryAccess = userData.factories.map(factoryId => ({
+          user_id: userProfile.id,
+          factory_id: factoryId,
+          access_level: 'user',
+          created_by: userData.createdBy
+        }));
+
+        const { error: accessError } = await supabase
+          .from('user_factories')
+          .insert(factoryAccess);
+
+        if (accessError) {
+          console.error('Error granting factory access:', accessError);
+          // Don't fail the whole operation for factory access errors
+        }
+      }
+
+      // Send welcome email with temporary password for non-admin users
+      if (!isAdmin) {
+        await this.sendWelcomeEmail(userData.email, password);
+      }
+
+      return {
+        success: true,
+        data: {
+          ...userProfile,
+          id: authData.user.id, // Return auth ID for consistency
+          temporary_password: isAdmin ? undefined : password // Only return temp password for non-admin users
+        }
+      };
+    } catch (error) {
+      console.error('Error in createUser:', error);
+      return {
+        success: false,
+        error: error.message || 'Failed to create user',
+        details: error
+      };
+    }
+  }
+
+  /**
+   * Generate a random password
+   * @returns {string} Randomly generated password
+   */
+  static generateRandomPassword(length = 12) {
+    const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=';
+    let password = '';
+    const values = new Uint32Array(length);
+    window.crypto.getRandomValues(values);
+    
+    for (let i = 0; i < length; i++) {
+      password += charset[values[i] % charset.length];
+    }
+    
+    return password;
+  }
+
+  /**
+   * Send welcome email to new user
+   * @param {string} email - User's email address
+   * @param {string} temporaryPassword - Temporary password for first login
+   */
+  static async sendWelcomeEmail(email, temporaryPassword) {
+    console.log(`Sending welcome email to ${email} with temporary password`);
+    
+    try {
+      // Example implementation using Supabase Edge Functions or your email service
+      const { data, error } = await supabase.functions.invoke('send-welcome-email', {
+        body: { 
+          email, 
+          temporaryPassword,
+          resetLink: `${window.location.origin}/reset-password`
+        }
+      });
+      
+      if (error) throw error;
+      return data;
+    } catch (error) {
+      console.error('Error sending welcome email:', error);
+      // Don't fail the operation if email sending fails
+    }
+  }
+
+  // ... rest of the existing methods ...
+}
+
+export default UserManagementService;

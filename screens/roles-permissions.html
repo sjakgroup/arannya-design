@@ -1,0 +1,72 @@
+<div class="content-section" id="roles-permissions-section" style="display: none;">
+      <div class="page-header">
+        <h1>Roles & Permissions</h1>
+        <div class="breadcrumb">Home / Roles & Permissions</div>
+      </div>
+      
+      <div class="settings-container">
+        <div class="section-header">
+          <div>
+            <h2>Roles Management</h2>
+            <p class="text-muted">Manage user roles and their permissions</p>
+          </div>
+          <div class="header-actions">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="searchRoles" placeholder="Search roles...">
+            </div>
+            <button class="btn btn-secondary" id="filterRoles">
+              <i class="fas fa-filter"></i>
+              <span>Filter</span>
+            </button>
+            <button class="btn btn-primary" data-add-role-btn>
+              <i class="fas fa-plus"></i>
+              <span>Add New Role</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Roles Table -->
+        <div class="card">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Role name</th>
+                    <th>description</th>
+                    <th>type</th>
+                    <th>status</th>
+                    <th>action</th>
+                  </tr>
+                </thead>
+                <tbody id="rolesTableBody">
+                  <!-- Dynamic roles will be loaded here from Supabase -->
+                  <tr>
+                    <td colspan="5" class="text-center">
+                      <div class="spinner-border spinner-border-sm text-primary me-2" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                      </div>
+                      Loading roles from database...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+              <button class="btn btn-sm btn-outline" disabled>
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="btn btn-sm btn-outline active">1</button>
+              <button class="btn btn-sm btn-outline">2</button>
+              <button class="btn btn-sm btn-outline">3</button>
+              <button class="btn btn-sm btn-outline">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

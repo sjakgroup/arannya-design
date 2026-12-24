@@ -1,0 +1,157 @@
+/* Dashboard Final Fix - Override All Conflicting Styles */
+
+/* Reset all grid and positioning */
+.main-content {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  margin-left: 250px !important;
+  margin-right: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 20px !important;
+  width: calc(100% - 250px) !important;
+  min-height: 100vh !important;
+  background-color: #f5f5f5 !important;
+  display: block !important;
+  position: relative !important;
+  left: 0 !important;
+  right: auto !important;
+  top: 0 !important;
+  bottom: auto !important;
+  transform: none !important;
+  float: none !important;
+  clear: both !important;
+  flex: none !important;
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+  flex-basis: auto !important;
+  align-self: auto !important;
+  justify-self: auto !important;
+  order: 0 !important;
+}
+
+/* Body reset */
+body {
+  display: block !important;
+  grid: none !important;
+  flex: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Dashboard container reset */
+.dashboard-container {
+  display: block !important;
+  grid: none !important;
+  flex: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* Sidebar - ensure fixed position */
+.sidebar {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 250px !important;
+  height: 100vh !important;
+  background-color: #2c3e50 !important;
+  z-index: 1000 !important;
+  overflow-y: auto !important;
+  float: left !important;
+  clear: none !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Content sections - force left alignment */
+.content-section {
+  width: 100% !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  position: relative !important;
+  float: none !important;
+  clear: both !important;
+  grid-column: 1 !important;
+  grid-row: auto !important;
+  display: block !important;
+}
+
+/* Cards - force left alignment */
+.card {
+  background: white !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+  margin-bottom: 20px !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  float: none !important;
+  clear: both !important;
+  position: relative !important;
+  left: 0 !important;
+  right: auto !important;
+  grid-column: 1 !important;
+  grid-row: auto !important;
+  display: block !important;
+}
+
+/* Top bar reset */
+.top-bar {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  float: none !important;
+  position: relative !important;
+  left: 0 !important;
+  right: auto !important;
+  top: 0 !important;
+  grid-column: 1 !important;
+  grid-row: auto !important;
+  display: block !important;
+}
+
+/* Remove any flex centering */
+.main-content > *,
+.content-section > *,
+.card > * {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* Force all elements to left align */
+* {
+  text-align: left !important;
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 10px !important;
+  }
+  
+  .sidebar {
+    transform: translateX(-100%) !important;
+  }
+  
+  .sidebar.show {
+    transform: translateX(0) !important;
+  }
+}

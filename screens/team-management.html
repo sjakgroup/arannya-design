@@ -1,0 +1,133 @@
+<div class="team-management-page">
+  <header class="team-management-header">
+    <div>
+      <div class="team-management-breadcrumb">
+        <span>Organization</span>
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        <span>Teams &amp; Department Mapping</span>
+      </div>
+      <h1>Teams</h1>
+      <p>Manage team groups, leads, members, and buyer department assignments.</p>
+    </div>
+    <button type="button" class="team-management-primary" data-action="open-create">
+      <i class="fas fa-plus" aria-hidden="true"></i>
+      Create Team Group
+    </button>
+  </header>
+
+  <div class="team-management-message" data-role="message" role="status" aria-live="polite" hidden></div>
+
+  <section class="team-management-metrics" aria-label="Team group summary">
+    <article class="team-management-metric">
+      <span class="team-management-metric-icon is-indigo"><i class="fas fa-people-group" aria-hidden="true"></i></span>
+      <div><span>Total Team Groups</span><strong data-kpi="teams">0</strong></div>
+    </article>
+    <article class="team-management-metric">
+      <span class="team-management-metric-icon is-green"><i class="fas fa-circle-check" aria-hidden="true"></i></span>
+      <div><span>Active Teams</span><strong data-kpi="active-teams">0</strong></div>
+    </article>
+    <article class="team-management-metric">
+      <span class="team-management-metric-icon is-blue"><i class="fas fa-user-check" aria-hidden="true"></i></span>
+      <div><span>Assigned Members</span><strong data-kpi="members">0</strong></div>
+    </article>
+    <article class="team-management-metric">
+      <span class="team-management-metric-icon is-violet"><i class="fas fa-building-user" aria-hidden="true"></i></span>
+      <div><span>Mapped Departments</span><strong data-kpi="departments">0</strong></div>
+    </article>
+  </section>
+
+  <section class="team-management-filters" aria-label="Filter team groups">
+    <div class="team-management-filter-grid">
+      <label class="team-management-search">
+        <span class="sr-only">Search teams, members, and buyers</span>
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" data-filter="search" placeholder="Search teams, members, or buyers">
+      </label>
+      <label>
+        <span class="sr-only">Filter by team group</span>
+        <select data-filter="team"><option value="">All Team Groups</option></select>
+      </label>
+      <label>
+        <span class="sr-only">Filter by buyer</span>
+        <select data-filter="customer"><option value="">All Buyers</option></select>
+      </label>
+      <label>
+        <span class="sr-only">Filter by department</span>
+        <select data-filter="department"><option value="">All Departments</option></select>
+      </label>
+      <label>
+        <span class="sr-only">Filter by status</span>
+        <select data-filter="status">
+          <option value="">All Statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </label>
+    </div>
+    <div class="team-management-quick-filters">
+      <div class="team-management-quick-list" data-role="quick-filters"></div>
+      <button type="button" class="team-management-reset" data-action="reset-filters" hidden>
+        <i class="fas fa-rotate-left" aria-hidden="true"></i> Reset filters
+      </button>
+    </div>
+  </section>
+
+  <section class="team-management-card">
+    <div class="team-management-card-header">
+      <div>
+        <h2>Teams List</h2>
+        <p data-role="team-count">Loading team groups…</p>
+      </div>
+    </div>
+    <div class="team-management-table-wrap">
+      <table class="team-management-table">
+        <thead>
+          <tr>
+            <th>Team Name</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Team Lead &amp; Members</th>
+            <th>Assigned Departments</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody data-role="team-rows">
+          <tr><td class="team-management-empty" colspan="6">Loading team groups…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="team-management-card">
+    <div class="team-management-card-header team-management-preview-header">
+      <div>
+        <span class="team-management-eyebrow">Live Filter Output</span>
+        <h2>Style Orders by Team Group</h2>
+        <p>Style orders are matched to teams through their assigned buyer departments.</p>
+      </div>
+      <strong data-role="style-count">0 matching styles</strong>
+    </div>
+    <div class="team-management-table-wrap">
+      <table class="team-management-table team-management-style-table">
+        <thead>
+          <tr>
+            <th>Style No.</th>
+            <th>Style Description</th>
+            <th>Buyer</th>
+            <th>Department</th>
+            <th>Assigned Team Group</th>
+            <th>Order Qty</th>
+            <th>FOB Date</th>
+          </tr>
+        </thead>
+        <tbody data-role="style-rows">
+          <tr><td class="team-management-empty" colspan="7">Loading style orders…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div data-role="drawer-host"></div>
+  <div data-role="modal-host"></div>
+  <div class="team-management-toast" data-role="toast" role="status" aria-live="polite" hidden></div>
+</div>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervisor Approvals</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    body { background: #f3f4f6; color: #111827; }
+    main { max-width: 900px; margin: 48px auto; padding: 24px; }
+    header, .company-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    h1 { margin:0; font-size:1.35rem; }
+    #status { margin:16px 0; color:#4b5563; }
+    #companies { display:grid; gap:12px; }
+    .company-card { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .company-name { font-weight:700; margin-bottom:5px; }
+    .company-meta { color:#6b7280; font-size:.9rem; }
+    button { border:0; border-radius:8px; padding:10px 14px; cursor:pointer; font-weight:600; }
+    button:disabled { opacity:.6; cursor:wait; }
+    .approve { background:#15803d; color:#fff; }
+    .logout { background:#e5e7eb; color:#111827; }
+    @media (max-width:560px) { header,.company-card { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Supervisor Approvals</h1>
+        <p>Review and approve new company registrations.</p>
+      </div>
+      <button id="logout" class="logout" type="button">Sign out</button>
+    </header>
+    <p id="status" role="status">Checking Supervisor access…</p>
+    <section id="companies" aria-live="polite"></section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="/js/supervisor-approvals.js"></script>
+</body>
+</html>

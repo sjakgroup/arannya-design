@@ -1,0 +1,129 @@
+<main class="daily-actual-mis">
+  <div class="daily-actual-warning" data-dam-warning role="alert" hidden></div>
+
+  <header class="dam-card dam-header">
+    <div class="dam-breadcrumb" aria-label="Production workflow">
+      <span>1 · Factory Allocation</span><b>/</b><span>2 · Production Plan</span><b>/</b>
+      <span>3 · Line Plan</span><b>/</b><strong>4 · Daily Actual Input &amp; MIS</strong>
+    </div>
+    <div class="dam-header-main">
+      <div>
+        <h1>Daily Production Entry &amp; Target vs. Actual MIS</h1>
+        <p>Enter actual output by day or hour and compare production, efficiency, and COT against the approved line plan.</p>
+      </div>
+      <div class="dam-filters">
+        <label>From <input type="date" data-dam-from aria-label="Start date"></label>
+        <label>To <input type="date" data-dam-to aria-label="End date"></label>
+        <button type="button" class="dam-button dam-button--secondary" data-dam-apply-range>Apply</button>
+        <label>Unit <select data-dam-unit aria-label="Manufacturing unit"><option value="">Select a unit</option></select></label>
+        <label>Floor <select data-dam-floor aria-label="Floor filter"><option value="all">All floors</option></select></label>
+        <div class="dam-actions">
+          <button type="button" class="dam-button" data-dam-view="entry">Input + MIS</button>
+          <button type="button" class="dam-button dam-button--secondary" data-dam-view="report">MIS Report Only</button>
+          <button type="button" class="dam-button dam-button--secondary" data-dam-export>Export CSV</button>
+          <button type="button" class="dam-button dam-button--secondary" data-dam-export-excel>Export Excel</button>
+          <button type="button" class="dam-button dam-button--secondary" data-dam-export-pdf>Export PDF</button>
+          <button type="button" class="dam-button dam-button--primary" data-dam-sop-toggle aria-expanded="false">Show guideline</button>
+          <button type="button" class="dam-button dam-button--primary" data-dam-save>Save Daily Actuals</button>
+        </div>
+      </div>
+    </div>
+    <div class="dam-sop-inline" data-dam-sop-body hidden>
+      <div class="dam-sop-grid">
+        <div class="dam-sop-formulas">
+          <h3>Formula &amp; Reference</h3>
+          <table class="dam-table dam-sop-table">
+            <thead><tr><th>Metric</th><th>Formula</th></tr></thead>
+            <tbody>
+              <tr><td>Output Variance</td><td><code>Actual Output - Target Pcs</code></td></tr>
+              <tr><td>Pending Balance</td><td><code>Order Qty - Cumulative Actual</code></td></tr>
+              <tr><td>Earned Mins</td><td><code>Actual Day Pcs × SAM</code></td></tr>
+              <tr><td>Available Mins</td><td><code>Actual MP × Actual Hours × 60</code></td></tr>
+              <tr><td>Efficiency %</td><td><code>(Earned Mins ÷ Available Mins) × 100</code></td></tr>
+              <tr><td>Eff Variance</td><td><code>Actual Eff% - Plan Eff%</code></td></tr>
+              <tr><td>Day COT</td><td><code>MP × Hours × Role Wage Rates</code></td></tr>
+              <tr><td>Savings</td><td><code>Plan COT - Actual COT</code></td></tr>
+              <tr><td>Cost / Pc — Plan</td><td><code>Plan COT ÷ Target Pcs</code></td></tr>
+              <tr><td>Cost / Pc — Actual</td><td><code>Actual COT ÷ Actual Day Pcs</code></td></tr>
+              <tr><td>Cost / Pc — Diff</td><td><code>Actual / Pc - Plan / Pc</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dam-sop-cautions">
+          <h3>Caution Callouts (SOP Rules)</h3>
+          <ul>
+            <li><strong>Shortfall cost rise:</strong> When <code>Actual Output &lt; Target Pcs</code>, <code>Actual / Pc</code> can rise even if <code>Actual COT == Plan COT</code> — check output shortfall before assuming a wage or rate problem.</li>
+            <li><strong>Zero savings:</strong> <code>Saved Rs. 0.00</code> means the Plan and Actual share the same MP/hours wage basis; unlogged overtime is not included in either figure.</li>
+            <li><strong>Balance column:</strong> <code>Balance</code> tracks the remaining order quantity (<code>Order Qty - Cumulative Actual</code>), not the daily target variance.</li>
+            <li><strong>Hour-level drops:</strong> Switch from <code>Consolidated Per-Day</code> to <code>Hourly H1–H12</code> to isolate which specific hour caused an output or efficiency drop.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="dam-kpis" aria-label="Daily target versus actual summary">
+    <article class="dam-card"><span>Actual / Target Output</span><strong data-dam-kpi-output>—</strong><small data-dam-kpi-output-diff>—</small></article>
+    <article class="dam-card"><span>Actual / Target Efficiency</span><strong data-dam-kpi-efficiency>—</strong><small data-dam-kpi-efficiency-diff>—</small></article>
+    <article class="dam-card"><span>Actual / Target Day COT</span><strong data-dam-kpi-cot>—</strong><small data-dam-kpi-cot-diff>—</small></article>
+    <article class="dam-card"><span>Actual / Target Cost per Piece</span><strong data-dam-kpi-cost-pc>—</strong><small data-dam-kpi-cost-pc-diff>—</small></article>
+  </section>
+
+  <section class="dam-card dam-entry" data-dam-entry>
+    <div class="dam-card-head">
+      <div><h2>Actual Production Input</h2><p data-dam-mode-help>Enter daily output, actual hours, and actual manpower per line.</p></div>
+      <div class="dam-mode">
+        <button type="button" class="is-active" data-dam-mode="daily">Consolidated Per-Day</button>
+        <button type="button" data-dam-mode="hourly">Hourly H1–H12</button>
+      </div>
+    </div>
+    <div class="dam-table-scroll" data-dam-daily-wrap>
+      <table class="dam-table dam-input-table">
+        <thead><tr>
+          <th>Line · Floor · Unit</th><th>Style · Color · Buyer</th><th>SAM</th>
+          <th>Plan Hours · MP</th><th>Target Pcs</th><th>Actual Hours</th>
+          <th>Actual MP</th><th>Actual Day Pcs</th><th>Rework</th><th>Live Eff %</th>
+        </tr></thead>
+        <tbody data-dam-daily-rows><tr><td colspan="10" class="dam-empty">Loading approved line plan…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="dam-hourly" data-dam-hourly-wrap hidden>
+      <div class="dam-hourly-head">
+        <label>Line / style <select data-dam-hourly-line aria-label="Select line for hourly entry"></select></label>
+        <div><button type="button" class="dam-button dam-button--secondary" data-dam-fill-target>Fill target</button><button type="button" class="dam-button dam-button--secondary" data-dam-clear-hours>Clear hours</button></div>
+      </div>
+      <div class="dam-table-scroll">
+        <table class="dam-table dam-hourly-table">
+          <thead><tr><th>Metric</th><th>H1</th><th>H2</th><th>H3</th><th>H4</th><th>H5</th><th>H6</th><th>H7</th><th>H8</th><th>H9</th><th>H10</th><th>H11</th><th>H12</th><th>Total</th></tr></thead>
+          <tbody data-dam-hourly-rows><tr><td colspan="14" class="dam-empty">Select a unit and date to load line data.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="dam-card dam-report">
+    <div class="dam-card-head">
+      <div><h2>Target vs. Actual Production &amp; COT MIS</h2><p>Daily and cumulative line-level output, efficiency, available minutes, COT, and pending plan quantity.</p></div>
+      <strong class="dam-date-pill" data-dam-report-date>—</strong>
+    </div>
+    <div class="dam-table-scroll">
+      <table class="dam-table dam-report-table">
+        <thead>
+          <tr class="dam-group-head">
+            <th colspan="3">Date · Line · Style</th><th colspan="2">Style Output</th><th colspan="2">Actual Output</th>
+            <th colspan="2">Earned Minutes</th><th colspan="2">Available Minutes</th><th colspan="3">Efficiency · SMV</th>
+            <th colspan="4">Target vs. Actual COT</th><th>Pending</th>
+          </tr>
+          <tr>
+            <th>Date · Line</th><th>Style · Qty</th><th>SAM</th><th>Day Act / Tgt</th><th>Cumulative</th>
+            <th>Day Act / Diff</th><th>Cumulative</th><th>Day</th><th>Cumulative</th><th>Day</th><th>Cumulative</th>
+            <th>Day Act / Plan</th><th>Cumulative</th><th>Avg SMV</th><th>Plan COT</th><th>Actual COT</th>
+            <th>Plan / Pc</th><th>Actual / Pc · Diff</th><th>Balance</th>
+          </tr>
+        </thead>
+        <tbody data-dam-report-rows><tr><td colspan="19" class="dam-empty">Select a manufacturing unit to load the report.</td></tr></tbody>
+        <tfoot data-dam-report-total></tfoot>
+      </table>
+    </div>
+  </section>
+</main>

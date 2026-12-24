@@ -1,0 +1,122 @@
+<section class="approval-management">
+  <header class="approval-management-header">
+    <div>
+      <button type="button" class="approval-management-back" data-action="back">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Masters
+      </button>
+      <p class="approval-management-breadcrumb">Masters <span>/</span> Approvals</p>
+      <h1>Approvals</h1>
+      <p>Set approval requirements and review approvals for confirmed style orders.</p>
+    </div>
+    <div class="approval-management-header-actions">
+      <button type="button" class="approval-management-secondary" data-action="add-standard-types">
+        <i class="fas fa-list-check" aria-hidden="true"></i> Add standard activities
+      </button>
+      <button type="button" class="approval-management-primary" data-action="add-type">
+        <i class="fas fa-plus" aria-hidden="true"></i> New approval type
+      </button>
+    </div>
+  </header>
+
+  <div class="approval-management-message" data-role="message" role="status" aria-live="polite" hidden></div>
+
+  <nav class="approval-management-tabs" aria-label="Approval sections">
+    <button type="button" class="is-active" data-action="set-tab" data-tab="types" aria-pressed="true">
+      <i class="fas fa-sliders" aria-hidden="true"></i> Approval Types
+    </button>
+    <button type="button" data-action="set-tab" data-tab="orders" aria-pressed="false">
+      <i class="fas fa-shirt" aria-hidden="true"></i> Style Order Approvals
+    </button>
+  </nav>
+
+  <section class="approval-management-panel" data-panel="types">
+    <div class="approval-management-metrics">
+      <article><span>Total types</span><strong data-kpi="types">0</strong></article>
+      <article><span>Active</span><strong data-kpi="active">0</strong></article>
+      <article><span>Critical before PPM</span><strong data-kpi="critical">0</strong></article>
+      <article><span>Categories</span><strong data-kpi="categories">0</strong></article>
+    </div>
+
+    <div class="approval-management-toolbar">
+      <label class="approval-management-search">
+        <span class="visually-hidden">Search approval types</span>
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input type="search" data-filter="search" placeholder="Search approval name or buyer">
+      </label>
+      <label>
+        <span class="visually-hidden">Filter by category</span>
+        <select data-filter="category"><option value="">All categories</option></select>
+      </label>
+      <label>
+        <span class="visually-hidden">Filter by scope</span>
+        <select data-filter="creates">
+          <option value="">All scopes</option>
+          <option value="whole_style">Whole style</option>
+          <option value="each_colorway">Each colorway</option>
+          <option value="each_fabric">Each fabric</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="approval-management-table-wrap">
+      <table class="approval-management-table">
+        <thead>
+          <tr>
+            <th>Approval type</th><th>Creates</th><th>Approved by</th><th>Buyer</th>
+            <th>Due</th><th>Samples</th><th>PPM gate</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody data-role="type-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="approval-management-panel" data-panel="orders" hidden>
+    <div class="approval-order-selector">
+      <div>
+        <span class="approval-management-eyebrow">STYLE ORDER</span>
+        <h2 data-role="order-title">Select a confirmed style order</h2>
+        <p data-role="order-summary">Approval tasks are loaded from your company style orders.</p>
+      </div>
+      <label>Confirmed Style Order
+        <select data-role="order-select"><option value="">Select a confirmed style</option></select>
+      </label>
+    </div>
+
+    <div class="approval-management-metrics approval-order-metrics">
+      <article><span>Total approvals</span><strong data-kpi="order-total">0</strong></article>
+      <article><span>Approved</span><strong data-kpi="order-approved">0</strong></article>
+      <article><span>Pending</span><strong data-kpi="order-pending">0</strong></article>
+      <article><span>Critical before PPM</span><strong data-kpi="order-critical">0</strong></article>
+    </div>
+
+    <div class="approval-management-toolbar approval-order-toolbar">
+      <div class="approval-status-filters" role="group" aria-label="Filter order approvals">
+        <button type="button" class="is-active" data-action="set-order-filter" data-filter-status="all">All</button>
+        <button type="button" data-action="set-order-filter" data-filter-status="pending">Pending</button>
+        <button type="button" data-action="set-order-filter" data-filter-status="approved">Approved</button>
+        <button type="button" data-action="set-order-filter" data-filter-status="critical">Critical PPM</button>
+      </div>
+      <div class="approval-manual-add">
+        <label><span class="visually-hidden">Choose optional approval</span>
+          <select data-role="optional-type"><option value="">Add optional approval...</option></select>
+        </label>
+        <button type="button" class="approval-management-primary" data-action="add-optional" disabled>Add</button>
+      </div>
+    </div>
+
+    <div class="approval-management-table-wrap">
+      <table class="approval-management-table">
+        <thead>
+          <tr>
+            <th>Approval</th><th>Applies to</th><th>Approved by</th><th>Due date</th>
+            <th>Samples</th><th>Status</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody data-role="order-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="approval-management-drawer-host" data-role="drawer-host"></div>
+</section>

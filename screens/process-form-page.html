@@ -1,0 +1,49 @@
+<div class="content-section" id="process-form-page" style="display: none;">
+      <div class="page-header">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <h1 id="processFormTitle" style="margin: 0; font-size: 28px; font-weight: 700; color: #1e293b;">Create Process</h1>
+            <div class="breadcrumb" id="processFormBreadcrumb" style="margin-top: 8px;">Home / Masters / Processes / Create Process</div>
+          </div>
+          <button onclick="closeProcessForm()" class="btn btn-secondary" style="display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-arrow-left"></i>
+            Back to Processes
+          </button>
+        </div>
+      </div>
+
+      <div class="form-container" id="process-form-container">
+        
+
+        <form id="processForm" onsubmit="saveProcess(event)">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Process Name
+              </label>
+              <input type="text" id="processName" name="processName" style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; transition: border-color 0.2s;" placeholder="Enter process name" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Location
+              </label>
+              <select id="location" name="location" style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; background: white; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                <option value="">In house</option>
+                <option value="Outhouse">Outhouse</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" onclick="closeProcessForm()" class="btn btn-secondary">
+              <i class="fas fa-times"></i>
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i>
+              Create Process
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>

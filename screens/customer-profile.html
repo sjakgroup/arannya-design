@@ -1,0 +1,791 @@
+<div class="content-section" id="customer-profile-section" style="display: none;">
+      <div class="card">
+        <div class="card-body">
+          <!-- Profile Header -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e5e7eb;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <button onclick="closeCustomerProfile()" style="background: transparent; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #6B7280; font-size: 14px; font-weight: 500; transition: all 0.2s ease;">
+                <i class="fas fa-arrow-left"></i> Back
+              </button>
+              <div>
+                <h2 id="profileCustomerName" style="font-size: 24px; font-weight: 600; color: #000000; margin: 0;">C&A Mode</h2>
+                <p id="profileCustomerInfo" style="font-size: 14px; font-weight: 500; color: #6B7280; margin: 4px 0 0 0;">B005 • Germany</p>
+              </div>
+            </div>
+            <button id="editProfileBtn" onclick="toggleEditMode()" style="background: #2563EB; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s ease;">
+              <i class="fas fa-edit"></i> Edit Customer
+            </button>
+          </div>
+
+          <!-- Horizontal Tabs -->
+          <div style="background: white; border: 1px solid #E5E7EB; border-radius: 8px; margin-bottom: 24px; overflow: hidden;">
+            <div style="display: flex; gap: 0; padding: 0; background: white; border-bottom: 1px solid #E5E7EB; overflow-x: auto;">
+              <button class="profile-tab-btn active" data-tab="profile" onclick="switchProfileTab('profile')" style="flex: 1; min-width: 120px; justify-content: center; border-bottom: 3px solid #2563EB; background: rgba(37, 99, 235, 0.08);">Profile</button>
+              <button class="profile-tab-btn" data-tab="departments" onclick="switchProfileTab('departments')" style="flex: 1; min-width: 120px; justify-content: center; border-bottom: 3px solid transparent;">Departments</button>
+              <button class="profile-tab-btn" data-tab="tasks" onclick="switchProfileTab('tasks')" style="flex: 1; min-width: 120px; justify-content: center; border-bottom: 3px solid transparent;">Tasks</button>
+              <button class="profile-tab-btn" data-tab="orders" onclick="switchProfileTab('orders')" style="flex: 1; min-width: 120px; justify-content: center; border-bottom: 3px solid transparent;">Orders</button>
+              <button class="profile-tab-btn" data-tab="contacts" onclick="switchProfileTab('contacts')" style="flex: 1; min-width: 120px; justify-content: center; border-bottom: 3px solid transparent;">Contacts</button>
+              <button class="profile-tab-btn" data-tab="documents" onclick="switchProfileTab('documents')" style="flex: 1; min-width: 120px; justify-content: center; border-bottom: 3px solid transparent;">Documents</button>
+              <button class="profile-tab-btn" data-tab="addresses" onclick="switchProfileTab('addresses')" style="flex: 1; min-width: 120px; justify-content: center; border-bottom: 3px solid transparent;">Addresses</button>
+              <button class="profile-tab-btn" data-tab="shipping" onclick="switchProfileTab('shipping')" style="flex: 1; min-width: 120px; justify-content: center; border-bottom: 3px solid transparent;">Service Providers & Shipping</button>
+            </div>
+          </div>
+
+          <!-- Profile Tab Content -->
+          <div id="profile-tab-content" class="profile-tab-content active" style="display: block;">
+            <div id="profile-view-mode">
+              <div class="profile-cards-grid">
+                <!-- Basic Information Card -->
+                <div class="info-card">
+                  <div class="info-card-header">
+                    <h3>Basic Information</h3>
+                  </div>
+                  <div class="info-card-body">
+                    <div class="info-row">
+                      <div class="info-item">
+                        <label>Customer Code</label>
+                        <span id="viewCustomerCode">B005</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Business Type</label>
+                        <span id="viewBusinessType">Retail Chain</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Market Segment</label>
+                        <span id="viewMarketSegment">Fashion Retail</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Country</label>
+                        <span id="viewCountry">Germany</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Business Details Card -->
+                <div class="info-card">
+                  <div class="info-card-header">
+                    <h3>Business Details</h3>
+                  </div>
+                  <div class="info-card-body">
+                    <div class="info-row">
+                      <div class="info-item">
+                        <label>Established</label>
+                        <span id="viewEstablished">2010</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Number of Stores</label>
+                        <span id="viewStoreCount">1,500+</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Website</label>
+                        <span id="viewWebsite">www.ca.com</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Product Categories</label>
+                        <span id="viewCategories">Wovens, Knits, Denim</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Payment & Terms Card -->
+                <div class="info-card">
+                  <div class="info-card-header">
+                    <h3>Payment & Terms</h3>
+                  </div>
+                  <div class="info-card-body">
+                    <div class="info-row">
+                      <div class="info-item">
+                        <label>Currency</label>
+                        <span id="viewCurrency">USD</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Payment Terms</label>
+                        <span id="viewPaymentTerms">Telegraphic Transfer</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Payment Days</label>
+                        <span id="viewPaymentDays">30</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Lead Time</label>
+                        <span id="viewLeadTime">45 days</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Quantity Tolerance</label>
+                        <span id="viewQtyTolerance">±5%</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Min Order</label>
+                        <span id="viewMinOrder">500 pcs</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Avg Order</label>
+                        <span id="viewAvgOrder">2,000 pcs</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Max Order</label>
+                        <span id="viewMaxOrder">5,000 pcs</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quality & Inspection Card -->
+                <div class="info-card">
+                  <div class="info-card-header">
+                    <h3>Quality & Inspection</h3>
+                  </div>
+                  <div class="info-card-body">
+                    <div class="info-row">
+                      <div class="info-item">
+                        <label>Inspection Type</label>
+                        <span id="viewInspectionType">Final Inspection</span>
+                      </div>
+                      <div class="info-item">
+                        <label>AQL Level</label>
+                        <span id="viewAQLLevel">2.5</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Inline Inspection Required</label>
+                        <span id="viewInlineInspection">Yes</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Inspection Buffer</label>
+                        <span id="viewInspectionBuffer">3 days</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Monthly Capacity</label>
+                        <span id="viewMonthlyCapacity">50,000 pcs</span>
+                      </div>
+                      <div class="info-item">
+                        <label>Annual Target</label>
+                        <span id="viewAnnualTarget">600,000 pcs</span>
+                      </div>
+                      <div class="info-item">
+                        <label>FOB Buffer</label>
+                        <span id="viewFOBBuffer">7 days</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Edit Mode Form -->
+            <div id="profile-edit-mode" style="display: none;">
+              <form id="customerProfileForm">
+                <div class="form-row-customer">
+                  <div class="form-group-customer">
+                    <label>Customer Code <span class="required">*</span></label>
+                    <input type="text" id="editCustomerCode" class="form-control-customer" value="B005" required>
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Business Type</label>
+                    <select id="editBusinessType" class="form-control-customer">
+                      <option value="retail-chain" selected>Retail Chain</option>
+                      <option value="direct-buyer">Direct Buyer</option>
+                      <option value="wholesaler">Wholesaler</option>
+                      <option value="distributor">Distributor</option>
+                    </select>
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Market Segment</label>
+                    <input type="text" id="editMarketSegment" class="form-control-customer" value="Fashion Retail">
+                  </div>
+                </div>
+
+                <div class="form-row-customer">
+                  <div class="form-group-customer">
+                    <label>Country <span class="required">*</span></label>
+                    <select id="editCountry" class="form-control-customer" required>
+                      <option value="germany" selected>Germany</option>
+                      <option value="uk">United Kingdom</option>
+                      <option value="sweden">Sweden</option>
+                      <option value="france">France</option>
+                    </select>
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Established</label>
+                    <input type="number" id="editEstablished" class="form-control-customer" value="2010">
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Number of Stores</label>
+                    <input type="text" id="editStoreCount" class="form-control-customer" value="1,500+">
+                  </div>
+                </div>
+
+                <div class="form-row-customer">
+                  <div class="form-group-customer">
+                    <label>Website</label>
+                    <input type="text" id="editWebsite" class="form-control-customer" value="www.ca.com">
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Product Categories</label>
+                    <input type="text" id="editCategories" class="form-control-customer" value="Wovens, Knits, Denim">
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Currency</label>
+                    <select id="customerProfileCurrency" class="form-control-customer" required>
+                      <option value="USD">USD</option>
+                      <option value="EUR">EUR</option>
+                      <option value="GBP">GBP</option>
+                      <option value="INR">INR</option>
+                      <option value="CNY">CNY</option>
+                      <option value="JPY">JPY</option>
+                      <option value="KRW">KRW</option>
+                      <option value="BDT">BDT</option>
+                      <option value="PKR">PKR</option>
+                      <option value="LKR">LKR</option>
+                      <option value="VND">VND</option>
+                      <option value="IDR">IDR</option>
+                      <option value="THB">THB</option>
+                      <option value="TRY">TRY</option>
+                      <option value="AED">AED</option>
+                      <option value="SAR">SAR</option>
+                      <option value="EGP">EGP</option>
+                      <option value="ZAR">ZAR</option>
+                      <option value="BRL">BRL</option>
+                      <option value="ARS">ARS</option>
+                      <option value="MXN">MXN</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-customer">
+                  <div class="form-group-customer">
+                    <label>Payment Terms</label>
+                    <select id="editPaymentTerms" class="form-control-customer">
+                      <option value="tt" selected>Telegraphic Transfer</option>
+                      <option value="lc">Letter of Credit</option>
+                      <option value="da">Documents Against Acceptance</option>
+                    </select>
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Payment Days</label>
+                    <input type="number" id="editPaymentDays" class="form-control-customer" value="30">
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Lead Time (days)</label>
+                    <input type="number" id="editLeadTime" class="form-control-customer" value="45">
+                  </div>
+                </div>
+
+                <div class="form-row-customer">
+                  <div class="form-group-customer">
+                    <label>Quantity Tolerance</label>
+                    <input type="text" id="editQtyTolerance" class="form-control-customer" value="±5%">
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Min Order (pcs)</label>
+                    <input type="number" id="editMinOrder" class="form-control-customer" value="500">
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Avg Order (pcs)</label>
+                    <input type="number" id="editAvgOrder" class="form-control-customer" value="2000">
+                  </div>
+                </div>
+
+                <div class="form-row-customer">
+                  <div class="form-group-customer">
+                    <label>Max Order (pcs)</label>
+                    <input type="number" id="editMaxOrder" class="form-control-customer" value="5000">
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Inspection Type</label>
+                    <select id="editInspectionType" class="form-control-customer">
+                      <option value="final" selected>Final Inspection</option>
+                      <option value="inline">Inline Inspection</option>
+                      <option value="both">Both</option>
+                    </select>
+                  </div>
+                  <div class="form-group-customer">
+                    <label>AQL Level</label>
+                    <input type="text" id="editAQLLevel" class="form-control-customer" value="2.5">
+                  </div>
+                </div>
+
+                <div class="form-row-customer">
+                  <div class="form-group-customer">
+                    <label>Inline Inspection Required</label>
+                    <select id="editInlineInspection" class="form-control-customer">
+                      <option value="yes" selected>Yes</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Inspection Buffer (days)</label>
+                    <input type="number" id="editInspectionBuffer" class="form-control-customer" value="3">
+                  </div>
+                  <div class="form-group-customer">
+                    <label>Monthly Capacity (pcs)</label>
+                    <input type="number" id="editMonthlyCapacity" class="form-control-customer" value="50000">
+                  </div>
+                </div>
+
+                <div class="form-row-customer">
+                  <div class="form-group-customer">
+                    <label>Annual Target (pcs)</label>
+                    <input type="number" id="editAnnualTarget" class="form-control-customer" value="600000">
+                  </div>
+                  <div class="form-group-customer">
+                    <label>FOB Buffer (days)</label>
+                    <input type="number" id="editFOBBuffer" class="form-control-customer" value="7" min="0" step="1" required>
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                  <button type="button" onclick="toggleEditMode()" style="background: #F3F4F6; color: #374151; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">Cancel</button>
+                  <button type="button" onclick="saveCustomerProfile()" style="background: #2563EB; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">Save Customer</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Customer Departments -->
+          <div id="departments-tab-content" class="profile-tab-content">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+              <div>
+                <h3 style="font-size:18px;font-weight:600;color:#1F2937;margin:0;">Customer Departments</h3>
+                <p style="font-size:13px;color:#6b7280;margin:5px 0 0;">Department and contact information</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="openCustomerDepartmentForm()">
+                <i class="fas fa-plus"></i> Add Department
+              </button>
+            </div>
+
+            <div style="background: white; border: 1px solid #E5E7EB; border-radius: 12px; overflow-x: auto;">
+              <table style="width: 100%; min-width: 900px; border-collapse: collapse;">
+                <thead>
+                  <tr style="background: #F9FAFB; border-bottom: 1px solid #E5E7EB;">
+                    <th style="padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;">Code</th>
+                    <th style="padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;">Name</th>
+                    <th style="padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;">Contact Person</th>
+                    <th style="padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;">Email</th>
+                    <th style="padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;">Phone</th>
+                    <th style="padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;">Categories</th>
+                    <th style="padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;">Capacity</th>
+                    <th style="padding:12px 16px;text-align:right;font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="departmentsTableBody">
+                  <tr><td colspan="8" style="padding:20px;text-align:center;color:#6b7280;">Select a customer to view departments.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="customerDepartmentModal" role="dialog" aria-modal="true" aria-labelledby="customerDepartmentModalTitle" style="display:none;position:fixed;inset:0;z-index:15000;background:rgba(15,23,42,.72);align-items:center;justify-content:center;padding:20px;">
+              <div style="position:relative;width:min(100%,420px);max-height:90vh;overflow-y:auto;background:#fff;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.25);">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px;">
+                  <h3 id="customerDepartmentModalTitle" style="margin:0;font-size:14px;color:#111827;">Add New Department</h3>
+                  <button type="button" aria-label="Close" onclick="closeCustomerDepartmentForm()" style="border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer;"><i class="fas fa-times"></i></button>
+                </div>
+                <form id="customerDepartmentForm" onsubmit="saveCustomerDepartment(event)" style="padding:0 18px 16px;">
+                  <input type="hidden" id="customerDepartmentId">
+                  <section style="border:1px solid #dbe3ee;border-radius:6px;padding:14px;margin-bottom:14px;">
+                    <h4 style="margin:0 0 14px;font-size:14px;color:#111827;">Basic Information</h4>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                      <label style="font-size:10px;color:#111827;">Department Code *
+                        <input type="text" id="customerDepartmentCode" required maxlength="50" placeholder="e.g., KIDS, WOMEN" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:7px 8px;border:1px solid #cbd5e1;border-radius:5px;font-size:10px;">
+                      </label>
+                      <label style="font-size:10px;color:#111827;">Department Name *
+                        <input type="text" id="customerDepartmentName" required maxlength="120" placeholder="e.g., Kids Wear, Women's Fashion" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:7px 8px;border:1px solid #cbd5e1;border-radius:5px;font-size:10px;">
+                      </label>
+                    </div>
+                    <label style="display:block;margin-top:10px;font-size:10px;color:#111827;">Description
+                      <textarea id="customerDepartmentDescription" rows="3" maxlength="1000" placeholder="Brief description of the department" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:8px;border:1px solid #cbd5e1;border-radius:5px;font-size:10px;resize:vertical;"></textarea>
+                    </label>
+                  </section>
+                  <section style="border:1px solid #dbe3ee;border-radius:6px;padding:14px;margin-bottom:14px;">
+                    <h4 style="margin:0 0 14px;font-size:14px;color:#111827;">Contact Information</h4>
+                    <label style="display:block;font-size:10px;color:#111827;">Contact Person
+                      <input type="text" id="customerDepartmentContactPerson" maxlength="120" placeholder="Name of the contact person" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:7px 8px;border:1px solid #cbd5e1;border-radius:5px;font-size:10px;">
+                    </label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;">
+                      <label style="font-size:10px;color:#111827;">Email
+                        <input type="email" id="customerDepartmentEmail" maxlength="254" placeholder="contact@example.com" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:7px 8px;border:1px solid #cbd5e1;border-radius:5px;font-size:10px;">
+                      </label>
+                      <label style="font-size:10px;color:#111827;">Phone
+                        <input type="tel" id="customerDepartmentPhone" maxlength="40" placeholder="+1 234 567 8900" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:7px 8px;border:1px solid #cbd5e1;border-radius:5px;font-size:10px;">
+                      </label>
+                    </div>
+                  </section>
+                  <section style="border:1px solid #dbe3ee;border-radius:6px;padding:14px;margin-bottom:14px;">
+                    <h4 style="margin:0 0 12px;font-size:14px;color:#111827;">Product Categories</h4>
+                    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;font-size:10px;color:#111827;">
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Shirts"> Shirts</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="T-Shirts"> T-Shirts</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Pants"> Pants</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Jeans"> Jeans</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Dresses"> Dresses</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Skirts"> Skirts</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Jackets"> Jackets</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Sweaters"> Sweaters</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Blouses"> Blouses</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Shorts"> Shorts</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Activewear"> Activewear</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Lingerie"> Lingerie</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Sleepwear"> Sleepwear</label>
+                      <label><input type="checkbox" name="customerDepartmentCategories" value="Accessories"> Accessories</label>
+                    </div>
+                  </section>
+                  <section style="border:1px solid #dbe3ee;border-radius:6px;padding:14px;">
+                    <h4 style="margin:0 0 12px;font-size:14px;color:#111827;">Capacity Information</h4>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                      <label style="font-size:10px;color:#111827;">Monthly Capacity (pieces)
+                        <input type="number" id="customerDepartmentMonthlyCapacity" min="0" step="1" value="0" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:7px 8px;border:1px solid #cbd5e1;border-radius:5px;font-size:10px;">
+                      </label>
+                      <label style="font-size:10px;color:#111827;">Annual Target (pieces)
+                        <input type="number" id="customerDepartmentAnnualTarget" min="0" step="1" value="0" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:7px 8px;border:1px solid #cbd5e1;border-radius:5px;font-size:10px;">
+                      </label>
+                    </div>
+                  </section>
+                  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+                    <button type="button" onclick="closeCustomerDepartmentForm()" style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;font-size:10px;cursor:pointer;">Cancel</button>
+                    <button type="submit" id="customerDepartmentSaveButton" class="btn btn-primary" style="padding:8px 12px;font-size:10px;">Create Department</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="tasks-tab-content" class="profile-tab-content">
+            <div style="text-align: center; padding: 40px; color: #6B7280;">
+              <i class="fas fa-tasks" style="font-size: 48px; margin-bottom: 16px;"></i>
+              <p>Tasks content will be displayed here</p>
+            </div>
+          </div>
+
+          <div id="orders-tab-content" class="profile-tab-content">
+            <div style="text-align: center; padding: 40px; color: #6B7280;">
+              <i class="fas fa-shopping-cart" style="font-size: 48px; margin-bottom: 16px;"></i>
+              <p>Orders content will be displayed here</p>
+            </div>
+          </div>
+
+          <div id="contacts-tab-content" class="profile-tab-content">
+            <div style="text-align: center; padding: 40px; color: #6B7280;">
+              <i class="fas fa-users" style="font-size: 48px; margin-bottom: 16px;"></i>
+              <p>Contacts content will be displayed here</p>
+            </div>
+          </div>
+
+          <div id="documents-tab-content" class="profile-tab-content">
+            <div style="text-align: center; padding: 40px; color: #6B7280;">
+              <i class="fas fa-file-alt" style="font-size: 48px; margin-bottom: 16px;"></i>
+              <p>Documents content will be displayed here</p>
+            </div>
+          </div>
+
+          <div id="addresses-tab-content" class="profile-tab-content">
+            <!-- Addresses Header -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+              <div>
+                <h3 style="font-size: 18px; font-weight: 600; color: #1F2937; margin: 0;">Customer Addresses</h3>
+                <p style="font-size: 14px; color: #6B7280; margin: 4px 0 0 0;">Manage addresses across different types for this customer</p>
+              </div>
+              <button onclick="openAddAddressModal()" style="background: #2563EB; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                <i class="fas fa-plus"></i> Add Address
+              </button>
+            </div>
+
+            <!-- Address Cards Grid -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+              
+              <!-- Billing Address Card -->
+              <div class="address-card">
+                <div class="address-card-header">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Billing Address</h4>
+                    <button onclick="openAddAddressModal('billing')" style="background: #2563EB; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                      Add Billing Address
+                    </button>
+                  </div>
+                </div>
+                <div class="address-card-body" id="billing-addresses">
+                  <div class="no-addresses">
+                    <i class="fas fa-file-invoice" style="font-size: 32px; color: #D1D5DB; margin-bottom: 12px;"></i>
+                    <p style="color: #6B7280; font-size: 14px;">No billing address addresses</p>
+                    <p style="color: #9CA3AF; font-size: 12px; margin-top: 4px;">Click "Add Billing Address" to add the first address</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shipping Address Card -->
+              <div class="address-card">
+                <div class="address-card-header">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Shipping Address</h4>
+                    <button onclick="openAddAddressModal('shipping')" style="background: #2563EB; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                      Add Shipping Address
+                    </button>
+                  </div>
+                </div>
+                <div class="address-card-body" id="shipping-addresses">
+                  <div class="no-addresses">
+                    <i class="fas fa-shipping-alt" style="font-size: 32px; color: #D1D5DB; margin-bottom: 12px;"></i>
+                    <p style="color: #6B7280; font-size: 14px;">No shipping address addresses</p>
+                    <p style="color: #9CA3AF; font-size: 12px; margin-top: 4px;">Click "Add Shipping Address" to add the first address</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Warehouse Address Card -->
+              <div class="address-card">
+                <div class="address-card-header">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Warehouse Address</h4>
+                    <button onclick="openAddAddressModal('warehouse')" style="background: #2563EB; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                      Add Warehouse Address
+                    </button>
+                  </div>
+                </div>
+                <div class="address-card-body" id="warehouse-addresses">
+                  <div class="address-count">1 address</div>
+                  <div class="address-item">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                      <h5 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 0;">DC Antwerp</h5>
+                      <span class="primary-badge">Primary</span>
+                    </div>
+                    <p style="color: #374151; font-size: 13px; margin: 4px 0;">Haven 1040, Kattendijkdok</p>
+                    <p style="color: #374151; font-size: 13px; margin: 4px 0;">Antwerp, Flanders 2030</p>
+                    <p style="color: #374151; font-size: 13px; margin: 4px 0;">Belgium</p>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                      <button onclick="editAddress('warehouse', 'DC Antwerp')" style="background: #F3F4F6; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; color: #6B7280; font-size: 11px; font-weight: 500;">
+                        <i class="fas fa-edit"></i> Edit
+                      </button>
+                      <button onclick="deleteAddress('warehouse', 'DC Antwerp')" style="background: #FEE2E2; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; color: #DC2626; font-size: 11px; font-weight: 500;">
+                        <i class="fas fa-trash"></i> Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Office Address Card -->
+              <div class="address-card">
+                <div class="address-card-header">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Office Address</h4>
+                    <button onclick="openAddAddressModal('office')" style="background: #2563EB; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                      Add Office Address
+                    </button>
+                  </div>
+                </div>
+                <div class="address-card-body" id="office-addresses">
+                  <div class="address-count">2 addresses</div>
+                  <div class="address-item">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                      <h5 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 0;">Head Office</h5>
+                      <span class="primary-badge">Primary</span>
+                    </div>
+                    <p style="color: #374151; font-size: 13px; margin: 4px 0;">Wanheimer Strasse 70</p>
+                    <p style="color: #374151; font-size: 13px; margin: 4px 0;">Düsseldorf, North Rhine-Westphalia 40468</p>
+                    <p style="color: #374151; font-size: 13px; margin: 4px 0;">Germany</p>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                      <button onclick="editAddress('office', 'Head Office')" style="background: #F3F4F6; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; color: #6B7280; font-size: 11px; font-weight: 500;">
+                        <i class="fas fa-edit"></i> Edit
+                      </button>
+                      <button onclick="deleteAddress('office', 'Head Office')" style="background: #FEE2E2; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; color: #DC2626; font-size: 11px; font-weight: 500;">
+                        <i class="fas fa-trash"></i> Delete
+                      </button>
+                    </div>
+                  </div>
+                  <div class="address-item">
+                    <h5 style="font-size: 14px; font-weight: 600; color: #1F2937; margin: 0 0 8px 0;">Buying Office - Gurgaon</h5>
+                    <p style="color: #374151; font-size: 13px; margin: 4px 0;">Global Business Park, Tower D</p>
+                    <p style="color: #374151; font-size: 13px; margin: 4px 0;">Gurugram, Haryana 122002</p>
+                    <p style="color: #374151; font-size: 13px; margin: 4px 0;">India</p>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                      <button onclick="editAddress('office', 'Buying Office - Gurgaon')" style="background: #F3F4F6; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; color: #6B7280; font-size: 11px; font-weight: 500;">
+                        <i class="fas fa-edit"></i> Edit
+                      </button>
+                      <button onclick="deleteAddress('office', 'Buying Office - Gurgaon')" style="background: #FEE2E2; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; color: #DC2626; font-size: 11px; font-weight: 500;">
+                        <i class="fas fa-trash"></i> Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Document Address Card -->
+              <div class="address-card">
+                <div class="address-card-header">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Document Address</h4>
+                    <button onclick="openAddAddressModal('document')" style="background: #2563EB; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                      Add Document Address
+                    </button>
+                  </div>
+                </div>
+                <div class="address-card-body" id="document-addresses">
+                  <div class="no-addresses">
+                    <i class="fas fa-file-alt" style="font-size: 32px; color: #D1D5DB; margin-bottom: 12px;"></i>
+                    <p style="color: #6B7280; font-size: 14px;">No document address addresses</p>
+                    <p style="color: #9CA3AF; font-size: 12px; margin-top: 4px;">Click "Add Document Address" to add the first address</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="shipping-tab-content" class="profile-tab-content">
+            <!-- Service Providers Header -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+              <div>
+                <h3 style="font-size: 18px; font-weight: 600; color: #1F2937; margin: 0;">Service Providers</h3>
+                <p style="font-size: 14px; color: #6B7280; margin: 4px 0 0 0;">Manage freight forwarders, CHAs, inspection agencies, and other service providers</p>
+              </div>
+              <button onclick="openAddProviderModal()" style="background: #2563EB; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                <i class="fas fa-plus"></i> Add Provider
+              </button>
+            </div>
+
+            <!-- Service Providers Cards Grid -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px;">
+              
+              <!-- Freight Forwarder Card -->
+              <div class="address-card">
+                <div class="address-card-header">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Freight Forwarder</h4>
+                    <button onclick="openAddProviderModal('freight-forwarder')" style="background: #2563EB; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                      Add Provider
+                    </button>
+                  </div>
+                </div>
+                <div class="address-card-body" id="freight-forwarder-providers">
+                  <div class="no-addresses">
+                    <i class="fas fa-truck" style="font-size: 32px; color: #D1D5DB; margin-bottom: 12px;"></i>
+                    <p style="color: #6B7280; font-size: 14px;">No freight forwarders added yet</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Clearing House Agent Card -->
+              <div class="address-card">
+                <div class="address-card-header">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Clearing House Agent</h4>
+                    <button onclick="openAddProviderModal('cha')" style="background: #2563EB; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                      Add Provider
+                    </button>
+                  </div>
+                </div>
+                <div class="address-card-body" id="cha-providers">
+                  <div class="no-addresses">
+                    <i class="fas fa-ship" style="font-size: 32px; color: #D1D5DB; margin-bottom: 12px;"></i>
+                    <p style="color: #6B7280; font-size: 14px;">No clearing house agents added yet</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inspection Agency Card -->
+              <div class="address-card">
+                <div class="address-card-header">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Inspection Agency</h4>
+                    <button onclick="openAddProviderModal('inspection')" style="background: #2563EB; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                      Add Provider
+                    </button>
+                  </div>
+                </div>
+                <div class="address-card-body" id="inspection-providers">
+                  <div class="no-addresses">
+                    <i class="fas fa-clipboard-check" style="font-size: 32px; color: #D1D5DB; margin-bottom: 12px;"></i>
+                    <p style="color: #6B7280; font-size: 14px;">No inspection agencys added yet</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Testing Laboratory Card -->
+              <div class="address-card">
+                <div class="address-card-header">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Testing Laboratory</h4>
+                    <button onclick="openAddProviderModal('testing')" style="background: #2563EB; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                      Add Provider
+                    </button>
+                  </div>
+                </div>
+                <div class="address-card-body" id="testing-providers">
+                  <div class="no-addresses">
+                    <i class="fas fa-flask" style="font-size: 32px; color: #D1D5DB; margin-bottom: 12px;"></i>
+                    <p style="color: #6B7280; font-size: 14px;">No testing laboratorys added yet</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Logistics Partner Card -->
+              <div class="address-card">
+                <div class="address-card-header">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h4 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Logistics Partner</h4>
+                    <button onclick="openAddProviderModal('logistics')" style="background: #2563EB; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer;">
+                      Add Provider
+                    </button>
+                  </div>
+                </div>
+                <div class="address-card-body" id="logistics-providers">
+                  <div class="no-addresses">
+                    <i class="fas fa-boxes" style="font-size: 32px; color: #D1D5DB; margin-bottom: 12px;"></i>
+                    <p style="color: #6B7280; font-size: 14px;">No logistics partners added yet</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shipping Preferences Section -->
+            <div class="info-card">
+              <div class="info-card-header">
+                <h3 style="font-size: 16px; font-weight: 600; color: #1F2937; margin: 0;">Shipping Preferences</h3>
+                <p style="font-size: 13px; color: #6B7280; margin: 4px 0 0 0;">Configure default shipping terms and requirements</p>
+              </div>
+              <div class="info-card-body">
+                <form id="shippingPreferencesForm">
+                  <div class="form-row-customer">
+                    <div class="form-group-customer">
+                      <label>Preferred Ports</label>
+                      <input type="text" id="preferredPorts" class="form-control-customer" placeholder="Enter ports separated by commas">
+                      <small style="color: #9CA3AF; font-size: 11px;">Separate multiple ports with commas</small>
+                    </div>
+                    <div class="form-group-customer">
+                      <label>Shipping Terms</label>
+                      <input type="text" id="shippingTerms" class="form-control-customer" placeholder="e.g., FOB, CIF, EXW">
+                    </div>
+                  </div>
+
+                  <div class="form-group-customer">
+                    <label>Packing Requirements</label>
+                    <textarea id="packingRequirements" class="form-control-customer" rows="3" placeholder="Describe specific packing requirements..." style="resize: vertical;"></textarea>
+                  </div>
+
+                  <div class="form-group-customer">
+                    <label>Labeling Requirements</label>
+                    <textarea id="labelingRequirements" class="form-control-customer" rows="3" placeholder="Describe labeling specifications..." style="resize: vertical;"></textarea>
+                  </div>
+
+                  <div class="form-group-customer">
+                    <label>Documentation Requirements</label>
+                    <input type="text" id="documentationRequirements" class="form-control-customer" placeholder="Enter required documents separated by commas">
+                    <small style="color: #9CA3AF; font-size: 11px;">e.g., Commercial Invoice, Packing List, Certificate of Origin</small>
+                  </div>
+
+                  <div class="form-group-customer">
+                    <label>Special Instructions</label>
+                    <textarea id="specialInstructions" class="form-control-customer" rows="3" placeholder="Any special shipping instructions or notes..." style="resize: vertical;"></textarea>
+                  </div>
+
+                  <div style="display: flex; gap: 12px; margin-top: 20px;">
+                    <button type="button" onclick="saveShippingPreferences()" style="background: #2563EB; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer;">
+                      Save Preferences
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

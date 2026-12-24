@@ -1,0 +1,86 @@
+<div class="content-section" id="style-types-section" style="display: none;">
+      <div class="page-header">
+        <h1>Style Types</h1>
+        <div class="breadcrumb">Home / Masters / Style Types</div>
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openAddStyleTypeModal()">
+            <i class="fas fa-plus"></i>
+            Add Style Type
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="dashboard-cards" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 24px;">
+        <div style="background: white; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 12px; padding: 24px; position: relative; overflow: hidden;">
+          <div style="font-size: 32px; font-weight: 700; color: #111827; line-height: 1; margin-bottom: 8px;" id="totalStyleTypesCount">0</div>
+          <div style="font-size: 14px; font-weight: 500; color: #6b7280;">Total</div>
+        </div>
+        <div style="background: white; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 12px; padding: 24px;">
+          <div style="font-size: 32px; font-weight: 700; color: #111827; line-height: 1; margin-bottom: 8px;" id="activeStyleTypesCount">0</div>
+          <div style="font-size: 14px; font-weight: 500; color: #6b7280;">Active</div>
+        </div>
+        <div style="background: white; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 12px; padding: 24px;">
+          <div style="font-size: 32px; font-weight: 700; color: #111827; line-height: 1; margin-bottom: 8px;" id="inactiveStyleTypesCount">0</div>
+          <div style="font-size: 14px; font-weight: 500; color: #6b7280;">Inactive</div>
+        </div>
+        <div style="background: white; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 12px; padding: 24px;">
+          <div style="font-size: 32px; font-weight: 700; color: #111827; line-height: 1; margin-bottom: 8px;" id="avgLeadTimeDisplay">0</div>
+          <div style="font-size: 14px; font-weight: 500; color: #6b7280;">Avg Production Lead Time (days)</div>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: 1px solid #e5e7eb;">
+        <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 300px;">
+            <div style="position: relative;">
+              <i class="fas fa-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af;"></i>
+              <input type="text" id="styleTypeSearchInput" placeholder="Search by name or code..." style="width: 100%; padding: 10px 12px 10px 40px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.2s;" oninput="filterStyleTypes()">
+            </div>
+          </div>
+          <div style="min-width: 200px;">
+            <select id="styleTypeStatusFilter" style="width: 100%; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; outline: none; background: white;" onchange="filterStyleTypes()">
+              <option value="">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Style Types Table -->
+      <div style="background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: 1px solid #e5e7eb; overflow: hidden;">
+        <div style="padding: 20px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="margin: 0; font-size: 18px; font-weight: 600; color: #1f2937;">Style Types List</h3>
+          <span style="font-size: 14px; color: #6b7280;" id="styleTypesTableCount">0 style type(s) found</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background: #f9fafb; border-bottom: 1px solid #e5e7eb;">
+                <th style="padding: 12px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #374151;">Code</th>
+                <th style="padding: 12px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #374151;">Name</th>
+                <th style="padding: 12px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #374151;">Production Lead Time (days)</th>
+                <th style="padding: 12px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #374151;">Display Order</th>
+                <th style="padding: 12px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #374151;">Status</th>
+                <th style="padding: 12px 16px; text-align: center; font-size: 13px; font-weight: 600; color: #374151;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="styleTypesTableBody">
+              <tr>
+                <td colspan="6" style="padding: 40px; text-align: center; color: #6b7280;">
+                  <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                    <i class="fas fa-tshirt" style="font-size: 48px; color: #d1d5db;"></i>
+                    <p style="margin: 0; font-size: 16px;">No style types found</p>
+                    <button class="btn btn-primary" onclick="openAddStyleTypeModal()">
+                      <i class="fas fa-plus"></i> Add First Style Type
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>

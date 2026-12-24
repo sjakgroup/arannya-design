@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Documentation Shipping — ARANNYA V3.0</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html { font-family: 'Inter', system-ui, sans-serif; }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  ::-webkit-scrollbar { height: 8px; width: 8px; }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+  .nav-icon { width: 18px; height: 18px; flex: none; }
+  .ledger th { position: sticky; top: 0; background: #fafafa; z-index: 1; }
+  .ws-tab { border-bottom: 2px solid transparent; }
+  .ws-tab.is-active { border-bottom-color: #111827; background: #fff; color: #111827; }
+  .fld { width: 100%; padding: 6px 10px; font-size: 12px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fafafa; color: #111827; }
+  .fld:focus { outline: none; background: #fff; box-shadow: 0 0 0 2px rgba(17,24,39,.1); }
+  .flabel { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; margin-bottom: 4px; }
+</style>
+</head>
+<body class="bg-white text-[#111827] antialiased">
+
+<div class="flex min-h-screen">
+
+  <!-- ===================== LEFT ENTERPRISE SIDEBAR ===================== -->
+  <aside class="w-64 flex-none sticky top-0 h-screen bg-[#fafafa] border-r border-[#e5e7eb] flex flex-col">
+    <div class="h-16 flex items-center gap-3 px-4 border-b border-[#e5e7eb]">
+      <span class="w-9 h-9 rounded-lg bg-[#111827] text-white text-xs font-extrabold flex items-center justify-center tracking-tight">SG</span>
+      <div class="leading-tight">
+        <div class="text-[13px] font-extrabold text-[#111827]">SJAK GROUP</div>
+        <div class="text-[9px] font-bold uppercase tracking-[0.14em] text-[#6b7280]">ARANNYA • V3.0</div>
+      </div>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      <div>
+        <div class="px-2 mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#6b7280]">Operations &amp; Planning</div>
+        <ul class="space-y-0.5">
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg>Home</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="M7 9l3 2.5L7 14M13 14h4"/></svg>Management Desk</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3.5 6.5v11L8 20l4-2.5v-11L8 4z"/><path d="M12 6.5 16.5 4 21 6.5v11L16.5 20 12 17.5v-11z"/><path d="M8 4v13M16.5 4v13" opacity=".55"/></svg>Style Orders V2</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5"/><path d="M9 2.5h6M12 2.5V5"/><path d="M18.5 7.5l1.8-1.2"/></svg>Capacity Planner</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10.5l1.8 1.8 3.4-3.6"/><path d="M8.5 15.5h7M8.5 18.5h5"/></svg>T&amp;A Tracker</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l6-4 6 4v10"/><path d="M15 20V8l6-4v16"/><path d="M3 20h18"/><path d="M7 13h2M7 16h2M13 16h2"/></svg>Production Plan Vs Allocation</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-bold bg-[#111827] text-white transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c2.5 2.5 5.5 2.5 8 0s5.5-2.5 8 0"/><path d="M4 19.5c2.5 2.5 5.5 2.5 8 0s5.5-2.5 8 0" opacity=".6"/><path d="M12 3v8M9.5 8 12 10.5 14.5 8"/><rect x="7" y="4" width="10" height="7" rx="1" transform="rotate(-8 12 7.5)"/></svg>Documentation Shipping</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="px-2 mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#6b7280]">Data &amp; Insights</div>
+        <ul class="space-y-0.5">
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h6M9 11h6M9 15h4"/><path d="M3 8v10a2 2 0 0 0 2 2h14" opacity=".45"/></svg>Customers</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" opacity=".55"/></svg>Masters</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="px-2 mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#6b7280]">Administration</div>
+        <ul class="space-y-0.5">
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M18.5 16v3M17.4 17.6l1.5 1.5" opacity=".7"/></svg>User Management</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.6c2.8.3 5 2.2 5 4.9"/></svg>Teams</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.4-3.2 7.4-7.5 9-4.3-1.6-7.5-4.6-7.5-9V6L12 3z"/><path d="M9 12l2 2 4-4.5"/></svg>Role Management</a></li>
+          <li><a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12px] font-medium text-[#4b5563] hover:bg-white hover:text-[#111827] transition"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/><circle cx="16.5" cy="16.5" r="3"/><path d="M18.8 18.8 21 21"/></svg>Audit Logs</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="border-t border-[#e5e7eb] px-4 py-3 flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-full bg-[#111827] text-white text-[10px] font-bold flex items-center justify-center">PP</span>
+      <div class="leading-tight min-w-0">
+        <div class="text-[12px] font-bold text-[#111827] truncate">Production Planner</div>
+        <div class="text-[10px] text-[#6b7280] truncate">Export &amp; Shipping</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== RIGHT CONTENT AREA ===================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- STICKY TOP HEADER -->
+    <header class="sticky top-0 z-40 bg-white border-b border-[#e5e7eb]">
+      <div class="px-5 h-16 flex items-center gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="leading-tight">
+            <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#6b7280]">EXPORT OPERATIONS • ARANNYA V3.0</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <h1 id="pageTitle" class="text-base font-extrabold text-[#111827] leading-tight">Documentation Shipping</h1>
+              <span class="px-2 py-0.5 rounded-full border border-[#e5e7eb] bg-[#fafafa] text-[9px] font-bold uppercase tracking-wider text-[#6b7280]">Screen Design Mock</span>
+            </div>
+          </div>
+        </div>
+        <div class="ml-auto flex items-center gap-2">
+          <div class="inline-flex rounded-lg border border-[#e5e7eb] bg-[#fafafa] p-0.5">
+            <button class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-[#111827] text-white">Live Screen</button>
+            <button class="px-2.5 py-1 rounded-md text-[10px] font-semibold text-[#6b7280] hover:text-[#111827]">Preview</button>
+          </div>
+          <button type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#e5e7eb] bg-white text-[#374151] hover:bg-[#fafafa] transition cursor-pointer">Export Register</button>
+          <button id="newInvoiceBtn" type="button" onclick="openInvoiceView()" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-[#111827] text-white hover:bg-[#1f2937] transition cursor-pointer">+ New Invoice</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- TOP 4-TAB BAR -->
+    <div class="bg-[#fafafa] border-b border-[#e5e7eb] px-5 flex items-end gap-1" id="tabBar">
+      <button class="ws-tab is-active px-4 py-2.5 text-[12px] font-bold text-[#111827] flex items-center gap-1.5 cursor-pointer" data-tab="invoice" onclick="setTab('invoice')">Invoice <span class="px-1.5 py-0.5 rounded-full bg-[#111827] text-white text-[9px] font-bold tabular-nums">1</span></button>
+      <button class="ws-tab px-4 py-2.5 text-[12px] font-semibold text-[#6b7280] hover:text-[#111827] flex items-center gap-1.5 cursor-pointer" data-tab="packing" onclick="setTab('packing')">Packing Lists <span class="px-1.5 py-0.5 rounded-full bg-[#e5e7eb] text-[#4b5563] text-[9px] font-bold tabular-nums">2</span></button>
+      <button class="ws-tab px-4 py-2.5 text-[12px] font-semibold text-[#6b7280] hover:text-[#111827] flex items-center gap-1.5 cursor-pointer" data-tab="cdn" onclick="setTab('cdn')">CDN <span class="px-1.5 py-0.5 rounded-full bg-[#e5e7eb] text-[#4b5563] text-[9px] font-bold tabular-nums">1</span></button>
+      <button class="ws-tab px-4 py-2.5 text-[12px] font-semibold text-[#6b7280] hover:text-[#111827] flex items-center gap-1.5 cursor-pointer" data-tab="payment" onclick="setTab('payment')">Payment <span class="px-1.5 py-0.5 rounded-full bg-[#e5e7eb] text-[#4b5563] text-[9px] font-bold tabular-nums">1</span></button>
+    </div>
+
+    <main class="flex-1 px-5 py-4 space-y-4" id="overviewArea">
+
+      <!-- SEARCH + FY BAR -->
+      <section class="flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-[260px]">
+          <svg class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#9ca3af]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" placeholder="Search shipments, invoices, buyers..." class="w-full pl-9 pr-3 py-2 text-xs border border-[#e5e7eb] rounded-lg bg-white text-[#111827] placeholder:text-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-[#111827]/15" />
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">FY 2026–27</span>
+          <div class="inline-flex rounded-lg border border-[#e5e7eb] bg-[#fafafa] p-0.5">
+            <button class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-[#111827] text-white">All FY</button>
+            <button class="px-2.5 py-1 rounded-md text-[10px] font-semibold text-[#6b7280] hover:text-[#111827]">Q1</button>
+            <button class="px-2.5 py-1 rounded-md text-[10px] font-semibold text-[#6b7280] hover:text-[#111827]">Q2</button>
+            <button class="px-2.5 py-1 rounded-md text-[10px] font-semibold text-[#6b7280] hover:text-[#111827]">Q3</button>
+            <button class="px-2.5 py-1 rounded-md text-[10px] font-semibold text-[#6b7280] hover:text-[#111827]">Q4</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 KPI CARDS -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3.5">
+        <div class="bg-white border border-[#e5e7eb] rounded-xl px-4 py-3"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#111827]"></span><span class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">Total Shipments</span></div><div class="text-2xl font-semibold text-[#111827] tabular-nums mt-1.5">4</div><div class="text-[10px] text-[#6b7280] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">1 invoices • 1 pending</div></div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl px-4 py-3"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#111827]"></span><span class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">CDN Value</span></div><div class="text-2xl font-semibold text-[#111827] tabular-nums mt-1.5">₹0</div><div class="text-[10px] text-[#6b7280] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">4 shipments • confirmed</div></div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl px-4 py-3"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">Pending</span></div><div class="text-2xl font-semibold text-amber-600 tabular-nums mt-1.5">1</div><div class="text-[10px] text-[#6b7280] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">1 shipments awaiting action</div></div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl px-4 py-3"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#111827]"></span><span class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">In Transit</span></div><div class="text-2xl font-semibold text-[#111827] tabular-nums mt-1.5">4 / 4</div><div class="text-[10px] text-[#6b7280] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">100% of confirmed shipments</div></div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl px-4 py-3"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span><span class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">Documentation</span></div><div class="text-2xl font-semibold text-emerald-700 tabular-nums mt-1.5">125%</div><div class="text-[10px] text-[#6b7280] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">5 / 4</div></div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl px-4 py-3"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#111827]"></span><span class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">Delivered</span></div><div class="text-2xl font-semibold text-[#111827] tabular-nums mt-1.5">1 / 4</div><div class="text-[10px] text-[#6b7280] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">25% of confirmed shipments</div></div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl px-4 py-3"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#111827]"></span><span class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">Packing Lists</span></div><div class="text-2xl font-semibold text-[#111827] tabular-nums mt-1.5">4</div><div class="text-[10px] text-[#6b7280] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">Carton &amp; weight manifests</div></div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl px-4 py-3"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#111827]"></span><span class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">Invoices</span></div><div class="text-2xl font-semibold text-[#111827] tabular-nums mt-1.5">1</div><div class="text-[10px] text-[#6b7280] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">Commercial export records</div></div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl px-4 py-3"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#111827]"></span><span class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">Average Delivery</span></div><div class="text-2xl font-semibold text-[#111827] tabular-nums mt-1.5">72 days</div><div class="text-[10px] text-[#6b7280] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">—</div></div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl px-4 py-3"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#111827]"></span><span class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">FOB / Fort Value</span></div><div class="text-2xl font-semibold text-[#111827] tabular-nums mt-1.5">₹11,700</div><div class="text-[10px] text-[#6b7280] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">2 shipments • in progress</div></div>
+      </section>
+
+      <!-- ===== INVOICE TAB ===== -->
+      <section id="panel-invoice">
+        <div class="flex items-center gap-3 mb-2">
+          <div><h2 class="text-sm font-bold text-[#111827]">Document Register — Recent Shipments</h2><p class="text-[11px] text-[#6b7280]">Commercial invoices &amp; dispatch records</p></div>
+          <span class="ml-auto px-2 py-0.5 rounded-full bg-[#fafafa] border border-[#e5e7eb] text-[10px] font-bold text-[#374151] tabular-nums">1 record</span>
+        </div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="ledger w-full text-left border-collapse min-w-[1100px]">
+              <thead><tr class="border-b border-[#e5e7eb]">
+                <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Invoice No.</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Invoice Date</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Consignee</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Location</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Style No.</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Description</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Colour</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Quantity</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Rate</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Amount</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-center">Actions</th>
+              </tr></thead>
+              <tbody>
+                <tr class="border-b border-[#e5e7eb] hover:bg-[#fafafa] transition">
+                  <td class="px-3 py-2.5 text-[12px] font-bold mono">INV-001</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-[#6b7280]">2026-10-19</td><td class="px-3 py-2.5 text-[11px] font-semibold">ABC Textiles Ltd.</td><td class="px-3 py-2.5 text-[10px] text-[#6b7280] max-w-[220px]">123 Industrial Area, Textile Zone, Mumbai, Maharashtra, India</td><td class="px-3 py-2.5 text-[11px] font-semibold mono">3214</td><td class="px-3 py-2.5 text-[11px] text-[#374151]">Skirt</td><td class="px-3 py-2.5 text-[11px] text-[#6b7280]">—</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">1,300</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">9</td><td class="px-3 py-2.5 text-[11px] font-bold mono tabular-nums text-right">₹11700.00</td>
+                  <td class="px-3 py-2.5 text-center"><div class="inline-flex gap-1.5"><button onclick="openInvoiceView('edit')" class="px-2 py-1 text-[10px] font-bold rounded-md border border-[#e5e7eb] bg-white text-[#374151] hover:bg-[#fafafa] transition cursor-pointer">Edit</button><button class="px-2 py-1 text-[10px] font-bold rounded-md border border-[#e5e7eb] bg-white text-[#6b7280] hover:text-rose-600 hover:border-rose-200 transition cursor-pointer">Delete</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PACKING LISTS TAB ===== -->
+      <section id="panel-packing" class="hidden">
+        <div class="flex items-center gap-3 mb-2">
+          <div><h2 class="text-sm font-bold text-[#111827]">Packing List Register</h2><p class="text-[11px] text-[#6b7280]">Carton &amp; weight manifests per shipment</p></div>
+          <span class="ml-auto px-2 py-0.5 rounded-full bg-[#fafafa] border border-[#e5e7eb] text-[10px] font-bold text-[#374151] tabular-nums">2 records</span>
+        </div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl overflow-hidden"><div class="overflow-x-auto">
+          <table class="ledger w-full text-left border-collapse min-w-[1000px]">
+            <thead><tr class="border-b border-[#e5e7eb]">
+              <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">PL No.</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Date</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Invoice</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Buyer</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Style</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Cartons</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Qty</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Gross Wt</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">CBM</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Status</th>
+            </tr></thead>
+            <tbody>
+              <tr class="border-b border-[#e5e7eb] hover:bg-[#fafafa]"><td class="px-3 py-2.5 text-[11px] font-bold mono">PL-2026-101</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-[#6b7280]">2026-10-20</td><td class="px-3 py-2.5 text-[11px] font-semibold mono">INV-001</td><td class="px-3 py-2.5 text-[11px]">ABC Textiles Ltd.</td><td class="px-3 py-2.5 text-[11px] mono">3214</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">26</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">1,300</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">412.5</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">3.28</td><td class="px-3 py-2.5"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">FILED</span></td></tr>
+              <tr class="hover:bg-[#fafafa]"><td class="px-3 py-2.5 text-[11px] font-bold mono">PL-2026-102</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-[#6b7280]">2026-10-21</td><td class="px-3 py-2.5 text-[11px] font-semibold mono">INV-001</td><td class="px-3 py-2.5 text-[11px]">ABC Textiles Ltd.</td><td class="px-3 py-2.5 text-[11px] mono">3214</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">14</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">700</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">221.0</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">1.76</td><td class="px-3 py-2.5"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-50 text-amber-700 border border-amber-200">PENDING</span></td></tr>
+            </tbody>
+          </table>
+        </div></div>
+      </section>
+
+      <!-- ===== CDN TAB ===== -->
+      <section id="panel-cdn" class="hidden">
+        <div class="flex items-center gap-3 mb-2">
+          <div><h2 class="text-sm font-bold text-[#111827]">Credit / Debit Notes</h2><p class="text-[11px] text-[#6b7280]">CDN adjustments linked to invoices</p></div>
+          <span class="ml-auto px-2 py-0.5 rounded-full bg-[#fafafa] border border-[#e5e7eb] text-[10px] font-bold text-[#374151] tabular-nums">1 record</span>
+        </div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl overflow-hidden"><div class="overflow-x-auto">
+          <table class="ledger w-full text-left border-collapse min-w-[900px]">
+            <thead><tr class="border-b border-[#e5e7eb]">
+              <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">CDN No.</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Date</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Ref Invoice</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Buyer</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Remarks</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">CDN Value</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Status</th>
+            </tr></thead>
+            <tbody><tr class="hover:bg-[#fafafa]"><td class="px-3 py-2.5 text-[11px] font-bold mono">CDN-001</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-[#6b7280]">2026-10-24</td><td class="px-3 py-2.5 text-[11px] font-semibold mono">INV-001</td><td class="px-3 py-2.5 text-[11px]">ABC Textiles Ltd.</td><td class="px-3 py-2.5 text-[11px] text-[#6b7280]">Freight difference adjustment</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right font-semibold">₹0.00</td><td class="px-3 py-2.5"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">CONFIRMED</span></td></tr></tbody>
+          </table>
+        </div></div>
+      </section>
+
+      <!-- ===== PAYMENT TAB ===== -->
+      <section id="panel-payment" class="hidden">
+        <div class="flex items-center gap-3 mb-2">
+          <div><h2 class="text-sm font-bold text-[#111827]">Export Payment &amp; LC / TT Realization</h2><p class="text-[11px] text-[#6b7280]">Terms, due dates and realized amounts</p></div>
+          <span class="ml-auto px-2 py-0.5 rounded-full bg-[#fafafa] border border-[#e5e7eb] text-[10px] font-bold text-[#374151] tabular-nums">1 record</span>
+        </div>
+        <div class="bg-white border border-[#e5e7eb] rounded-xl overflow-hidden"><div class="overflow-x-auto">
+          <table class="ledger w-full text-left border-collapse min-w-[1000px]">
+            <thead><tr class="border-b border-[#e5e7eb]">
+              <th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Payment Ref</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Invoice</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Buyer</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Terms</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Due Date</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Invoice Amt</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Received</th><th class="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Status</th>
+            </tr></thead>
+            <tbody><tr class="hover:bg-[#fafafa]"><td class="px-3 py-2.5 text-[11px] font-bold mono">PAY-LC-088</td><td class="px-3 py-2.5 text-[11px] font-semibold mono">INV-001</td><td class="px-3 py-2.5 text-[11px]">ABC Textiles Ltd.</td><td class="px-3 py-2.5 text-[11px]">LC 30 Days Sight</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-[#6b7280]">2026-11-18</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right font-semibold">₹11700.00</td><td class="px-3 py-2.5 text-[11px] mono tabular-nums text-right">₹0.00</td><td class="px-3 py-2.5"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-50 text-amber-700 border border-amber-200">AWAITING LC</span></td></tr></tbody>
+          </table>
+        </div></div>
+      </section>
+
+    </main>
+
+    <!-- ===== COMMERCIAL INVOICE GENERATION VIEW ===== -->
+    <main class="flex-1 px-5 py-4 space-y-4 hidden overflow-y-auto" id="invoiceView" style="max-height: calc(100vh - 130px);">
+      <div class="flex items-center gap-3">
+        <button onclick="closeInvoiceView()" class="px-3 py-1.5 rounded-lg border border-[#e5e7eb] bg-white text-[#374151] hover:bg-[#fafafa] text-xs font-semibold transition cursor-pointer">← Back to Shipping</button>
+        <div><h2 class="text-sm font-bold text-[#111827]">Commercial Invoice</h2><p class="text-[11px] text-[#6b7280]" id="invoiceModeLabel">New export invoice</p></div>
+        <div class="ml-auto flex gap-2">
+          <button class="px-3 py-1.5 rounded-lg border border-[#e5e7eb] bg-white text-[#374151] text-xs font-semibold cursor-pointer">Save Draft</button>
+          <button class="px-4 py-1.5 rounded-lg bg-[#111827] text-white text-xs font-bold cursor-pointer">Finalize Invoice</button>
+        </div>
+      </div>
+
+      <!-- Invoice meta row -->
+      <section class="bg-white border border-[#e5e7eb] rounded-xl p-4">
+        <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] border-b border-[#e5e7eb] pb-2 mb-3">Invoice Details</h3>
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+          <label><span class="flabel">Invoice No.</span><input class="fld mono" value="INV-002" /></label>
+          <label><span class="flabel">Invoice Date</span><input type="date" class="fld mono tabular-nums" value="2026-12-01" /></label>
+          <label><span class="flabel">Purchase Order No.s</span><input class="fld mono" value="PO-77881" /></label>
+          <label><span class="flabel">Total Boxes / Cartons</span><input class="fld mono tabular-nums" value="26" /></label>
+        </div>
+      </section>
+
+      <!-- 3-col: Manufacturer | Consignee | Shipping & Commercial -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+        <section class="bg-white border border-[#e5e7eb] rounded-xl p-4 space-y-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] border-b border-[#e5e7eb] pb-2">Manufacturer</h3>
+          <label class="block"><span class="flabel">From Profile / Companies</span><select class="fld"><option>SJAK Group — Faridabad</option><option>Noida Unit</option></select></label>
+          <label class="block"><span class="flabel">Company Name</span><input class="fld" value="SJAApparels Pvt. Ltd." /></label>
+          <label class="block"><span class="flabel">Address</span><input class="fld" value="Plot 14, Industrial Area, Faridabad" /></label>
+          <div class="grid grid-cols-2 gap-3">
+            <label><span class="flabel">GSTIN No.</span><input class="fld mono" value="06AAAAA0000A1Z5" /></label>
+            <label><span class="flabel">State Code</span><input class="fld mono" value="06" /></label>
+          </div>
+        </section>
+
+        <section class="bg-white border border-[#e5e7eb] rounded-xl p-4 space-y-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] border-b border-[#e5e7eb] pb-2">Consignee</h3>
+          <label class="block"><span class="flabel">Select From Master</span><select class="fld"><option>ABC Textiles Ltd.</option><option>Fashion Trends Ltd.</option></select></label>
+          <label class="block"><span class="flabel">Consignee Name</span><input class="fld" value="ABC Textiles Ltd." /></label>
+          <label class="block"><span class="flabel">Address</span><input class="fld" value="123 Industrial Area, Textile Zone, Mumbai" /></label>
+          <div class="grid grid-cols-2 gap-3">
+            <label><span class="flabel">GSTIN No.</span><input class="fld mono" value="27BBBBB0000B1Z2" /></label>
+            <label><span class="flabel">State Code</span><input class="fld mono" value="27" /></label>
+          </div>
+        </section>
+
+        <section class="bg-white border border-[#e5e7eb] rounded-xl p-4 space-y-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] border-b border-[#e5e7eb] pb-2">Shipping &amp; Commercial Details</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <label><span class="flabel">Mode of Dispatch</span><select class="fld"><option>Sea</option><option>Air</option><option>Road</option></select></label>
+            <label><span class="flabel">Terms of Delivery</span><select class="fld"><option>FOB</option><option>CIF</option><option>Ex-Works</option></select></label>
+            <label><span class="flabel">Port of Loading</span><input class="fld" value="Nhava Sheva" /></label>
+            <label><span class="flabel">Port of Discharge</span><input class="fld" value="Jebel Ali" /></label>
+            <label><span class="flabel">Final Destination</span><input class="fld" value="Mumbai, India" /></label>
+            <label><span class="flabel">Factory</span><input class="fld" value="Faridabad-A" /></label>
+            <label><span class="flabel">Exchange Rate</span><input class="fld mono tabular-nums" value="83.50" /></label>
+            <label><span class="flabel">Discount %</span><input class="fld mono tabular-nums" value="0" /></label>
+            <label class="col-span-2"><span class="flabel">Delivery Type</span><select class="fld"><option>Ex-Factory</option><option>FOB</option><option>CIF</option></select></label>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3-col: Delivered To | Bank Details | Terms -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+        <section class="bg-white border border-[#e5e7eb] rounded-xl p-4 space-y-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] border-b border-[#e5e7eb] pb-2">Delivery</h3>
+          <label class="block"><span class="flabel">Delivered To</span><input class="fld" value="Mumbai Port — CFS" /></label>
+        </section>
+
+        <section class="bg-white border border-[#e5e7eb] rounded-xl p-4 space-y-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] border-b border-[#e5e7eb] pb-2">Bank Details <span class="normal-case font-medium text-[#9ca3af]">(Auto From Customer Master)</span></h3>
+          <div class="grid grid-cols-2 gap-3">
+            <label><span class="flabel">Bank Name</span><input class="fld" value="HDFC Bank" /></label>
+            <label><span class="flabel">Account No.</span><input class="fld mono" value="50100XXXXXXX21" /></label>
+            <label><span class="flabel">IFSC Code</span><input class="fld mono" value="HDFC0001234" /></label>
+            <label><span class="flabel">Branch Name</span><input class="fld" value="Faridabad Main" /></label>
+          </div>
+        </section>
+
+        <section class="bg-white border border-[#e5e7eb] rounded-xl p-4 space-y-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] border-b border-[#e5e7eb] pb-2">Terms <span class="normal-case font-medium text-[#9ca3af]">(Auto From Customer Master)</span></h3>
+          <label class="block"><span class="flabel">Terms of Delivery &amp; Payment</span><textarea rows="4" class="fld">FOB Nhava Sheva · Payment by LC 30 days sight</textarea></label>
+        </section>
+      </div>
+
+      <!-- Line Items -->
+      <section class="bg-white border border-[#e5e7eb] rounded-xl overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-[#e5e7eb] flex items-center gap-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280]">Line Items</h3>
+          <button class="ml-auto px-2.5 py-1 text-[10px] font-bold rounded-md bg-[#111827] text-white cursor-pointer">+ Add Item</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[1100px]">
+            <thead><tr class="border-b border-[#e5e7eb] bg-[#fafafa]">
+              <th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">S.No</th><th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Style No.</th><th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">PO No.</th><th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Description</th><th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">HS Code</th><th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">Colour</th><th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Quantity</th><th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Rate</th><th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">Amount</th><th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-right">INR Amount</th><th class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#6b7280] text-center">Action</th>
+            </tr></thead>
+            <tbody>
+              <tr class="border-b border-[#e5e7eb]"><td class="px-3 py-2 text-[11px] mono tabular-nums">1</td><td class="px-3 py-2"><input class="fld mono !py-1" value="3214" /></td><td class="px-3 py-2"><input class="fld mono !py-1" value="PO-77881" /></td><td class="px-3 py-2"><input class="fld !py-1" value="Skirt — Women" /></td><td class="px-3 py-2"><input class="fld mono !py-1" value="6204.42" /></td><td class="px-3 py-2"><input class="fld !py-1" value="—" /></td><td class="px-3 py-2"><input class="fld mono tabular-nums !py-1 text-right" value="1300" /></td><td class="px-3 py-2"><input class="fld mono tabular-nums !py-1 text-right" value="9.00" /></td><td class="px-3 py-2 text-[11px] mono tabular-nums text-right font-semibold">$11,700.00</td><td class="px-3 py-2 text-[11px] mono tabular-nums text-right font-semibold">₹11,700.00</td><td class="px-3 py-2 text-center"><button class="text-[10px] font-bold text-rose-600 cursor-pointer">✕</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- GST Configuration (below Line Items) -->
+      <section class="bg-white border border-[#e5e7eb] rounded-xl p-4">
+        <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] border-b border-[#e5e7eb] pb-2 mb-3">GST Configuration</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
+          <label><span class="flabel">Consignee Location</span><select class="fld"><option>Export (SEZ/FTP)</option><option>Domestic</option></select></label>
+          <label><span class="flabel">GST Type</span><select class="fld"><option>IGST</option><option>CGST + SGST</option><option>Exempt</option></select></label>
+          <label><span class="flabel">GST Rate (%)</span><input class="fld mono tabular-nums" value="0" /></label>
+        </div>
+      </section>
+
+      <!-- Totals -->
+      <section class="bg-white border border-[#e5e7eb] rounded-xl p-4 max-w-xl ml-auto">
+        <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] border-b border-[#e5e7eb] pb-2 mb-3">Invoice Total</h3>
+        <div class="space-y-2 text-[12px]">
+          <div class="flex justify-between"><span class="text-[#6b7280]">Subtotal</span><span class="mono tabular-nums font-semibold">₹11,700.00</span></div>
+          <div class="flex justify-between"><span class="text-[#6b7280]">GST / Tax Component</span><span class="mono tabular-nums font-semibold">₹0.00</span></div>
+          <div class="flex justify-between"><span class="text-[#6b7280]">Rounded Off</span><span class="mono tabular-nums font-semibold">₹0.00</span></div>
+          <div class="flex justify-between border-t border-[#e5e7eb] pt-2"><span class="font-bold">Grand Total</span><span class="mono tabular-nums font-extrabold text-base">₹11,700.00</span></div>
+          <div class="pt-1 text-[10px] text-[#6b7280]">Amount in Words: <span class="font-semibold text-[#374151]">Rupees Eleven Thousand Seven Hundred Only</span></div>
+        </div>
+      </section>
+
+      <!-- Declaration at bottom -->
+      <section class="bg-white border border-[#e5e7eb] rounded-xl p-4">
+        <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#6b7280] border-b border-[#e5e7eb] pb-2 mb-3">Declaration <span class="normal-case font-medium text-[#9ca3af]">(Auto From Customer Master)</span></h3>
+        <textarea rows="3" class="fld">We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</textarea>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+  function setTab(tab) {
+    ['invoice','packing','cdn','payment'].forEach(t => {
+      document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+      const btn = document.querySelector(`.ws-tab[data-tab="${t}"]`);
+      btn.classList.toggle('is-active', t === tab);
+      btn.classList.toggle('font-bold', t === tab);
+      btn.classList.toggle('text-[#111827]', t === tab);
+      btn.classList.toggle('font-semibold', t !== tab);
+      btn.classList.toggle('text-[#6b7280]', t !== tab);
+    });
+  }
+  function openInvoiceView(mode) {
+    document.getElementById('overviewArea').classList.add('hidden');
+    document.getElementById('invoiceView').classList.remove('hidden');
+    document.getElementById('tabBar').classList.add('hidden');
+    document.getElementById('newInvoiceBtn').textContent = '← Back to Shipping';
+    document.getElementById('newInvoiceBtn').onclick = closeInvoiceView;
+    document.getElementById('pageTitle').textContent = 'Commercial Invoice';
+    document.getElementById('invoiceModeLabel').textContent = mode === 'edit' ? 'Editing invoice INV-001' : 'New export invoice';
+  }
+  function closeInvoiceView() {
+    document.getElementById('overviewArea').classList.remove('hidden');
+    document.getElementById('invoiceView').classList.add('hidden');
+    document.getElementById('tabBar').classList.remove('hidden');
+    const btn = document.getElementById('newInvoiceBtn');
+    btn.textContent = '+ New Invoice';
+    btn.onclick = () => openInvoiceView();
+    document.getElementById('pageTitle').textContent = 'Documentation Shipping';
+  }
+</script>
+</body>
+</html>

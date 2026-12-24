@@ -1,0 +1,486 @@
+<div class="content-section" id="tools-section" style="display: none;">
+      <div class="page-header">
+        <h1>Tools</h1>
+        <div class="breadcrumb">Home / Tools</div>
+      </div>
+
+
+
+      <!-- Production Plan Form Section (Hidden by default) -->
+      <div id="productionPlanForm" style="display: none; margin-top: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <button onclick="closeProductionPlanForm()" style="background: transparent; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; color: #6b7280; font-size: 13px; font-weight: 500; transition: all 0.2s ease;">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <h2 style="margin: 0; font-size: 18px; font-weight: 600; color: #1f2937;">Create Production Plan</h2>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button onclick="calculateProductionPlan()" style="background: white; border: 1px solid #e5e7eb; color: #374151; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer;">
+              <i class="fas fa-calculator"></i> Calculate
+            </button>
+            <button id="submitProductionPlanApprovalButton" type="button" onclick="submitProductionPlanForApproval()" disabled style="background: #2563eb; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: not-allowed; opacity: 0.6;">
+              <i class="fas fa-paper-plane"></i> Submit for Approval
+            </button>
+            <button id="saveProductionPlanDraftButton" onclick="submitProductionPlan()" style="background: #000000; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer;">
+              <i class="fas fa-save"></i> Save Plan
+            </button>
+            <button onclick="exportProductionPlanPDF()" style="background: #dc2626; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer;">
+              <i class="fas fa-file-pdf"></i> PDF
+            </button>
+            <button onclick="exportProductionPlanExcel()" style="background: #059669; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer;">
+              <i class="fas fa-file-excel"></i> Excel
+            </button>
+          </div>
+        </div>
+        <div id="productionPlanApprovalReminder" role="status" aria-live="polite" style="display:none;margin:0 0 14px;padding:10px 12px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#1e40af;font-size:13px;font-weight:600;"></div>
+
+        <!-- Main Content Grid -->
+        <div style="display: grid; grid-template-columns: 280px 1fr; gap: 16px;">
+          <!-- Left Panel - Input Fields -->
+          <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; height: fit-content;">
+            <!-- Plan Info -->
+            <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
+              <h3 style="margin: 0 0 8px 0; font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px;">Plan Info</h3>
+              <div style="margin-bottom: 8px;">
+                <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Plan Name</label>
+                <input type="text" id="planName" placeholder="Enter plan name" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Version</label>
+                  <input type="text" id="planVersion" value="1.0" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Mode Type</label>
+                  <select id="planModeType" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px; background: white;">
+                    <option value="manual">Manual</option>
+                    <option value="style-linked">Style Linked</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Linked to Style -->
+            <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
+              <h3 style="margin: 0 0 8px 0; font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px;">Linked to Style</h3>
+              <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                <button id="manualEntryBtn" style="flex: 1; padding: 6px 12px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 11px; background: white; cursor: pointer;">Manual Entry</button>
+                <button id="styleOrderBtn" onclick="loadStylesDropdown()" style="flex: 1; padding: 6px 12px; border: 1px solid #3b82f6; border-radius: 4px; font-size: 11px; background: #3b82f6; color: white; cursor: pointer;">Style & Order</button>
+              </div>
+            </div>
+
+            <!-- Style & Order -->
+            <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
+              <h3 style="margin: 0 0 8px 0; font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px;">Style & Order</h3>
+              <div style="margin-bottom: 8px;">
+                <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Style</label>
+                <select id="planStyle" onchange="handleProductionPlanStyleChange()" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px; background: white;">
+                  <option value="">Select Style</option>
+                </select>
+              </div>
+              <div id="planPurchaseOrderGroup" style="display: none; margin-bottom: 8px;">
+                <label for="planPurchaseOrder" style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Purchase Order</label>
+                <select id="planPurchaseOrder" onchange="handleProductionPlanPOChange()" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px; background: white;">
+                  <option value="">Select PO</option>
+                </select>
+                <small id="planPORemaining" style="display: block; margin-top: 4px; color: #64748b;"></small>
+              </div>
+              <div style="margin-bottom: 8px;">
+                <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Component</label>
+                <select id="planComponent" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px; background: white;">
+                  <option value="">Select component</option>
+                </select>
+              </div>
+              <div style="margin-bottom: 8px;">
+                <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Buyer Name</label>
+                <input type="text" id="planBuyer" placeholder="Enter buyer name" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+              </div>
+              <div style="margin-bottom: 8px;">
+                <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Order Quantity</label>
+                <input type="number" id="planOrderQty" oninput="updateFabricLotsSummary()" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+              </div>
+              <div style="margin-bottom: 8px;">
+                <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Colors</label>
+                <div id="planColorSummary" style="background: #f9fafb; padding: 8px; border-radius: 4px; border: 1px solid #e5e7eb; color: #6b7280;">
+                  Select an allocated style to load its color.
+                </div>
+              </div>
+            </div>
+
+            <!-- Factory & Line -->
+            <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
+              <h3 style="margin: 0 0 8px 0; font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px;">Factory & Line</h3>
+              <div style="margin-bottom: 8px;">
+                <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Manufacturing Unit</label>
+                <input type="text" id="planManufacturingUnit" placeholder="Filled from factory allocation" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+              </div>
+              <div>
+                <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Lines Required</label>
+                <input type="number" id="planLineNumber" placeholder="Filled from factory allocation" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+              </div>
+              <div style="margin-top: 8px;">
+                <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Daily Output</label>
+                <input type="number" id="planDailyOutput" placeholder="Filled from factory allocation" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+              </div>
+              <div id="planAllocationDetails" style="display: none; margin-top: 10px; padding: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 11px; color: #475569;">
+                <div>Allocated quantity: <strong id="planAllocatedQuantity">-</strong></div>
+                <div>Floor: <strong id="planAllocationFloor">-</strong></div>
+                <div>Daily output: <strong id="planAllocationDailyOutput">-</strong></div>
+                <div>End date: <strong id="planAllocationEndDate">-</strong></div>
+                <div>Planned PCD: <strong id="planAllocationPlannedPcd">-</strong></div>
+              </div>
+            </div>
+
+            <!-- SAM & Efficiency -->
+            <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
+              <h3 style="margin: 0 0 8px 0; font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px;">SAM & Efficiency</h3>
+              <div style="margin-bottom: 8px;">
+                <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">SAM (minutes)</label>
+                <input type="number" id="planSAM" min="0.01" step="0.01" oninput="updateProductionPlanRampSummary()" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Peak Eff. %</label>
+                  <input type="number" id="planPeakEff" min="0.01" max="100" step="0.01" value="60" oninput="updateProductionPlanRampSummary()" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Days to Peak</label>
+                  <input type="number" id="planDaysToPeak" min="1" step="1" value="4" oninput="updateProductionPlanRampSummary()" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+              </div>
+              <section class="plan-ramp-curve-preview" aria-label="Ramp-Up Curve Preview">
+                <strong>Ramp-Up Curve Preview</strong>
+                <div id="planRampSummary" class="plan-ramp-curve-status" aria-live="polite">
+                  Enter SAM, Tailors, Hours, and Peak Eff. % to preview output.
+                </div>
+                <div class="plan-ramp-curve-table-wrap">
+                  <table class="plan-ramp-curve-table">
+                    <thead>
+                      <tr><th>Day</th><th>Efficiency %</th><th>Output pcs</th></tr>
+                    </thead>
+                    <tbody id="planRampCurvePreviewRows">
+                      <tr><td colspan="3">Ramp-up preview will appear here.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <!-- Line Setup -->
+            <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
+              <h3 style="margin: 0 0 8px 0; font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px;">Line Setup</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Machines</label>
+                  <input type="number" id="planMachines" placeholder="From factory capacity unit" disabled aria-describedby="planManpowerSource" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Tailors</label>
+                  <input type="number" id="planTailors" min="1" step="1" placeholder="From manpower plan" disabled aria-describedby="planManpowerSource" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Helpers</label>
+                  <input type="number" id="planHelpers" placeholder="From manpower plan" disabled aria-describedby="planManpowerSource" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Checkers</label>
+                  <input type="number" id="planCheckers" placeholder="From manpower plan" disabled aria-describedby="planManpowerSource" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Pressmen</label>
+                  <input type="number" id="planPressmen" placeholder="From manpower plan" disabled aria-describedby="planManpowerSource" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+              </div>
+              <small id="planManpowerSource" style="display: block; margin-top: 6px; color: #6b7280;">Loaded from the selected allocation’s Manpower Plan. Update values in the Manpower tab.</small>
+            </div>
+
+            <!-- Schedule -->
+            <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
+              <h3 style="margin: 0 0 8px 0; font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px;">Schedule</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Start Date</label>
+                  <input type="date" id="planStartDate" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Default Hours</label>
+                  <input type="number" id="planHours" min="0.01" step="0.01" placeholder="From manpower shift hours" aria-describedby="planManpowerSource" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                <label style="font-size: 11px; font-weight: 500; color: #6b7280;">Include Sundays</label>
+                <div style="position: relative; width: 36px; height: 20px;">
+                  <input type="checkbox" id="planIncludeSundays" style="opacity: 0; width: 0; height: 0;" onchange="updateToggleStyle('planIncludeSundays')">
+                  <label for="planIncludeSundays" id="planIncludeSundaysLabel" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #e5e7eb; transition: 0.3s; border-radius: 20px;"></label>
+                  <label for="planIncludeSundays" id="planIncludeSundaysToggle" style="position: absolute; content: ''; height: 16px; width: 16px; left: 2px; bottom: 2px; background-color: white; transition: 0.3s; border-radius: 50%; cursor: pointer;"></label>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Cutting WIP Days</label>
+                  <input type="number" id="planCutWIP" value="3" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Finishing WIP Days</label>
+                  <input type="number" id="planFinWIP" value="3" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+              </div>
+            </div>
+
+            <!-- Fabric Arrival Mode -->
+            <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
+              <h3 style="margin: 0 0 8px 0; font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px;">Fabric Arrival</h3>
+              <div style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px;">
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #374151; cursor: pointer;">
+                  <input type="radio" name="planFabricMode" id="planFabricModeOneShot" value="one_shot" checked onchange="handleFabricModeChange()">
+                  One-Shot (100% Ready)
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #374151; cursor: pointer;">
+                  <input type="radio" name="planFabricMode" id="planFabricModeLotWise" value="lot_wise" onchange="handleFabricModeChange()">
+                  Lot-Wise / Parcel Fabric
+                </label>
+              </div>
+              <div id="planFabricLotsWrap" style="display: none;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 6px;">
+                  <thead>
+                    <tr style="background: #f9fafb;">
+                      <th style="padding: 4px 6px; text-align: left; font-weight: 600; color: #6b7280;">Lot #</th>
+                      <th style="padding: 4px 6px; text-align: left; font-weight: 600; color: #6b7280;">Arrival Date</th>
+                      <th style="padding: 4px 6px; text-align: left; font-weight: 600; color: #6b7280;">Fabric Qty</th>
+                      <th style="padding: 4px 6px;"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="planFabricLotsBody"></tbody>
+                </table>
+                <button type="button" onclick="addFabricLotRow()" style="width: 100%; padding: 5px 8px; background: #f3f4f6; border: 1px dashed #d1d5db; border-radius: 4px; font-size: 11px; color: #374151; cursor: pointer;">
+                  <i class="fas fa-plus"></i> Add Lot
+                </button>
+                <div id="planFabricLotsSummary" style="margin-top: 6px; font-size: 11px; color: #6b7280;">
+                  Total Planned Fabric: 0 / 0 pcs
+                </div>
+              </div>
+            </div>
+
+            <!-- Hourly Rates -->
+            <div>
+              <h3 style="margin: 0 0 8px 0; font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px;">Hourly Rates (₹/hr)</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Tailor</label>
+                  <input type="number" id="planTailorRate" placeholder="From manpower wage" oninput="updateProductionPlanBaseCost()" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Helper</label>
+                  <input type="number" id="planHelperRate" placeholder="From manpower wage" oninput="updateProductionPlanBaseCost()" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Checker</label>
+                  <input type="number" id="planCheckerRate" placeholder="From manpower wage" oninput="updateProductionPlanBaseCost()" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+                <div>
+                  <label style="display: block; font-size: 11px; font-weight: 500; color: #6b7280; margin-bottom: 3px;">Pressman</label>
+                  <input type="number" id="planPressmanRate" placeholder="From manpower wage" oninput="updateProductionPlanBaseCost()" style="width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 12px;">
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                <label style="font-size: 11px; font-weight: 500; color: #6b7280;">Overtime (2× beyond 8hrs)</label>
+                <div style="position: relative; width: 36px; height: 20px;">
+                  <input type="checkbox" id="planOvertime" style="opacity: 0; width: 0; height: 0;" onchange="updateToggleStyle('planOvertime'); updateProductionPlanBaseCost()">
+                  <label for="planOvertime" id="planOvertimeLabel" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #e5e7eb; transition: 0.3s; border-radius: 20px;"></label>
+                  <label for="planOvertime" id="planOvertimeToggle" style="position: absolute; content: ''; height: 16px; width: 16px; left: 2px; bottom: 2px; background-color: white; transition: 0.3s; border-radius: 50%; cursor: pointer;"></label>
+                </div>
+              </div>
+              <div style="background: #f9fafb; padding: 8px; border-radius: 4px; border: 1px solid #e5e7eb;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0;">Daily labor cost:</p>
+                <p style="font-size: 14px; font-weight: 600; color: #1f2937; margin: 2px 0 0 0;" id="planBaseCost">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel - Production Plan Table -->
+          <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden;">
+            <!-- Plan Header -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid #e5e7eb;">
+              <div>
+                <h3 id="planResultTitle" style="margin: 0; font-size: 18px; font-weight: 600; color: #1f2937;">Production Plan</h3>
+                <p style="margin: 4px 0 0 0; font-size: 13px; color: #6b7280;">Plan daily sewing line output, cutting WIP, and finishing WIP for a style</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span id="planResultVersion" style="font-size: 13px; color: #6b7280;">Version 1</span>
+                <div style="display: flex; gap: 8px;">
+                  <button style="background: #000000; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;">Save</button>
+                  <button style="background: white; border: 1px solid #e5e7eb; color: #374151; padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;">Export Excel</button>
+                  <button style="background: white; border: 1px solid #e5e7eb; color: #374151; padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;">Export PDF</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 16px; border-bottom: 1px solid #e5e7eb;">
+              <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0 0 2px 0;">Production Days</p>
+                <p style="font-size: 16px; font-weight: 600; color: #1f2937; margin: 0;" id="kpiProdDays">-</p>
+              </div>
+              <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0 0 2px 0;">Calendar Days</p>
+                <p style="font-size: 16px; font-weight: 600; color: #1f2937; margin: 0;" id="kpiCalDays">-</p>
+              </div>
+              <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0 0 2px 0;">Cutting Starts</p>
+                <p style="font-size: 16px; font-weight: 600; color: #1f2937; margin: 0;" id="kpiCutStart">-</p>
+              </div>
+              <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0 0 2px 0;">Sewing Starts</p>
+                <p style="font-size: 16px; font-weight: 600; color: #1f2937; margin: 0;" id="kpiSewStart">-</p>
+              </div>
+              <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0 0 2px 0;">Sewing Ends</p>
+                <p style="font-size: 16px; font-weight: 600; color: #1f2937; margin: 0;" id="kpiSewEnd">-</p>
+              </div>
+              <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0 0 2px 0;">Finishing Ends</p>
+                <p style="font-size: 16px; font-weight: 600; color: #1f2937; margin: 0;" id="kpiFinEnd">-</p>
+              </div>
+            </div>
+
+            <!-- Milestone / Ex-Factory Status -->
+            <div id="planMilestoneStatus" style="display: none; margin: 0 16px 16px 16px; padding: 10px 14px; border-radius: 6px; font-size: 12px; align-items: center; gap: 16px; flex-wrap: wrap;"></div>
+
+            <!-- Total Labor Cost -->
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 12px 16px; margin: 16px;">
+              <p style="font-size: 13px; font-weight: 500; color: #166534; margin: 0;">Total Labor Cost</p>
+              <p style="font-size: 20px; font-weight: 600; color: #166534; margin: 4px 0 0 0;" id="kpiTotalCost">-</p>
+            </div>
+
+            <!-- Additional KPIs -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 16px 16px 16px;">
+              <div style="background: white; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0 0 2px 0;">Avg CPP: <span id="kpiAvgCpp">-</span></p>
+              </div>
+              <div style="background: white; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0 0 2px 0;">Steady-state CPP: <span id="kpiSteadyCpp">-</span></p>
+              </div>
+              <div style="background: white; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0 0 2px 0;">Avg Daily Cost: <span id="kpiDailyCost">-</span></p>
+              </div>
+              <div style="background: white; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 12px;">
+                <p style="font-size: 11px; font-weight: 500; color: #6b7280; margin: 0 0 2px 0;">Target CPP: <span id="kpiTargetCpp">-</span></p>
+              </div>
+            </div>
+
+            <!-- Compact Tabs -->
+            <div style="display: flex; border-bottom: 1px solid #e5e7eb; background: #f9fafb;">
+              <button data-plan-tab="production" onclick="switchPlanTab('production')" style="flex: 1; padding: 10px 16px; background: white; border: none; border-bottom: 2px solid #3b82f6; font-size: 13px; font-weight: 500; color: #3b82f6; cursor: pointer;">
+                Production Plan
+              </button>
+              <button data-plan-tab="charts" onclick="switchPlanTab('charts')" style="flex: 1; padding: 10px 16px; background: transparent; border: none; border-bottom: 2px solid transparent; font-size: 13px; font-weight: 500; color: #6b7280; cursor: pointer;">
+                Charts
+              </button>
+              <button onclick="switchPlanTab('style')" style="flex: 1; padding: 10px 16px; background: transparent; border: none; border-bottom: 2px solid transparent; font-size: 13px; font-weight: 500; color: #6b7280; cursor: pointer;">
+                Style & PO Info
+              </button>
+            </div>
+
+            <section id="planChartsTabContent" class="ppa-learning-curve-panel" style="display: none;">
+              <div class="ppa-learning-curve-heading">
+                <div>
+                  <h3>Line Ramp-Up / Learning Curve</h3>
+                  <p>Daily sewing output and efficiency from sewing start through order completion.</p>
+                </div>
+                <span id="planLearningCurvePeakBadge" class="ppa-learning-curve-peak" hidden></span>
+              </div>
+              <p id="planLearningCurveMessage" class="ppa-learning-curve-message">Calculate a production plan to view its learning curve.</p>
+              <div class="ppa-learning-curve-chart">
+                <canvas id="planLearningCurveChart" aria-label="Daily sewing output and efficiency learning curve"></canvas>
+              </div>
+            </section>
+
+            <!-- Production Plan Table -->
+            <div id="planTabContent" style="padding: 0;">
+              <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                  <thead>
+                    <tr style="background: #f9fafb; border-bottom: 1px solid #e5e7eb;">
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Day</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Date</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Day</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Hrs</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Cutting</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Sewing</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Eff %</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Color</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Finishing</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Cum. Sewing</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Fabric Lot</th>
+                      <th style="padding: 8px 10px; text-align: left; font-weight: 600; color: #374151; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">CPP ₹</th>
+                    </tr>
+                  </thead>
+                  <tbody id="planTableBody">
+                    <tr style="border-bottom: 1px solid #f3f4f6;">
+                      <td colspan="12" style="padding: 24px; text-align: center; color: #6b7280;">
+                        <i class="fas fa-calculator" style="font-size: 32px; margin-bottom: 12px; color: #d1d5db;"></i>
+                        <p style="margin: 0; font-size: 14px;">Click "Calculate" to generate production plan</p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              
+              <!-- Department WIP Schedule Section -->
+              <div id="departmentWIPSection" style="display: none; margin-top: 24px;">
+                <h3 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 600; color: #1f2937; display: flex; align-items: center; gap: 8px;">
+                  <i class="fas fa-warehouse" style="color: #3b82f6;"></i>
+                  Department WIP Schedule
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+                  <!-- Cutting Department -->
+                  <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border: 1px solid #f59e0b; border-radius: 8px; padding: 20px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                      <div style="width: 48px; height: 48px; background: rgba(255,255,255,0.5); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-cut" style="color: #92400e; font-size: 24px;"></i>
+                      </div>
+                      <div>
+                        <h4 style="margin: 0; font-size: 16px; font-weight: 600; color: #92400e;">Cutting Department</h4>
+                        <p style="margin: 0; font-size: 12px; color: #92400e;">WIP Schedule</p>
+                      </div>
+                    </div>
+                    <div id="cuttingWIPDetails" style="font-size: 13px; color: #92400e;"></div>
+                  </div>
+                  
+                  <!-- Sewing Department -->
+                  <div style="background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%); border: 1px solid #0284c7; border-radius: 8px; padding: 20px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                      <div style="width: 48px; height: 48px; background: rgba(255,255,255,0.5); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-tshirt" style="color: #0369a1; font-size: 24px;"></i>
+                      </div>
+                      <div>
+                        <h4 style="margin: 0; font-size: 16px; font-weight: 600; color: #0369a1;">Sewing Department</h4>
+                        <p style="margin: 0; font-size: 12px; color: #0369a1;">WIP Schedule</p>
+                      </div>
+                    </div>
+                    <div id="sewingWIPDetails" style="font-size: 13px; color: #0369a1;"></div>
+                  </div>
+                  
+                  <!-- Finishing Department -->
+                  <div style="background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%); border: 1px solid #059669; border-radius: 8px; padding: 20px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                      <div style="width: 48px; height: 48px; background: rgba(255,255,255,0.5); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-check-circle" style="color: #047857; font-size: 24px;"></i>
+                      </div>
+                      <div>
+                        <h4 style="margin: 0; font-size: 16px; font-weight: 600; color: #047857;">Finishing Department</h4>
+                        <p style="margin: 0; font-size: 12px; color: #047857;">WIP Schedule</p>
+                      </div>
+                    </div>
+                    <div id="finishingWIPDetails" style="font-size: 13px; color: #047857;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>

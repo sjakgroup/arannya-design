@@ -1,0 +1,281 @@
+// Simple Supabase Mock for Development
+class MockSupabase {
+  constructor(url, key, options) {
+    this.url = url;
+    this.key = key;
+    this.options = options;
+  }
+  
+  from(table) {
+    return {
+      select: (columns = '*') => ({
+        eq: (column, value) => ({
+          single: () => {
+            if (table === 'users' && column === 'auth_user_id') {
+              const user = this.getMockData(table).find(u => u.auth_user_id === value);
+              return Promise.resolve({ 
+                data: user || null, 
+                error: user ? null : { message: 'Mock: No user found' } 
+              });
+            }
+            if (table === 'profiles' && column === 'id') {
+              const profile = this.getMockData(table).find(p => p.id === value);
+              return Promise.resolve({ 
+                data: profile || null, 
+                error: profile ? null : { message: 'Mock: No profile found' } 
+              });
+            }
+            return Promise.resolve({ 
+              data: null, 
+              error: { message: 'Mock: No data found' } 
+            });
+          },
+          maybeSingle: () => {
+            if (table === 'users' && column === 'auth_user_id') {
+              const user = this.getMockData(table).find(u => u.auth_user_id === value);
+              return Promise.resolve({ 
+                data: user || null, 
+                error: null 
+              });
+            }
+            if (table === 'profiles' && column === 'id') {
+              const profile = this.getMockData(table).find(p => p.id === value);
+              return Promise.resolve({ 
+                data: profile || null, 
+                error: null 
+              });
+            }
+            return Promise.resolve({ 
+              data: null, 
+              error: null 
+            });
+          },
+          in: (column, values) => ({
+            then: (resolve) => {
+              let data = this.getMockData(table);
+              // Filter by the in condition
+              data = data.filter(item => values.includes(item[column]));
+              resolve({ 
+                data: data, 
+                error: null 
+              });
+            }
+          }),
+          order: (column, options) => ({
+            then: (resolve) => {
+              let data = this.getMockData(table);
+              // Filter by the eq condition
+              if (table === 'factories' && column === 'company_id') {
+                data = data.filter(item => item[column] === value);
+              }
+              resolve({ 
+                data: data, 
+                error: null 
+              });
+            }
+          }),
+          then: (resolve) => resolve({ 
+            data: [], 
+            error: null 
+          })
+        }),
+        in: (column, values) => ({
+          then: (resolve) => {
+            let data = this.getMockData(table);
+            // Filter by the in condition
+            data = data.filter(item => values.includes(item[column]));
+            resolve({ 
+              data: data, 
+              error: null 
+            });
+          }
+        }),
+        order: (column, options) => ({
+          then: (resolve) => {
+            let data = this.getMockData(table);
+            // Filter by company_id if this was preceded by an eq call
+            if (table === 'factories') {
+              // For factories, return mock data for the mock company
+              data = data.filter(f => f.company_id === 'mock-company-1');
+            }
+            resolve({ 
+              data: data, 
+              error: null 
+            });
+          }
+        }),
+        then: (resolve) => resolve({ 
+          data: this.getMockData(table), 
+          error: null 
+        })
+      }),
+      insert: (data) => ({
+        select: () => ({
+          single: () => Promise.resolve({ 
+            data: { ...data, id: 'mock-id' }, 
+            error: null 
+          })
+        }),
+        then: (resolve) => resolve({ 
+          data: { ...data, id: 'mock-id' }, 
+          error: null 
+        })
+      }),
+      update: (data) => ({
+        eq: (column, value) => ({
+          then: (resolve) => resolve({ 
+            data: { ...data, id: value }, 
+            error: null 
+          })
+        })
+      }),
+      delete: () => ({
+        eq: (column, value) => ({
+          then: (resolve) => resolve({ 
+            data: null, 
+            error: null 
+          })
+        })
+      })
+    };
+  }
+  
+  getMockData(table) {
+    switch(table) {
+      case 'users':
+        return [
+          {
+            id: 'mock-1',
+            auth_user_id: 'mock-user-id',
+            first_name: 'Admin',
+            last_name: 'User',
+            email: 'admin@example.com',
+            role: 'admin',
+            phone: '+91 9876543210',
+            banned_at: null,
+            company_id: 'mock-company-1'
+          },
+          {
+            id: 'mock-2',
+            auth_user_id: 'mock-user-id-2',
+            first_name: 'Test',
+            last_name: 'User',
+            email: 'test@example.com',
+            role: 'user',
+            phone: '+91 9876543211',
+            banned_at: null,
+            company_id: 'mock-company-1'
+          }
+        ];
+      case 'profiles':
+        return [
+          {
+            id: 'mock-user-id', // This matches the auth user ID
+            auth_user_id: 'mock-user-id',
+            first_name: 'Admin',
+            last_name: 'User',
+            email: 'admin@example.com',
+            role: 'admin',
+            company_id: 'mock-company-1',
+            created_at: new Date().toISOString()
+          }
+        ];
+      case 'factories':
+        return [
+          {
+            id: 'mock-factory-1',
+            name: 'Mock Factory A',
+            address: '123 Test Street',
+            city: 'Test City',
+            is_active: true,
+            company_id: 'mock-company-1',
+            manager_id: 'mock-1'
+          },
+          {
+            id: 'mock-factory-2',
+            name: 'Mock Factory B',
+            address: '456 Test Avenue',
+            city: 'Test City',
+            is_active: true,
+            company_id: 'mock-company-1',
+            manager_id: 'mock-1'
+          }
+        ];
+      case 'companies':
+        return [
+          {
+            id: 'mock-company-1',
+            name: 'Mock Company Inc.',
+            email: 'company@example.com',
+            created_at: new Date().toISOString()
+          }
+        ];
+      default:
+        return [];
+    }
+  }
+  
+  get auth() {
+    return {
+      getUser: () => Promise.resolve({ 
+        data: { 
+          user: {
+            id: 'mock-user-id',
+            email: 'mock@example.com',
+            user_metadata: { full_name: 'Mock User' }
+          }
+        }, 
+        error: null 
+      }),
+      getSession: () => Promise.resolve({
+        data: {
+          session: {
+            user: {
+              id: 'mock-user-id',
+              email: 'mock@example.com',
+              user_metadata: { full_name: 'Mock User' }
+            },
+            access_token: 'mock-token',
+            refresh_token: 'mock-refresh-token'
+          }
+        },
+        error: null
+      }),
+      signOut: () => Promise.resolve({ error: null }),
+      signInWithPassword: (email, password) => Promise.resolve({ 
+        data: { 
+          user: {
+            id: 'mock-user-id',
+            email: email,
+            user_metadata: { full_name: 'Mock User' }
+          },
+          session: {
+            user: {
+              id: 'mock-user-id',
+              email: email,
+              user_metadata: { full_name: 'Mock User' }
+            },
+            access_token: 'mock-token',
+            refresh_token: 'mock-refresh-token'
+          }
+        }, 
+        error: null 
+      }),
+      onAuthStateChange: (callback) => ({
+        data: {
+          subscription: {
+            id: 'mock-subscription-id',
+            unsubscribe: () => {}
+          }
+        }
+      })
+    };
+  }
+}
+
+// Export the mock client
+export const supabase = new MockSupabase(
+  'https://mock-supabase-url.supabase.co',
+  'mock-anon-key',
+  {}
+);

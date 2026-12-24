@@ -1,0 +1,135 @@
+<div class="content-section" id="fabric-items-page" style="display: none;">
+      <div class="page-header">
+        <h1>Fabric Management</h1>
+        <div class="breadcrumb">Home / Masters / Fabric Management</div>
+      </div>
+      
+      <!-- Main Navigation Tabs - Moved to Top Left -->
+      <div style="display: flex; border-bottom: 2px solid #e5e7eb; margin-bottom: 24px;">
+        <button class="fabric-main-tab active" onclick="showMainFabricTab('fabric-items')" style="padding: 16px 24px; background: none; border: none; border-bottom: 3px solid #3b82f6; color: #3b82f6; font-weight: 600; font-size: 16px; cursor: pointer; transition: all 0.3s ease; margin-right: 2px;">
+          Fabric Items
+        </button>
+      </div>
+      
+      <div class="section-header">
+        <!-- Fabric Items Sub-Content (Shown by default) -->
+        <div id="fabric-items-content" style="display: block;">
+          <!-- Fabric Items Header -->
+          <div style="margin-bottom: 24px;">
+            <h2 class="section-title">Fabric Items</h2>
+            <p class="section-subtitle">Manage fabric masters for simplified BOM creation</p>
+          </div>
+
+          <!-- Add Fabric Item Button -->
+          <div style="margin-bottom: 24px;">
+            <button class="btn btn-primary btn-add-fabric" onclick="openFabricItemModal()">
+              <i class="fas fa-plus"></i> Add Fabric Item
+            </button>
+          </div>
+
+          
+          <!-- Search and Filter Section -->
+          <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+            <!-- Search Input -->
+            <div style="flex: 1;">
+              <div style="position: relative;">
+                <input type="text" placeholder="Search fabric items..." style="width: 100%; padding: 12px 16px 12px 44px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; color: #374151; background: white; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                <i class="fas fa-search" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #6b7280; font-size: 14px;"></i>
+              </div>
+            </div>
+            
+            <!-- All Base Groups Dropdown -->
+            <div style="width: 200px;">
+              <div style="position: relative;">
+                <select style="width: 100%; padding: 12px 40px 12px 16px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; color: #374151; background: white; appearance: none; cursor: pointer; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                  <option>All Base Groups</option>
+                  <option>Corduroy</option>
+                  <option>1x1 Rib</option>
+                  <option>Jersey</option>
+                  <option>Interlock</option>
+                  <option>French Terry</option>
+                </select>
+                <i class="fas fa-chevron-down" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #6b7280; font-size: 12px; pointer-events: none;"></i>
+              </div>
+            </div>
+            
+            <!-- All Stages Dropdown -->
+            <div style="width: 150px;">
+              <div style="position: relative;">
+                <select style="width: 100%; padding: 12px 40px 12px 16px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; color: #374151; background: white; appearance: none; cursor: pointer; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                  <option>All Stages</option>
+                  <option>Greige</option>
+                  <option>Finished</option>
+                  <option>Semi-Finished</option>
+                </select>
+                <i class="fas fa-chevron-down" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #6b7280; font-size: 12px; pointer-events: none;"></i>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Fabric Items Table -->
+          <div style="background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); border: 1px solid #e5e7eb; overflow: hidden;">
+            <!-- Table Header -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 16px 20px; border-bottom: 1px solid #e5e7eb;">
+              <h3 style="margin: 0; color: white; font-size: 16px; font-weight: 600; display: flex; align-items: center;">
+                <i class="fas fa-table" style="margin-right: 8px;"></i>
+                FABRIC ITEM DETAIL OVERVIEW
+              </h3>
+            </div>
+            
+            <!-- Table Container -->
+            <div style="overflow-x: auto;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                <thead>
+                  <tr style="background: #f8fafc; border-bottom: 2px solid #e5e7eb;">
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;"></th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Code</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Name</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Base Group</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Fabric Type</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Composition</th>
+                    <th style="padding: 12px 16px; text-align: center; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">GSM</th>
+                    <th style="padding: 12px 16px; text-align: center; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Width</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Supplier</th>
+                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Price</th>
+                    <th style="padding: 12px 16px; text-align: center; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Stage</th>
+                    <th style="padding: 12px 16px; text-align: center; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Status</th>
+                    <th style="padding: 12px 16px; text-align: center; font-weight: 600; color: #374151; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="fabricItemsTableBody">
+                  <!-- Empty State Message -->
+                  <tr id="emptyStateMessage">
+                    <td colspan="12" style="padding: 40px; text-align: center;">
+                      <div style="color: #64748b; font-size: 16px;">
+                        <i class="fas fa-inbox" style="font-size: 48px; margin-bottom: 16px; opacity: 0.5;"></i>
+                        <div>No fabric items found</div>
+                        <div style="font-size: 14px; margin-top: 8px;">Add your first fabric item to get started</div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <!-- Table Footer -->
+            <div style="background: #f8fafc; padding: 12px 20px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center;">
+              <div style="color: #64748b; font-size: 13px;">
+                Showing <span id="itemsRecordCount">0</span> items
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button style="padding: 6px 12px; background: white; border: 1px solid #e5e7eb; border-radius: 6px; cursor: pointer; font-size: 12px; color: #64748b;">
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <button style="padding: 6px 12px; background: #3b82f6; color: white; border: 1px solid #3b82f6; border-radius: 6px; cursor: pointer; font-size: 12px;">
+                  1
+                </button>
+                <button style="padding: 6px 12px; background: white; border: 1px solid #e5e7eb; border-radius: 6px; cursor: pointer; font-size: 12px; color: #64748b;">
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

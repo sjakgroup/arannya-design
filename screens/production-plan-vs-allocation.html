@@ -1,0 +1,210 @@
+<main class="three-t-dashboard ppa-page">
+  <header class="three-t-header ppa-header">
+    <div class="three-t-brand">
+      <span class="three-t-brand-mark" aria-hidden="true"><i class="fas fa-industry"></i></span>
+      <div>
+        <p class="three-t-overline">ARANNYA - V3.0 ENTERPRISE</p>
+        <h1>Production Plan Vs Allocation</h1>
+      </div>
+    </div>
+  </header>
+
+  <nav class="three-t-tabs ppa-tabs" role="tablist" aria-label="Production planning views">
+    <button type="button" class="ppa-tab active" role="tab" id="ppa-tab-allocations" aria-controls="ppa-panel-allocations" aria-selected="true" data-ppa-tab="allocations">
+      <i class="fas fa-industry" aria-hidden="true"></i><span>1.</span> Factory Allocation
+    </button>
+    <button type="button" class="ppa-tab" role="tab" id="ppa-tab-plans" aria-controls="ppa-panel-plans" aria-selected="false" data-ppa-tab="plans" tabindex="-1">
+      <i class="fas fa-clipboard-list" aria-hidden="true"></i><span>2.</span> Production Plan
+    </button>
+    <button type="button" class="ppa-tab" role="tab" id="ppa-tab-lineplan" aria-controls="ppa-panel-lineplan" aria-selected="false" data-ppa-tab="lineplan" tabindex="-1">
+      <i class="fas fa-chart-gantt" aria-hidden="true"></i><span>3.</span> Line Plan
+    </button>
+  </nav>
+  <section class="three-t-tab-panel ppa-tab-panel" id="ppa-panel-plans" role="tabpanel" aria-labelledby="ppa-tab-plans" data-ppa-panel="plans" hidden>
+      <!-- Production Plans Management Section -->
+      <div id="productionPlansManagement" class="ppa-management" style="display: none;">
+        <header class="ppa-management-header">
+          <div class="ppa-management-heading">
+            <button type="button" class="ppa-management-back" onclick="backToToolsCards()">
+              <i class="fas fa-arrow-left" aria-hidden="true"></i> Back
+            </button>
+            <div>
+              <h2>Production Plans</h2>
+              <p>Manage production plans, versions, and floor allocations.</p>
+            </div>
+          </div>
+          <div class="ppa-management-actions">
+            <button type="button" class="ppa-management-button ppa-management-button--secondary" data-ppa-reset-planning hidden>
+              <i class="fas fa-rotate-left" aria-hidden="true"></i> Reset Plans &amp; Allocations
+            </button>
+            <button type="button" class="ppa-management-button ppa-management-button--secondary" onclick="openStylePlanApprovals()">
+              <i class="fas fa-clipboard-check" aria-hidden="true"></i> Style Plan Approval
+            </button>
+            <button type="button" class="ppa-management-button ppa-management-button--primary" onclick="openCreatePlanModal()">
+              <i class="fas fa-plus" aria-hidden="true"></i> Create New Plan
+            </button>
+          </div>
+        </header>
+
+        <div class="ppa-plan-list-toolbar">
+          <label class="ppa-plan-list-search">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <span class="ppa-sr-only">Search production plans</span>
+            <input id="productionPlansSearch" type="search" placeholder="Search plans, styles, buyers..." oninput="filterProductionPlanList()">
+          </label>
+          <label class="ppa-plan-list-mode">
+            <span>Mode</span>
+            <select id="productionPlansModeFilter" onchange="filterProductionPlanList()">
+              <option value="all">All modes</option>
+              <option value="manual">Manual</option>
+              <option value="style-linked">Style Linked</option>
+            </select>
+          </label>
+        </div>
+
+        <article class="ppa-plan-list-card">
+          <div class="ppa-plan-list-wrap">
+            <table class="ppa-plan-list-table">
+              <thead>
+                <tr>
+                  <th>Plan Name</th>
+                  <th>Ver</th>
+                  <th>Mode Type</th>
+                  <th>Buyer</th>
+                  <th>Style</th>
+                  <th>Component</th>
+                  <th>Avg CPP</th>
+                  <th>PO</th>
+                  <th class="ppa-plan-list-number">Planned Qty</th>
+                  <th>Approval</th>
+                  <th>Created By</th>
+                  <th>Date</th>
+                  <th class="ppa-plan-list-actions-heading">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productionPlansTableBody">
+                <tr><td colspan="13" class="ppa-plan-list-empty">Loading production plans...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div id="stylePlanApprovals" style="display: none; margin-top: 16px;">
+        <header class="ppa-approval-header">
+          <div>
+            <button type="button" class="ppa-approval-back" onclick="closeStylePlanApprovals()">
+              <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Production Plans
+            </button>
+            <h2>Style Plan Approval</h2>
+            <p>Review production schedules, overtime cost variances, and lock approved floor plans.</p>
+          </div>
+          <div class="ppa-approval-toolbar">
+            <button type="button" class="ppa-approval-button ppa-approval-button--quiet" onclick="openPlanningSettingsDialog()" id="openPlanningSettingsButton">
+              <i class="fas fa-cog" aria-hidden="true"></i> Planning Settings
+            </button>
+            <button type="button" class="ppa-approval-button" onclick="loadStylePlanApprovals()">
+              <i class="fas fa-sync-alt" aria-hidden="true"></i> Refresh
+            </button>
+          </div>
+        </header>
+        <nav class="ppa-approval-filters" aria-label="Filter style plan approvals">
+          <button type="button" class="is-active" data-approval-filter="all" onclick="filterStylePlanApprovals('all')">All <span data-approval-count="all">0</span></button>
+          <button type="button" data-approval-filter="draft" onclick="filterStylePlanApprovals('draft')">Draft <span data-approval-count="draft">0</span></button>
+          <button type="button" data-approval-filter="pending" onclick="filterStylePlanApprovals('pending')">Pending Review <span data-approval-count="pending">0</span></button>
+          <button type="button" data-approval-filter="changes_requested" onclick="filterStylePlanApprovals('changes_requested')">Changes Requested <span data-approval-count="changes_requested">0</span></button>
+          <button type="button" data-approval-filter="rejected" onclick="filterStylePlanApprovals('rejected')">Rejected <span data-approval-count="rejected">0</span></button>
+          <button type="button" data-approval-filter="approved" onclick="filterStylePlanApprovals('approved')">Approved <span data-approval-count="approved">0</span></button>
+        </nav>
+        <article class="ppa-card ppa-approval-card">
+          <div class="ppa-approval-table-wrap">
+            <table class="ppa-approval-table">
+              <thead><tr>
+                <th>Style &amp; Plan Info</th>
+                <th>Review Actions</th>
+              </tr></thead>
+              <tbody id="stylePlanApprovalRows"><tr><td colspan="2" class="ppa-approval-empty">Open approvals to load plans.</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div id="stylePlanReviewDialog" role="dialog" aria-modal="true" aria-labelledby="stylePlanReviewTitle" style="display: none; position: fixed; inset: 0; z-index: 12000; background: rgba(15,23,42,.55); align-items: center; justify-content: center; padding: 16px;">
+        <div class="ppa-review-dialog">
+          <h3 id="stylePlanReviewTitle" style="margin: 0 0 12px; color: #1f2937;">Request plan changes</h3>
+          <label for="stylePlanReviewComment">Reviewer comment <span id="stylePlanReviewCommentHint">Required for this action</span></label>
+          <textarea id="stylePlanReviewComment" rows="4" placeholder="Add a review comment"></textarea>
+          <div class="ppa-review-dialog-actions">
+            <button type="button" class="ppa-approval-button" onclick="closeStylePlanReviewDialog()">Cancel</button>
+            <button type="button" class="ppa-approval-button ppa-approval-button--primary" onclick="saveStylePlanReviewComment()" id="stylePlanReviewSubmit">Confirm Review</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="stylePlanDetailsDialog" class="ppa-plan-details-overlay" role="dialog" aria-modal="true" aria-labelledby="stylePlanDetailsTitle" style="display: none;">
+        <section class="ppa-plan-details-dialog">
+          <header>
+            <h3 id="stylePlanDetailsTitle">Production Plan Details</h3>
+            <button type="button" class="ppa-settings-close" onclick="closeStylePlanDetails()" aria-label="Close plan details">&times;</button>
+          </header>
+          <div id="stylePlanDetailsBody"></div>
+          <div class="ppa-review-dialog-actions">
+            <button type="button" class="ppa-approval-button" onclick="closeStylePlanDetails()">Close</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="poWisePlanningSettingsDialog" role="dialog" aria-modal="true" aria-labelledby="poWisePlanningSettingsTitle" class="ppa-settings-overlay" style="display: none;">
+        <section id="poWisePlanningSettings" class="ppa-settings-dialog">
+          <header>
+            <div><h3 id="poWisePlanningSettingsTitle">Planning Settings</h3><p>Configure how production plans are linked to purchase orders.</p></div>
+            <button type="button" class="ppa-settings-close" onclick="closePlanningSettingsDialog()" aria-label="Close settings">&times;</button>
+          </header>
+          <label class="ppa-settings-toggle">
+            <input type="checkbox" id="poWisePlanningEnabled">
+            <span><strong>Enable PO-wise production planning</strong><small>Plans can be linked to a PO and its remaining color quantity.</small></span>
+          </label>
+          <div class="ppa-review-dialog-actions">
+            <button type="button" class="ppa-approval-button" onclick="closePlanningSettingsDialog()">Cancel</button>
+            <button type="button" class="ppa-approval-button ppa-approval-button--primary" onclick="savePOWisePlanningSetting()">Save Settings</button>
+          </div>
+        </section>
+      </div>
+  </section>
+
+  <section class="three-t-tab-panel ppa-tab-panel" id="ppa-panel-allocations" role="tabpanel" aria-labelledby="ppa-tab-allocations" data-ppa-panel="allocations">
+            <div class="tab-content-inner" id="factory-allocation-content">
+              <!-- Factory Allocation content will be injected here -->
+            </div>
+  </section>
+
+  <section class="three-t-tab-panel ppa-tab-panel" id="ppa-panel-lineplan" role="tabpanel" aria-labelledby="ppa-tab-lineplan" data-ppa-panel="lineplan" hidden>
+    <div id="ppa-line-plan-host"></div>
+  </section>
+
+  <dialog class="ppa-dialog" data-ppa-dialog aria-labelledby="ppa-dialog-title">
+    <form data-ppa-plan-form>
+      <div class="ppa-dialog-heading">
+        <div><p class="ppa-eyebrow">LINKED FACTORY ALLOCATION</p><h2 id="ppa-dialog-title">Production Plan</h2></div>
+        <button type="button" class="ppa-dialog-close" data-ppa-close aria-label="Close dialog">&times;</button>
+      </div>
+      <p class="ppa-allocation-context" data-ppa-allocation-context></p>
+      <input type="hidden" name="allocation_id">
+      <input type="hidden" name="plan_id">
+      <div class="ppa-form-grid">
+        <label class="ppa-form-wide">Plan Name<input name="plan_name" required maxlength="160"></label>
+        <label>Planned Quantity<input name="order_quantity" type="number" min="1" step="1" required></label>
+        <label>Daily Output Target<input name="daily_output" type="number" min="1" step="1"></label>
+        <label>Start Date<input name="start_date" type="date"></label>
+        <label>Line Number<input name="line_number" type="number" min="1" step="1"></label>
+        <label>Peak Efficiency %<input name="peak_efficiency_percent" type="number" min="1" max="100" step="0.1"></label>
+        <label>Days to Peak<input name="days_to_peak" type="number" min="1" step="1"></label>
+      </div>
+      <p class="ppa-form-error" data-ppa-form-error role="alert" hidden></p>
+      <div class="ppa-dialog-actions">
+        <button type="button" class="ppa-button ppa-button--secondary" data-ppa-close>Cancel</button>
+        <button type="submit" class="ppa-button ppa-button--primary" data-ppa-save>Save Plan</button>
+      </div>
+    </form>
+  </dialog>
+</main>

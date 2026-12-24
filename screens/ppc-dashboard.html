@@ -1,0 +1,174 @@
+<section class="content-section ppc-dashboard" id="ppc-dashboard-section" style="display:none;">
+  <header class="ppc-page-heading">
+    <div>
+      <p class="ppc-eyebrow">PRODUCTION PLANNING &amp; CONTROL</p>
+      <h1>PPC Dashboard</h1>
+      <p>Live production capacity, manpower and projection across your manufacturing units.</p>
+    </div>
+    <div class="ppc-heading-actions">
+      <button type="button" class="ppc-button ppc-button--quiet" data-ppc-refresh>
+        <i class="fas fa-rotate"></i> Refresh live data
+      </button>
+      <button type="button" class="ppc-button ppc-button--primary" data-ppc-import-trigger>
+        <i class="fas fa-file-import"></i> Import / connect data
+      </button>
+      <input type="file" data-ppc-import accept=".json,.csv,.xlsx,.xls" hidden>
+    </div>
+  </header>
+
+  <div class="ppc-filter-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Capacity &amp; production filters</h2><p>Filters use the current live records or your imported file.</p></div>
+      <button type="button" class="ppc-button ppc-button--quiet" data-ppc-reset>
+        <i class="fas fa-rotate-left"></i> Reset filters
+      </button>
+    </div>
+    <div class="ppc-filters">
+      <label>Year<select data-ppc-filter="year"><option value="all">All years</option></select></label>
+      <label>Month<select data-ppc-filter="month"><option value="all">All months</option></select></label>
+      <label>Manufacturing unit<select data-ppc-filter="factory"><option value="all">All units</option></select></label>
+      <label>Floor<select data-ppc-filter="floor"><option value="all">All floors</option></select></label>
+      <label>SAM source<select data-ppc-filter="sam"><option value="allocation">Allocation / style order SAM</option></select></label>
+      <label>Buyer<select data-ppc-filter="buyer"><option value="all">All buyers</option></select></label>
+    </div>
+  </div>
+
+  <div class="ppc-status" data-ppc-status role="status" aria-live="polite">Waiting for live data.</div>
+  <div class="ppc-warning-list" data-ppc-warnings></div>
+
+  <section class="ppc-kpis" data-ppc-kpis aria-label="Executive production metrics"></section>
+
+  <section class="ppc-panel ppc-manpower-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Floor-wise saved manpower &amp; cost</h2><p>Actual saved plan headcounts and wage-master costs. Expand a floor to view every designation, grade rate, daily cost and total plan cost.</p></div>
+      <span class="ppc-badge" data-ppc-manpower-source>Live plan data</span>
+    </div>
+    <div class="ppc-table-wrap">
+      <table class="ppc-table">
+        <thead><tr>
+          <th>Floor</th><th>Running lines</th><th>Tailors</th>
+          <th>Grade A</th><th>Grade A cost</th><th>Grade B</th><th>Grade B cost</th><th>Grade C</th><th>Grade C cost</th>
+          <th>Helpers</th><th>Checkers</th><th>Pressmen</th><th>Other staff</th><th>Total manpower</th><th>Daily total cost</th><th>Total plan cost</th>
+        </tr></thead>
+        <tbody data-ppc-manpower-body></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ppc-panel ppc-chart-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Line-wise learning curve</h2><p>Output and efficiency ramp from saved production plan values; this is a plan projection, not actual daily production reporting.</p></div>
+    </div>
+    <div class="ppc-chart"><canvas data-ppc-line-curve aria-label="Saved plan line-wise output and efficiency curve"></canvas></div>
+    <div class="ppc-line-curve-empty" data-ppc-line-curve-empty hidden></div>
+  </section>
+
+  <section class="ppc-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Live line capacity grid</h2><p>Capacity includes linked production-plan line assignments and all buyers in the selected factory/floor; availability dates are shown below.</p></div>
+      <div class="ppc-legend">
+        <span><i class="ppc-dot ppc-dot--balanced"></i> Balanced 80–100%</span>
+        <span><i class="ppc-dot ppc-dot--under"></i> Under 80%</span>
+        <span><i class="ppc-dot ppc-dot--over"></i> Over 100%</span>
+        <span><i class="ppc-dot ppc-dot--idle"></i> Idle / no plan</span>
+      </div>
+    </div>
+    <div class="ppc-floor-grid" data-ppc-floor-grid></div>
+  </section>
+
+  <section class="ppc-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Line release &amp; next booking</h2><p>Line occupancy includes all buyers and planned dates in the selected factory/floor, so another booking is not hidden by the buyer filter.</p></div>
+      <span class="ppc-badge" data-ppc-line-release-summary></span>
+    </div>
+    <div class="ppc-table-wrap">
+      <table class="ppc-table ppc-line-release-table">
+        <thead><tr>
+          <th>Factory</th><th>Floor</th><th>Line</th><th>Current / next style</th><th>Buyer</th>
+          <th>Sewing start</th><th>Expected sewing end</th><th>Lead time</th>
+          <th>Line available from</th><th>Next booking</th><th>Status</th>
+        </tr></thead>
+        <tbody data-ppc-line-release-body></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ppc-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Style-wise production lead time &amp; cost</h2><p>One row per allocated style/color in the selected filters, with actual saved manpower detail and calculated end date when daily output is available.</p></div>
+    </div>
+    <div class="ppc-table-wrap">
+      <table class="ppc-table ppc-style-lead-table">
+        <thead><tr>
+          <th>Style / color</th><th>Buyer</th><th>Factory / floor / line</th><th>Qty</th>
+          <th>Production starts</th><th>Expected sewing end</th><th>Lead time</th>
+          <th>Saved manpower by grade/category</th><th>Daily labor cost</th><th>Total plan cost</th>
+        </tr></thead>
+        <tbody data-ppc-style-lead-body></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ppc-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Production schedule timeline</h2><p>Bars show estimated sewing start-to-finish from allocated quantity, saved daily output and ramp-up settings; they do not treat the FOB date as the sewing end date.</p></div>
+      <span class="ppc-badge" data-ppc-timeline-period></span>
+    </div>
+    <div class="ppc-gantt-wrap" data-ppc-gantt></div>
+  </section>
+
+  <section class="ppc-panel ppc-chart-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Monthly production capacity &amp; load</h2><p>Output and SAM utilization are calculated only where live capacity and SAM inputs exist.</p></div>
+    </div>
+    <div class="ppc-chart"><canvas data-ppc-capacity-chart aria-label="Monthly capacity and production load"></canvas></div>
+  </section>
+
+  <section class="ppc-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Monthly capacity &amp; utilization table</h2><p>One row per live manufacturing unit and plan month.</p></div>
+      <button type="button" class="ppc-button ppc-button--quiet" data-ppc-export>
+        <i class="fas fa-file-excel"></i> Export to Excel
+      </button>
+    </div>
+    <div class="ppc-table-wrap">
+      <table class="ppc-table ppc-capacity-table">
+        <thead><tr>
+          <th>Month</th><th>Manufacturing unit</th><th>Production capacity</th><th>Production load</th>
+          <th>Production utilization %</th><th>Minutes consumed</th><th>Available minutes</th>
+          <th>Minutes utilization %</th><th>Unique styles</th>
+        </tr></thead>
+        <tbody data-ppc-capacity-body></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ppc-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Month-wise production, peak manpower &amp; labor cost</h2><p>Production is allocated across estimated sewing dates; manpower is the peak overlapping saved team count for the month. Cost totals require saved plan or designation wage data.</p></div>
+    </div>
+    <div class="ppc-table-wrap">
+      <table class="ppc-table ppc-monthly-production-table">
+        <thead><tr>
+          <th>Month</th><th>Factory</th><th>Styles in production</th><th>Planned output (pcs)</th>
+          <th>Grade A peak</th><th>Grade B peak</th><th>Grade C peak</th>
+          <th>Helpers peak</th><th>Checkers peak</th><th>Pressmen peak</th><th>Other staff peak</th>
+          <th>Total manpower peak</th><th>Production labor cost</th>
+        </tr></thead>
+        <tbody data-ppc-monthly-production-body></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ppc-panel">
+    <div class="ppc-panel-title">
+      <div><h2>Confirmed production allocations</h2><p>Order and factory allocations from live company data.</p></div>
+    </div>
+    <div class="ppc-table-wrap">
+      <table class="ppc-table">
+        <thead><tr><th>Style / buyer</th><th>Product</th><th>Factory / floor / line</th><th>Allocated qty</th><th>SAM</th><th>Target efficiency</th><th>Target output / day</th><th>Planned dates</th><th>Shipping qty</th></tr></thead>
+        <tbody data-ppc-allocation-body></tbody>
+      </table>
+    </div>
+  </section>
+</section>

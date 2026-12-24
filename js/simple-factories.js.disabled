@@ -1,0 +1,183 @@
+// Simple factory loader - works without database
+console.log('Loading simple factory manager...');
+
+// Sample data for testing
+const sampleFactories = [
+    {
+        id: '1',
+        name: 'Main Production Plant',
+        location: 'Mumbai, Maharashtra',
+        phone: '+91-22-23456789',
+        email: 'mumbai@company.com',
+        manager: { first_name: 'Rajesh', last_name: 'Kumar' },
+        is_active: true,
+        daily_capacity: 1000
+    },
+    {
+        id: '2',
+        name: 'Secondary Unit',
+        location: 'Pune, Maharashtra',
+        phone: '+91-20-34567890',
+        email: 'pune@company.com',
+        manager: { first_name: 'Priya', last_name: 'Sharma' },
+        is_active: true,
+        daily_capacity: 500
+    },
+    {
+        id: '3',
+        name: 'Warehouse Facility',
+        location: 'Chennai, Tamil Nadu',
+        phone: '+91-44-45678901',
+        email: 'chennai@company.com',
+        manager: { first_name: 'Arun', last_name: 'Patel' },
+        is_active: false,
+        daily_capacity: 200
+    }
+];
+
+class SimpleFactoryManager {
+    constructor() {
+        this.factories = sampleFactories;
+        this.init();
+    }
+
+    async init() {
+        console.log('Initializing Simple Factory Manager...');
+        await this.loadFactories();
+        this.setupEventListeners();
+    }
+
+    async loadFactories() {
+        try {
+            // Show loading state
+            const container = document.getElementById('factoriesContainer');
+            if (container) {
+                const loadingState = container.querySelector('.loading-state');
+                const emptyState = container.querySelector('.empty-state');
+                
+                if (loadingState) loadingState.style.display = 'block';
+                if (emptyState) emptyState.style.display = 'none';
+            }
+
+            // Simulate loading delay
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            console.log(`Loaded ${this.factories.length} factories`);
+            this.renderFactories();
+            
+        } catch (error) {
+            console.error('Error in loadFactories:', error);
+            this.factories = [];
+            this.renderFactories();
+        }
+    }
+
+    renderFactories() {
+        const container = document.getElementById('factoriesContainer');
+        if (!container) {
+            console.error('Factories container not found');
+            return;
+        }
+
+        // Hide loading state
+        const loadingState = container.querySelector('.loading-state');
+        if (loadingState) loadingState.style.display = 'none';
+
+        // Clear existing content
+        container.innerHTML = '';
+
+        if (this.factories.length === 0) {
+            // Show empty state
+            container.innerHTML = `
+                <div class="empty-state" style="display: block; grid-column: 1 / -1; text-align: center; padding: 40px 0px;">
+                    <i class="fas fa-warehouse" style="font-size: 2.5rem; color: #ccc; margin-bottom: 1rem;"></i>
+                    <h3 style="color: #666;">No Factories Found</h3>
+                    <p style="color: #999;">Start by adding your first factory</p>
+                    <button class="btn btn-primary mt-3" onclick="window.simpleFactoryManager.showAddFactoryModal()">
+                        <i class="fas fa-plus"></i> Add Your First Factory
+                    </button>
+                </div>
+            `;
+            return;
+        }
+        
+        // Add factory cards
+        this.factories.forEach(factory => {
+            const card = this.createFactoryCard(factory);
+            container.innerHTML += card;
+        });
+
+        // Add "Add New Factory" card
+        container.innerHTML += `
+            <div class="factory-card add-new" style="border: 2px dashed #ccc; background: #f9f9f9; display: flex; align-items: center; justify-content: center; min-height: 200px; cursor: pointer;" onclick="window.simpleFactoryManager.showAddFactoryModal()">
+                <div class="text-center">
+                    <i class="fas fa-plus-circle fa-2x text-muted mb-2"></i>
+                    <h5 class="text-muted">Add New Factory</h5>
+                </div>
+            </div>
+        `;
+    }
+
+    createFactoryCard(factory) {
+        const statusClass = factory.is_active ? 'status-active' : 'status-inactive';
+        const statusText = factory.is_active ? 'Active' : 'Inactive';
+        const managerName = factory.manager ? 
+            `${factory.manager.first_name || ''} ${factory.manager.last_name || ''}`.trim() : 
+            'No manager assigned';
+        
+        return `
+            <div class="factory-card" data-id="${factory.id}" style="background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <div class="factory-header d-flex justify-content-between align-items-start mb-3">
+                    <h3 style="margin: 0; color: #333;">${factory.name || 'Unnamed Factory'}</h3>
+                    <span class="status-badge ${statusClass}" style="padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; ${factory.is_active ? 'background-color: #d4edda; color: #155724;' : 'background-color: #f8d7da; color: #721c24;'}">${statusText}</span>
+                </div>
+                <div class="factory-details">
+                    <p style="margin: 5px 0; color: #666;"><i class="fas fa-map-marker-alt"></i> ${factory.location || 'Location not specified'}</p>
+                    <p style="margin: 5px 0; color: #666;"><i class="fas fa-phone"></i> ${factory.phone || 'N/A'}</p>
+                    <p style="margin: 5px 0; color: #666;"><i class="fas fa-envelope"></i> ${factory.email || 'No email'}</p>
+                    <p style="margin: 5px 0; color: #666;"><i class="fas fa-user-tie"></i> ${managerName}</p>
+                </div>
+                <div class="factory-actions mt-3 d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary" onclick="window.simpleFactoryManager.editFactory('${factory.id}')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="window.simpleFactoryManager.deleteFactory('${factory.id}')">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    setupEventListeners() {
+        console.log('Setting up event listeners...');
+    }
+
+    showAddFactoryModal() {
+        alert('Add Factory Modal - This would open a form to add a new factory');
+        console.log('Add factory clicked');
+    }
+
+    editFactory(factoryId) {
+        const factory = this.factories.find(f => f.id === factoryId);
+        if (factory) {
+            alert(`Edit Factory: ${factory.name}`);
+            console.log('Edit factory:', factory);
+        }
+    }
+
+    deleteFactory(factoryId) {
+        if (confirm('Are you sure you want to delete this factory?')) {
+            this.factories = this.factories.filter(f => f.id !== factoryId);
+            this.renderFactories();
+            console.log('Factory deleted:', factoryId);
+        }
+    }
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    window.simpleFactoryManager = new SimpleFactoryManager();
+});
+
+console.log('Simple factory manager script loaded');

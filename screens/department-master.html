@@ -1,0 +1,79 @@
+<section class="department-master">
+  <header class="department-master-header">
+    <div>
+      <button type="button" class="department-master-back" data-action="back">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Masters
+      </button>
+      <h1>Department Master</h1>
+      <p>Manage departments for your company. Departments are not linked to a factory or unit.</p>
+    </div>
+    <button type="button" class="department-master-primary" data-action="add">
+      <i class="fas fa-plus" aria-hidden="true"></i> Add Department
+    </button>
+  </header>
+
+  <div class="department-master-message" data-role="message" role="status" aria-live="polite" hidden></div>
+
+  <section class="department-master-card">
+    <div class="department-master-toolbar">
+      <label>
+        <span class="visually-hidden">Search departments</span>
+        <input type="search" data-filter="search" placeholder="Search name, code, or description">
+      </label>
+      <label>
+        <span class="visually-hidden">Filter by department status</span>
+        <select data-filter="status">
+          <option value="">All statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </label>
+    </div>
+    <div class="department-master-table-wrap">
+      <table class="department-master-table">
+        <thead>
+          <tr>
+            <th>Department</th>
+            <th>Code</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody data-role="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="department-master-modal" data-role="modal" hidden>
+    <form class="department-master-form" data-form="department">
+      <header>
+        <div>
+          <h2 data-role="form-title">Add Department</h2>
+          <p>Saved under your signed-in company.</p>
+        </div>
+        <button type="button" class="department-master-icon-button" data-action="close" aria-label="Close">&times;</button>
+      </header>
+      <label>Department Name
+        <input name="name" type="text" maxlength="100" required autocomplete="off">
+      </label>
+      <label>Department Code
+        <input name="code" type="text" maxlength="10" required autocomplete="off">
+      </label>
+      <label>Description
+        <textarea name="description" rows="3" maxlength="500"></textarea>
+      </label>
+      <label>Status
+        <select name="is_active" required>
+          <option value="true">Active</option>
+          <option value="false">Inactive</option>
+        </select>
+      </label>
+      <footer>
+        <button type="button" class="department-master-secondary" data-action="close">Cancel</button>
+        <button type="submit" class="department-master-primary" data-role="save">Save Department</button>
+      </footer>
+    </form>
+  </div>
+</section>

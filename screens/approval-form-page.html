@@ -1,0 +1,154 @@
+<div class="content-section" id="approval-form-page" style="display: none;">
+      <div class="page-header">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div>
+            <h1 id="approvalFormTitle" style="margin: 0; font-size: 28px; font-weight: 700; color: #1e293b;">Create Approval</h1>
+            <div class="breadcrumb" id="approvalFormBreadcrumb" style="margin-top: 8px;">Home / Masters / Approvals / Create Approval</div>
+          </div>
+          <button onclick="closeApprovalForm()" class="btn btn-secondary" style="display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-arrow-left"></i>
+            Back to Approvals
+          </button>
+        </div>
+      </div>
+
+      <div class="form-container" id="approval-form-container">
+        
+
+        <form id="approvalForm" onsubmit="saveApproval(event)">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Name <span style="color: #ef4444;">*</span>
+              </label>
+              <input type="text" id="approvalName" name="approvalName" required style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; transition: border-color 0.2s;" placeholder="Enter approval name" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Category <span style="color: #ef4444;">*</span>
+              </label>
+              <select id="approvalCategory" name="approvalCategory" required style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; background: white; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                <option value="">Select category</option>
+                <option value="Design">Design</option>
+                <option value="Quality Control">Quality Control</option>
+                <option value="Lab Dips">Lab Dips</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Authority Type <span style="color: #ef4444;">*</span>
+              </label>
+              <select id="approvalAuthority" name="approvalAuthority" required style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; background: white; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                <option value="">Select authority type</option>
+                <option value="Buyer">Buyer</option>
+                <option value="Internal">Internal</option>
+                <option value="Agency">Agency</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Customer (Optional)
+              </label>
+              <select id="approvalCustomer" name="approvalCustomer" style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; background: white; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                <option value="">All Customers</option>
+                <option value="B001">B001</option>
+                <option value="B005">B005</option>
+                <option value="B010">B010</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Samples Required <span style="color: #ef4444;">*</span>
+              </label>
+              <input type="number" id="approvalSamples" name="approvalSamples" required min="1" value="1" style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Due Date Calculation <span style="color: #ef4444;">*</span>
+              </label>
+              <select id="approvalDueDateCalc" name="approvalDueDateCalc" required style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; background: white; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+                <option value="">Days from Order Confirmation</option>
+                <option value="Days from Order Confirmation">Days from Order Confirmation</option>
+                <option value="Days from Sample Submission">Days from Sample Submission</option>
+                <option value="Days from Production Start">Days from Production Start</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Days After Confirmation <span style="color: #ef4444;">*</span>
+              </label>
+              <input type="number" id="approvalDaysAfter" name="approvalDaysAfter" required min="0" value="30" style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Order
+              </label>
+              <input type="number" id="approvalOrder" name="approvalOrder" min="0" placeholder="Display order" style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+            </div>
+          </div>
+            <!-- Toggle Fields -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Compulsory
+              </label>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; background: white;">
+                <input type="checkbox" id="approvalCompulsory" name="approvalCompulsory" style="width: 18px; height: 18px; accent-color: #3b82f6;">
+                <span style="font-size: 14px; color: #6b7280;">Enable compulsory approval</span>
+              </div>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Critical Before PPM
+              </label>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; background: white;">
+                <input type="checkbox" id="approvalCriticalPPM" name="approvalCriticalPPM" style="width: 18px; height: 18px; accent-color: #3b82f6;">
+                <span style="font-size: 14px; color: #6b7280;">Mark as critical before PPM</span>
+              </div>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Samples Reusable
+              </label>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; background: white;">
+                <input type="checkbox" id="approvalSamplesReusable" name="approvalSamplesReusable" style="width: 18px; height: 18px; accent-color: #3b82f6;">
+                <span style="font-size: 14px; color: #6b7280;">Allow sample reuse</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Textarea Fields -->
+          <div style="display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 20px;">
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Approval Process
+              </label>
+              <textarea id="approvalProcess" name="approvalProcess" rows="4" placeholder="Describe the approval process" style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; transition: border-color 0.2s; resize: vertical; min-height: 120px;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'"></textarea>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                Comments
+              </label>
+              <textarea id="approvalComments" name="approvalComments" rows="4" placeholder="Additional comments" style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; transition: border-color 0.2s; resize: vertical; min-height: 120px;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'"></textarea>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #374151;">
+                SOP File URL
+              </label>
+              <input type="url" id="approvalSOPFile" name="approvalSOPFile" placeholder="https://example.com/sop.pdf" style="width: 100%; padding: 16px 20px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 16px; transition: border-color 0.2s;" onfocus="this.style.borderColor='#3b82f6'" onblur="this.style.borderColor='#e5e7eb'">
+            </div>
+          </div>
+
+          <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 12px; padding-top: 24px; border-top: 1px solid #e5e7eb; margin-top: 32px;">
+            <button type="button" onclick="closeApprovalForm()" style="padding: 12px 20px; background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;" onmouseover="this.style.background='#f1f5f9'" onmouseout="this.style.background='#f8fafc'">
+              <i class="fas fa-times"></i>
+              CANCEL
+            </button>
+            <button type="submit" style="padding: 12px 20px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; gap: 8px;" onmouseover="this.style.background='#2563eb'" onmouseout="this.style.background='#3b82f6'">
+              <i class="fas fa-lock"></i>
+              CREATE APPROVAL
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>

@@ -1,0 +1,189 @@
+<section class="content-section milestones-manager" id="milestones-page" style="display: none;">
+  <header class="milestones-manager-header">
+    <div>
+      <div class="milestones-manager-breadcrumb">Masters <span>/</span> Milestones</div>
+      <h1>Buyer Lead Time Cards</h1>
+      <p>Set independent lead times and milestone activity for each buyer, department, and garment type.</p>
+    </div>
+    <button type="button" class="milestones-button milestones-button-primary" data-action="create-card">
+      <i class="fas fa-plus" aria-hidden="true"></i>
+      Create Buyer Lead Time Card
+    </button>
+  </header>
+
+  <div class="milestones-message" data-role="message" role="status" aria-live="polite" hidden></div>
+
+  <nav class="milestones-view-tabs" role="tablist" aria-label="Milestone setup views">
+    <button type="button" role="tab" data-view-tab="buyer-cards" aria-selected="true">Buyer Lead Time Cards</button>
+    <button type="button" role="tab" data-view-tab="master" aria-selected="false">Milestones List <span>Master</span></button>
+  </nav>
+
+  <section class="milestones-view" data-view-panel="buyer-cards">
+    <section class="milestones-summary" aria-label="Buyer lead time summary">
+      <article class="milestones-summary-card">
+        <div><span>Active Buyer Cards</span><strong data-kpi="active-cards">0</strong><small>Independent buyer configurations</small></div>
+        <i class="fas fa-id-card-clip" aria-hidden="true"></i>
+      </article>
+      <article class="milestones-summary-card">
+        <div><span>Average Lead Time</span><strong data-kpi="average-days">—</strong><small>Order confirmation to FOB</small></div>
+        <i class="fas fa-clock" aria-hidden="true"></i>
+      </article>
+      <article class="milestones-summary-card">
+        <div><span>Configured Milestone Rules</span><strong data-kpi="card-rules">0</strong><small>Rules saved on buyer cards</small></div>
+        <i class="fas fa-list-check" aria-hidden="true"></i>
+      </article>
+    </section>
+
+    <section class="milestones-filter-panel" aria-label="Search buyer lead time cards">
+      <label class="milestones-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <span class="visually-hidden">Search buyer cards</span>
+        <input type="search" data-card-filter="search" placeholder="Search buyers, departments, or garment types">
+      </label>
+      <label>
+        <span class="visually-hidden">Filter by buyer</span>
+        <select data-card-filter="buyer"><option value="">All Buyers</option></select>
+      </label>
+    </section>
+
+    <div class="buyer-lead-time-workspace">
+      <section class="buyer-lead-time-card-list" aria-label="Buyer lead time cards">
+        <div class="buyer-lead-time-list-heading">Buyer Lead Time Cards <span data-role="buyer-card-count">0</span></div>
+        <div data-role="buyer-card-list"></div>
+      </section>
+      <section class="buyer-lead-time-detail" data-role="buyer-detail" aria-live="polite"></section>
+    </div>
+  </section>
+
+  <section class="milestones-view" data-view-panel="master" hidden>
+    <section class="milestones-summary" aria-label="Milestone master summary">
+      <article class="milestones-summary-card">
+        <div><span>Total Milestones</span><strong data-kpi="total">0</strong><small>Shared milestone definitions</small></div>
+        <i class="fas fa-list-check" aria-hidden="true"></i>
+      </article>
+      <article class="milestones-summary-card">
+        <div><span>Required Milestones</span><strong data-kpi="required">0</strong><small>Default for buyer cards</small></div>
+        <i class="fas fa-circle-check" aria-hidden="true"></i>
+      </article>
+      <article class="milestones-summary-card">
+        <div><span>System Milestones</span><strong data-kpi="system">0</strong><small>Protected definitions</small></div>
+        <i class="fas fa-lock" aria-hidden="true"></i>
+      </article>
+    </section>
+
+    <section class="milestones-filter-panel" aria-label="Search and filter milestone definitions">
+      <label class="milestones-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <span class="visually-hidden">Search milestones</span>
+        <input type="search" data-filter="search" placeholder="Search milestones by name or description">
+      </label>
+      <label>
+        <span class="visually-hidden">Filter by category</span>
+        <select data-filter="category">
+          <option value="">All Categories</option>
+          <option value="PPM Readiness">PPM Readiness</option>
+          <option value="Shipment Readiness">Shipment Readiness</option>
+        </select>
+      </label>
+      <label>
+        <span class="visually-hidden">Filter by department</span>
+        <select data-filter="department"><option value="">All Departments</option></select>
+      </label>
+      <button type="button" class="milestones-button milestones-button-primary" data-action="add-milestone">
+        <i class="fas fa-plus" aria-hidden="true"></i> Add Milestone
+      </button>
+    </section>
+
+    <section class="milestones-list-panel" aria-label="Milestones master list">
+      <header class="milestones-list-heading">
+        <div><h2>Milestones List</h2><p data-role="list-count">0 milestones found</p></div>
+        <span class="milestones-list-total" data-role="list-total">0</span>
+      </header>
+      <div class="milestones-table-wrap">
+        <table class="milestones-table">
+          <thead><tr><th>Order</th><th>Milestone Name</th><th>Category</th><th>Department</th><th>Required</th><th>Default Date Calculation</th><th>Actions</th></tr></thead>
+          <tbody data-role="milestone-rows"></tbody>
+        </table>
+        <div class="milestones-empty" data-role="empty" hidden>No milestones match your search or filters.</div>
+      </div>
+    </section>
+  </section>
+
+  <div class="milestones-modal" data-modal="card" hidden>
+    <form class="milestones-modal-card milestones-card-form" data-form="card">
+      <header class="milestones-modal-heading">
+        <div><h2 data-role="card-modal-title">Create Buyer Lead Time Card</h2><p>Lead times and milestone rules are saved independently for this buyer selection.</p></div>
+        <button type="button" class="milestones-icon-button" data-action="close-modal" aria-label="Close">&times;</button>
+      </header>
+      <div class="milestones-form-layout milestones-card-fields">
+        <label>Buyer<select name="customer_id" required><option value="">Select buyer</option></select></label>
+        <label>Buyer Department<select name="department_id"><option value="">All Departments</option></select></label>
+        <label class="milestones-form-wide">Product / Garment Category<select name="style_type_id" required><option value="">Select garment type</option></select></label>
+        <label>Pre-Production (Order to PCD)<input name="pre_prod_days" type="number" min="1" max="365" required></label>
+        <label>Production<input name="production_days" type="number" min="1" max="365" required></label>
+        <label>Finishing &amp; Dispatch<input name="finishing_dispatch_days" type="number" min="1" max="365" required></label>
+        <label>Status<select name="status"><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+      </div>
+      <footer class="milestones-modal-actions">
+        <button type="button" class="milestones-button milestones-button-secondary" data-action="close-modal">Cancel</button>
+        <button type="submit" class="milestones-button milestones-button-primary" data-role="card-save-button">Save Buyer Card</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="milestones-modal" data-modal="card-rule" hidden>
+    <form class="milestones-modal-card milestones-rule-form" data-form="card-rule">
+      <header class="milestones-modal-heading">
+        <div><h2>Configure Buyer Milestone</h2><p data-role="rule-buyer-context"></p></div>
+        <button type="button" class="milestones-icon-button" data-action="close-modal" aria-label="Close">&times;</button>
+      </header>
+      <label>Milestone<select name="milestone_definition_id" required><option value="">Select milestone</option></select></label>
+      <div class="milestones-form-layout milestones-rule-fields">
+        <label>Days Offset<input name="offset_days" type="number" min="0" max="120" required></label>
+        <label>Timing<select name="direction"><option value="before">Before</option><option value="after">After</option></select></label>
+        <label>Reference Date<select name="reference_date"><option value="PCD Date">PCD Date</option><option value="FOB Date">FOB Date</option></select></label>
+      </div>
+      <label class="milestones-checkbox"><input name="is_required" type="checkbox"><span><strong>Required for this buyer</strong><small>This setting applies only to the selected buyer card.</small></span></label>
+      <footer class="milestones-modal-actions">
+        <button type="button" class="milestones-button milestones-button-secondary" data-action="close-modal">Cancel</button>
+        <button type="submit" class="milestones-button milestones-button-primary">Apply to Buyer Card</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="milestones-modal" data-modal="milestone" hidden>
+    <form class="milestones-modal-card milestones-definition-form" data-form="milestone">
+      <header class="milestones-modal-heading">
+        <h2 data-role="modal-title">Create New Milestone</h2>
+        <button type="button" class="milestones-icon-button" data-action="close-modal" aria-label="Close">&times;</button>
+      </header>
+      <div class="milestones-form-layout">
+        <section class="milestones-form-section">
+          <h3>Basic Information</h3>
+          <label>Milestone Name<input name="name" type="text" maxlength="160" required></label>
+          <label>Category<select name="category" required><option value="">Select category</option><option value="PPM Readiness">PPM Readiness</option><option value="Shipment Readiness">Shipment Readiness</option></select></label>
+          <label>Linked Style Date<select name="linked_style_date"><option value="None">None</option><option value="Est. PCD Date">Est. PCD Date</option><option value="Ex-Factory Date">Ex-Factory Date</option><option value="FOB Date">FOB Date</option></select><small>Links this milestone's target date to a style date field. When linked, changes to either will stay in sync.</small></label>
+          <label>Display Order<input name="display_order" type="number" min="0" step="1" required></label>
+          <label>Responsible Department (Optional)<select name="responsible_department_id"><option value="">No department assigned</option></select></label>
+          <label>Description (Optional)<textarea name="description" rows="3" maxlength="1000" placeholder="Enter milestone description"></textarea></label>
+        </section>
+        <section class="milestones-form-section">
+          <h3>Settings</h3>
+          <label class="milestones-checkbox"><input name="required_by_default" type="checkbox"><span><strong>Required Milestone</strong><small>This is the default for buyer cards; each card can customize it.</small></span></label>
+          <label class="milestones-checkbox"><input name="assigned_person_only" type="checkbox"><span><strong>Assigned Person Only</strong><small>Only the assigned person can change the status. If no one is assigned, anyone can.</small></span></label>
+          <div class="milestones-date-settings">
+            <h3>Date Calculation Settings <span>(Optional)</span></h3>
+            <label>Reference Date<select name="date_calculation_reference"><option value="">Not configured (use default)</option><option value="Order Confirmation Date">Order Confirmation Date</option><option value="PCD Date">PCD Date</option><option value="FOB Date">FOB Date</option></select><small>Buyer cards can set their own reference date.</small></label>
+            <label>Days Offset<input name="default_offset_days" type="number" min="0" max="365" step="1" required><small>Default number of days before or after the reference date (0-365)</small></label>
+            <fieldset><legend>Offset Direction</legend><label class="milestones-radio"><input type="radio" name="default_direction" value="before" required><span>Days Before</span></label><label class="milestones-radio"><input type="radio" name="default_direction" value="after" required><span>Days After</span></label></fieldset>
+            <div class="milestones-preview"><strong>Preview</strong><span data-role="preview">Select a reference date and offset to preview the target-date rule.</span></div>
+          </div>
+        </section>
+      </div>
+      <footer class="milestones-modal-actions">
+        <button type="button" class="milestones-button milestones-button-secondary" data-action="close-modal">Cancel</button>
+        <button type="submit" class="milestones-button milestones-button-primary" data-role="save-button">Create Milestone</button>
+      </footer>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garment Target Offer &amp; Capacity Planner — Garment ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+          line: '#E5E7EB',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .capacity-card { transition: box-shadow .15s ease, border-color .15s ease; }
+    .capacity-card.drag-over { border-color: #6366f1 !important; box-shadow: 0 0 0 2px rgba(99,102,241,.25); }
+    .club-dropzone.drag-over { border-color: #6366f1 !important; background: #eef2ff !important; }
+    .planner-cards-zone.drag-over { border-color: #6366f1 !important; }
+    #chartTooltip { pointer-events: none; }
+    .bar-seg { transition: height .25s ease; }
+    select, input[type="number"], input[type="text"] { font-variant-numeric: tabular-nums; }
+    .cp-primary { background: #111827 !important; color: #fff !important; }
+    .cp-primary:hover { background: #1f2937 !important; }
+    .cp-surface { background: #fff; border-color: #e5e7eb; }
+    .cp-appbar { position: sticky; top: 0; z-index: 30; background: #fff; }
+    .cp-header-actions { display: flex; flex-shrink: 0; align-items: center; gap: .5rem; }
+    .cp-header-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+    .cp-buyer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .75rem; align-items: start; }
+    .cp-annual-scroll { overflow-x: auto; }
+    .cp-annual-table { min-width: 1080px; border-collapse: separate; border-spacing: 0; }
+    .cp-annual-table th, .cp-annual-table td { border-bottom: 1px solid #e5e7eb; border-right: 1px solid #f1f5f9; }
+    .cp-annual-sticky { position: sticky; left: 0; z-index: 2; background: #fff; }
+    .cp-annual-head .cp-annual-sticky { z-index: 3; background: #f9fafb; }
+    .cp-annual-cell { min-width: 88px; }
+    .cp-annual-bar { display: flex; height: 7px; overflow: hidden; border-radius: 9999px; background: #f1f5f9; }
+    .cp-annual-bar span { min-width: 0; }
+    .cp-annual-bar .is-active { min-width: 2px; }
+    .cp-annual-bar .is-booked { background: #111827; }
+    .cp-annual-bar .is-inquiry { background: #64748b; }
+    .cp-annual-bar .is-open { border: 1px dashed #64748b; background: #e2e8f0; }
+    .schedule-bar { transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease; }
+    .schedule-bar:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(17,24,39,.14); z-index: 25; }
+    .market-tooltip { width: min(340px, calc(100vw - 24px)); }
+    @media (max-width: 640px) {
+      .cp-appbar-inner { height: auto; min-height: 3rem; flex-wrap: wrap; padding-top: .5rem; padding-bottom: .5rem; }
+      .cp-header-actions { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) { .cp-header-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .cp-header-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- ===================== TOP HEADER ===================== -->
+    <header class="cp-appbar border-b border-line">
+      <div class="cp-appbar-inner mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
+        <div class="flex min-w-0 items-center gap-2 text-xs text-slate-500">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-slate-900 text-[10px] font-bold text-white">MP</span>
+          <span class="truncate"><strong class="text-slate-900">Market Plan</strong><span class="mx-1.5">/</span>Capacity &amp; Merchandising</span>
+        </div>
+        <div class="cp-header-actions">
+          <button type="button" id="headerExportPdfBtn" class="rounded border border-line bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">Export PDF</button>
+          <button type="button" id="headerExportExcelBtn" class="rounded border border-line bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">Export Excel</button>
+          <button type="button" id="openCapacityInfo" class="rounded border border-line bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">Capacity Info</button>
+          <button type="button" id="openOfferForm" class="cp-primary rounded px-3 py-1.5 text-xs font-semibold">+ Capacity Offer</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== CAPACITY OFFER FORM DRAWER ===================== -->
+    <div id="offerDrawer" class="fixed inset-0 z-40 hidden">
+      <div id="offerBackdrop" class="absolute inset-0 bg-slate-900/40"></div>
+      <aside id="offerPanel" class="absolute right-0 top-0 h-full w-[min(896px,96vw)] max-w-4xl bg-white border-l border-line shadow-2xl flex flex-col translate-x-full transition-transform duration-200">
+        <div class="flex items-center gap-3 px-6 py-5 border-b border-line">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Capacity Offer Form</h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">Target Offer Qty — month, quarter, or FY. Booked &amp; Inquiry auto-pull from Style Orders.</p>
+          </div>
+          <button type="button" id="closeOfferForm" class="ml-auto w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer text-lg leading-none">&times;</button>
+        </div>
+        <div class="flex-1 overflow-y-auto">
+          <div class="px-6 py-5 space-y-6">
+
+            <!-- Section 1: Offer Details -->
+            <div>
+              <div class="flex items-center gap-2 mb-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">1</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Offer Details</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="bulkYearSelect" class="block text-xs font-semibold text-slate-600 mb-1">Financial Year</label>
+                  <select id="bulkYearSelect" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                </div>
+                <div>
+                  <label for="unitSelect" class="block text-xs font-semibold text-slate-600 mb-1">Capacity Scope</label>
+                  <select id="unitSelect" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="__company_pool__">All Units Combined (Company Pool)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="bulkBuyerSelect" class="block text-xs font-semibold text-slate-600 mb-1">Buyer</label>
+                  <select id="bulkBuyerSelect" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="">Select buyer…</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="bulkPeriodType" class="block text-xs font-semibold text-slate-600 mb-1">Period</label>
+                  <select id="bulkPeriodType" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="month">Monthly</option>
+                    <option value="quarter">Quarter (Q1–Q4)</option>
+                    <option value="fy">Financial Year</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="bulkModeSelect" class="block text-xs font-semibold text-slate-600 mb-1">Entry Mode</label>
+                  <select id="bulkModeSelect" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="dept">Department-wise</option>
+                    <option value="buyer">Buyer-wise (whole buyer)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Period-specific controls -->
+              <div class="mt-4">
+                <div id="bulkMonthWrap">
+                  <label for="bulkMonthSelect" class="block text-xs font-semibold text-slate-600 mb-1">Month</label>
+                  <select id="bulkMonthSelect" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                </div>
+                <div id="bulkQuarterWrap" class="hidden items-end gap-4">
+                  <div class="flex-1">
+                    <label for="bulkQuarterSelect" class="block text-xs font-semibold text-slate-600 mb-1">Quarter</label>
+                    <select id="bulkQuarterSelect" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                      <option value="0">Q1 (Apr–Jun)</option>
+                      <option value="1">Q2 (Jul–Sep)</option>
+                      <option value="2">Q3 (Oct–Dec)</option>
+                      <option value="3">Q4 (Jan–Mar)</option>
+                    </select>
+                  </div>
+                  <div class="hidden flex-1">
+                    <label for="bulkQfySelect" class="block text-xs font-semibold text-slate-600 mb-1">FY Start Year</label>
+                    <select id="bulkQfySelect" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                  </div>
+                </div>
+                <div id="bulkFyWrap" class="hidden">
+                  <label for="bulkFySelect" class="block text-xs font-semibold text-slate-600 mb-1">Financial Year</label>
+                  <select id="bulkFySelect" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                </div>
+              </div>
+
+              <div id="bulkBuyerQtyWrap" class="hidden mt-4 p-4 bg-slate-50 border border-line rounded-lg">
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Offer Qty (pcs) — applies to all months in period</label>
+                <input id="bulkBuyerQty" type="number" min="0" step="1" placeholder="0" class="w-40 px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <div id="bulkBuyerMonthGrid" class="hidden gap-2 mt-2"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="capacityPlanningSam" class="block text-xs font-semibold text-slate-600 mb-1">Planning SAM</label>
+                <input id="capacityPlanningSam" type="number" min="0.01" step="0.01" placeholder="Auto from Style Orders" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <p class="text-[10px] text-slate-400 mt-1">Used for capacity checks; not saved to the target.</p>
+              </div>
+              <div class="flex items-center sm:pt-5">
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+                  <input id="allowCapacityOverride" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-500" />
+                  Allow Capacity Override
+                </label>
+              </div>
+              <div id="capacityOverrideReasonWrap" class="hidden col-span-full">
+                <label for="capacityOverrideReason" class="block text-xs font-semibold text-slate-600 mb-1">Override reason</label>
+                <select id="capacityOverrideReason" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500">
+                  <option value="">Select a reason</option>
+                  <option value="Management approved">Management approved</option>
+                  <option value="Buyer commitment">Buyer commitment</option>
+                  <option value="Capacity data correction">Capacity data correction</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="col-span-full rounded-lg border border-line bg-white px-4 py-4">
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+                  <h3 class="text-xs font-semibold text-slate-800">Live Monthly Capability</h3>
+                  <label class="inline-flex cursor-pointer items-center gap-2 text-[11px] font-medium text-slate-600">
+                    <input id="showUnitBreakup" type="checkbox" class="rounded border-slate-300 text-slate-900 focus:ring-0" />
+                    View Unit-wise Breakup
+                  </label>
+                </div>
+                <div id="offerCapacityPreview" class="text-xs text-slate-600" aria-live="polite">
+                  Select a buyer and enter Planning SAM to calculate monthly capability.
+                </div>
+                <div id="offerUnitBreakup" class="mt-3 hidden border-t border-line pt-3">
+                  <div id="offerUnitBreakupContent" class="space-y-2"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Quantity Entry -->
+            <div>
+              <div class="flex items-center gap-2 mb-2.5">
+                <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">2</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Quantity Entry</span>
+                <span class="text-[11px] text-slate-400 font-medium ml-auto">blank fields are skipped</span>
+              </div>
+              <div id="bulkDeptGridWrap">
+                <div id="bulkDeptGrid" class="grid grid-cols-1 gap-2">
+                  <p class="text-sm text-slate-400 border border-dashed border-line rounded-lg px-3 py-4 text-center">Select a buyer in step 1 to load departments.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-line bg-white px-6 py-5 flex items-center gap-4 shrink-0">
+          <button type="button" id="bulkSaveBtn" class="cp-primary px-6 py-2.5 text-sm font-bold rounded-lg transition cursor-pointer">Save All Targets</button>
+          <span id="bulkStatus" class="text-xs text-slate-500"></span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===================== CAPACITY BRIEFING ===================== -->
+    <div id="capacityInfoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4" role="dialog" aria-modal="true" aria-labelledby="capacityInfoTitle">
+      <section class="w-full max-w-2xl rounded-xl border border-line bg-white shadow-2xl">
+        <div class="flex items-start gap-3 border-b border-line px-5 py-4">
+          <div>
+            <h2 id="capacityInfoTitle" class="text-sm font-bold text-slate-900">Capacity Briefing</h2>
+            <p class="mt-1 text-xs text-slate-500">Season filters this briefing only; saved targets remain monthly.</p>
+          </div>
+          <button type="button" id="closeCapacityInfo" class="ml-auto w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 text-lg leading-none" aria-label="Close capacity briefing">&times;</button>
+        </div>
+        <div class="grid grid-cols-1 gap-3 px-5 py-4 sm:grid-cols-3">
+          <label class="text-xs font-semibold text-slate-600">Month
+            <select id="capacityBriefingMonth" class="mt-1 w-full rounded-lg border border-line bg-white px-2.5 py-2 text-xs text-slate-700"></select>
+          </label>
+          <label class="text-xs font-semibold text-slate-600">Season
+            <select id="capacityBriefingSeason" class="mt-1 w-full rounded-lg border border-line bg-white px-2.5 py-2 text-xs text-slate-700">
+              <option value="">All seasons</option>
+            </select>
+          </label>
+          <label class="text-xs font-semibold text-slate-600">Buyer
+            <select id="capacityBriefingBuyer" class="mt-1 w-full rounded-lg border border-line bg-white px-2.5 py-2 text-xs text-slate-700">
+              <option value="">All buyers</option>
+            </select>
+          </label>
+        </div>
+        <div id="capacityBriefingContent" class="px-5 pb-5" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- ===================== PLANNER VIEW ===================== -->
+    <main id="plannerView" class="flex-1">
+      <div class="mx-auto w-full max-w-none space-y-4 px-4 py-5 sm:px-6">
+
+        <section class="flex flex-wrap items-center justify-between gap-3" aria-labelledby="annualPlannerTitle">
+          <div>
+            <h1 id="annualPlannerTitle" class="text-lg font-semibold tracking-tight text-slate-900">Garment Target Offer &amp; Capacity Planner</h1>
+            <p class="mt-0.5 text-xs text-slate-500">Annual target offers, confirmed bookings, buyer inquiries, and open capacity by unit</p>
+          </div>
+          <div class="inline-flex items-center gap-0.5 rounded border border-line bg-white p-0.5" role="tablist" aria-label="Market Plan view">
+            <button type="button" id="tabPlanner" role="tab" aria-selected="true" class="rounded bg-slate-900 px-3 py-1.5 text-xs font-medium text-white">Annual Schedule Bar</button>
+            <button type="button" id="tabReport" role="tab" aria-selected="false" class="rounded px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Consolidated Matrix View</button>
+          </div>
+        </section>
+
+        <section class="rounded-lg border border-line bg-white p-3" aria-label="Market Plan filters">
+          <div class="cp-header-grid">
+            <label class="text-[11px] font-medium text-slate-500">
+              <span class="mb-1 block">Financial Year</span>
+              <select id="fyFilter" class="h-8 w-full rounded border border-line bg-white px-2.5 text-xs text-slate-900 focus:border-slate-900 focus:outline-none">
+                <option value="">All Years</option>
+              </select>
+            </label>
+            <div class="text-[11px] font-medium text-slate-500">
+              <span class="mb-1 block">Teams / Merchants</span>
+              <details class="relative">
+                <summary class="flex h-8 cursor-pointer list-none items-center justify-between rounded border border-line bg-white px-2.5 text-xs text-slate-900">
+                  <span id="teamMultiSummary">All Teams</span><span aria-hidden="true">▾</span>
+                </summary>
+                <div id="teamMultiOptions" class="absolute left-0 top-full z-30 mt-1 max-h-60 w-64 overflow-auto rounded-lg border border-line bg-white p-2 shadow-lg"></div>
+              </details>
+            </div>
+            <div class="text-[11px] font-medium text-slate-500">
+              <span class="mb-1 block">Buyers</span>
+              <details class="relative">
+                <summary class="flex h-8 cursor-pointer list-none items-center justify-between rounded border border-line bg-white px-2.5 text-xs text-slate-900">
+                  <span id="buyerMultiSummary">All Buyers</span><span aria-hidden="true">▾</span>
+                </summary>
+                <div id="buyerMultiOptions" class="absolute left-0 top-full z-30 mt-1 max-h-60 w-64 overflow-auto rounded-lg border border-line bg-white p-2 shadow-lg"></div>
+              </details>
+            </div>
+            <div class="text-[11px] font-medium text-slate-500">
+              <span class="mb-1 block">Manufacturing Units</span>
+              <details class="relative">
+                <summary class="flex h-8 cursor-pointer list-none items-center justify-between rounded border border-line bg-white px-2.5 text-xs text-slate-900">
+                  <span id="unitMultiSummary">All Units</span><span aria-hidden="true">▾</span>
+                </summary>
+                <div id="unitMultiOptions" class="absolute left-0 top-full z-30 mt-1 max-h-60 w-64 overflow-auto rounded-lg border border-line bg-white p-2 shadow-lg"></div>
+              </details>
+            </div>
+            <label class="text-[11px] font-medium text-slate-500">
+              <span class="mb-1 block">Schedule Group</span>
+              <select id="groupBySelect" class="h-8 w-full rounded border border-line bg-white px-2.5 text-xs text-slate-900 focus:border-slate-900 focus:outline-none">
+                <option value="buyer">Buyer-wise</option>
+                <option value="dept">Department-wise</option>
+                <option value="team">Team-wise</option>
+                <option value="unit">Unit-wise</option>
+                <option value="club">Management Club</option>
+              </select>
+            </label>
+          </div>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <span id="multiFilterSelectionSummary" class="text-[10px] text-slate-500">All Teams · All Buyers · All Units</span>
+            <button type="button" id="clearMultiFilters" class="rounded border border-line bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-700 hover:bg-slate-50">Clear Multi</button>
+          </div>
+          <div class="hidden">
+            <select id="headerUnitSelect"><option value="">All Units</option></select>
+            <select id="merchantSelect"><option value="">All Merchants</option></select>
+            <select id="headerMonthFilter"><option value="">All Months</option></select>
+            <input id="myBookingsOnly" type="checkbox" />
+          </div>
+        </section>
+
+        <div id="unitContextNotice" class="hidden rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-800" role="status" aria-live="polite"></div>
+
+        <section class="w-full max-w-none rounded-lg border border-line bg-white p-3.5" aria-labelledby="buyerCardsHeading">
+          <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="buyerCardsHeading" class="text-sm font-semibold text-slate-900">Lining Curve &amp; Proportional Breakdown</h2>
+              <p class="mt-0.5 text-[11px] text-slate-500">Compare offers, bookings, inquiries, and open quantities across units or departments.</p>
+            </div>
+            <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+              <div class="inline-flex items-center rounded-lg border border-line bg-slate-50 p-0.5" role="group" aria-label="Lining Curve grouping">
+                <button type="button" id="liningUnitView" aria-pressed="true" class="rounded-md bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-900 shadow-sm">Unit-wise</button>
+                <button type="button" id="liningDepartmentView" aria-pressed="false" class="rounded-md px-3 py-1.5 text-[11px] font-semibold text-slate-500 hover:text-slate-800">Department-wise</button>
+              </div>
+              <label class="w-full sm:w-56">
+                <span class="sr-only">Search units or departments</span>
+                <input id="cardSearch" type="search" placeholder="Search units or departments…" class="h-8 w-full rounded border border-line bg-white px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none" />
+              </label>
+            </div>
+          </div>
+          <div id="plannerCardsZone" class="w-full max-w-none space-y-4">
+            <div id="liningSummary" class="grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+            <div id="liningCurveChart" class="w-full max-w-none overflow-x-auto rounded-lg border border-line bg-white p-2" aria-live="polite"></div>
+            <div id="liningRows" class="overflow-x-auto rounded-lg border border-line bg-white"></div>
+          </div>
+        </section>
+
+        <section id="scheduleViewSection" class="overflow-hidden rounded-lg border border-line bg-white" aria-labelledby="annualScheduleHeading">
+          <div class="space-y-3 border-b border-line p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 id="annualScheduleHeading" class="text-sm font-semibold text-slate-900">Annual Monthly Schedule Bar</h2>
+                  <span id="unitBadge" class="rounded border border-line bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">—</span>
+                </div>
+                <p id="annualScheduleRange" class="mt-0.5 text-[11px] text-slate-500">Select a unit to view the annual schedule</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="flex items-center gap-1.5 text-[11px] text-slate-500">
+                  <span title="Choose any available month and year">From</span>
+                  <select id="annualFromMonth" class="h-8 rounded border border-line bg-white px-2 text-xs text-slate-900" aria-label="Schedule start month"></select>
+                </label>
+                <label class="flex items-center gap-1.5 text-[11px] text-slate-500">
+                  <span title="Choose any available month and year">To</span>
+                  <select id="annualToMonth" class="h-8 rounded border border-line bg-white px-2 text-xs text-slate-900" aria-label="Schedule end month"></select>
+                </label>
+                <button type="button" id="applyAnnualRange" class="cp-primary h-8 rounded px-3 text-xs font-semibold">Apply</button>
+                <button type="button" id="resetAnnualRange" class="h-8 rounded border border-line bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Reset</button>
+                <input id="annualSearch" type="search" placeholder="Search buyer or department…" class="h-8 w-48 rounded border border-line bg-white px-2.5 text-xs text-slate-900 placeholder:text-slate-400" aria-label="Search annual schedule" />
+                <select id="annualStatusFilter" class="h-8 rounded border border-line bg-white px-2.5 text-xs text-slate-900" aria-label="Filter schedule by status">
+                  <option value="all">All Statuses</option>
+                  <option value="booked">Confirmed Booked</option>
+                  <option value="inquiry">Buyer Inquiry</option>
+                  <option value="open">Open Target Capacity</option>
+                </select>
+                <span id="annualRowCount" class="text-[11px] text-slate-500">0 rows</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+              <div class="flex flex-wrap items-center gap-4">
+                <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-3 rounded-sm bg-gray-900"></i>Confirmed Booked</span>
+                <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-3 rounded-sm bg-slate-500"></i>Buyer Inquiry</span>
+                <span class="inline-flex items-center gap-1.5"><i class="h-2.5 w-3 rounded-sm border border-dashed border-slate-500 bg-slate-200"></i>Open Target Capacity</span>
+                <label class="inline-flex cursor-pointer select-none items-center gap-1.5">
+                  <input id="showMonthlyPaceToggle" type="checkbox" checked class="rounded border-slate-300 text-slate-900 focus:ring-0" />
+                  <span>Show Monthly Qty Pace</span>
+                </label>
+              </div>
+              <span>Annual quantities shown by month · tabular pcs</span>
+            </div>
+          </div>
+          <div class="cp-annual-scroll">
+            <table class="cp-annual-table w-full text-left text-xs">
+              <thead id="annualScheduleHead"></thead>
+              <tbody id="annualScheduleBody"><tr><td class="p-6 text-center text-xs text-slate-500">Loading capacity schedule…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="matrixViewSection" class="hidden rounded-lg border border-line bg-white p-4" aria-label="Consolidated team month matrix">
+          <div class="tm-root"></div>
+        </section>
+
+        <section class="hidden rounded-xl border border-line bg-white px-4 py-3" aria-labelledby="buyerTrendTitle">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="min-w-[220px]">
+              <h2 id="buyerTrendTitle" class="text-sm font-bold text-slate-900">Buyer demand trend</h2>
+              <p id="buyerTrendRange" class="mt-0.5 text-[11px] text-slate-500">Comparing recent Style Order demand</p>
+            </div>
+            <div class="flex items-center rounded-lg border border-line bg-slate-50 p-0.5" role="group" aria-label="Trend timeframe">
+              <button type="button" data-trend-months="3" class="px-3 py-1 text-[11px] font-semibold rounded-md">3M</button>
+              <button type="button" data-trend-months="6" class="px-3 py-1 text-[11px] font-semibold rounded-md">6M</button>
+              <button type="button" data-trend-months="8" class="px-3 py-1 text-[11px] font-semibold rounded-md">8M</button>
+            </div>
+            <div id="buyerTrendSummary" class="flex-1 text-xs text-slate-600" aria-live="polite"></div>
+            <button type="button" id="resplitGapButton" class="cp-primary px-3 py-1.5 text-xs font-semibold rounded-lg disabled:opacity-40 disabled:cursor-not-allowed" disabled>Re-Split Gap</button>
+          </div>
+          <div id="buyerTrendDetails" class="mt-2 text-[11px] text-slate-500"></div>
+          <div id="buyerTrendStatus" class="mt-1 text-[11px] text-slate-500" aria-live="polite"></div>
+        </section>
+
+        <div class="hidden" aria-hidden="true">
+          <button type="button" id="viewBuyerWise"></button>
+          <button type="button" id="viewDeptWise"></button>
+          <input id="clubNameInput" type="text" />
+          <button type="button" id="createClubBtn"></button>
+          <button type="button" id="clubViewTeam"></button>
+          <button type="button" id="clubViewMonth"></button>
+          <button type="button" id="clubViewQuarter"></button>
+          <div id="clubsZone"><p id="clubsEmpty"></p></div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ===================== COMPARISON REPORT VIEW ===================== -->
+    <main id="reportView" class="flex-1 hidden">
+      <div class="max-w-[1600px] mx-auto px-5 py-5 space-y-5">
+        <!-- Capacity coverage & exceptions -->
+        <div class="bg-white border border-line rounded-xl p-4">
+          <div id="coverageReport"><p class="text-xs text-slate-400 py-6 text-center">Loading coverage…</p></div>
+        </div>
+
+        <div class="bg-white border border-line rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-line flex flex-wrap items-center gap-3">
+            <h2 class="text-sm font-bold text-slate-900">Month-wise Comparison Report</h2>
+            <div class="ml-auto flex flex-wrap items-center gap-2">
+              <select id="repBuyerFilter" class="px-2.5 py-1.5 text-xs border border-line rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 min-w-[140px]">
+                <option value="">All Buyers</option>
+              </select>
+              <select id="repDeptFilter" class="px-2.5 py-1.5 text-xs border border-line rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 min-w-[140px]">
+                <option value="">All Departments</option>
+              </select>
+              <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+                <input type="checkbox" id="repYoy" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                Compare vs. Last Year (YoY)
+              </label>
+              <button type="button" id="exportExcelBtn" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer">Export Excel</button>
+              <button type="button" id="exportPdfBtn" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-red-600 text-white hover:bg-red-700 transition cursor-pointer">Export PDF</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead id="reportTableHead"></thead>
+              <tbody id="reportTableBody" class="divide-y divide-slate-100"></tbody>
+              <tfoot id="reportTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="barTooltip" class="market-tooltip pointer-events-none fixed z-50 hidden rounded-lg border border-slate-300 bg-white p-3 text-xs shadow-lg" role="tooltip" aria-hidden="true">
+      <div class="mb-2 flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+        <span id="ttBuyer" class="truncate pr-2 font-semibold text-slate-900"></span>
+        <span id="ttStatusPill" class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700"></span>
+      </div>
+      <div class="space-y-1 text-[11px]">
+        <div class="flex justify-between gap-3"><span class="text-slate-500">Month</span><span id="ttDates" class="font-medium text-slate-900"></span></div>
+        <div class="flex justify-between gap-3"><span class="text-slate-500">Merchant / Team</span><span id="ttMerchant" class="max-w-[200px] truncate text-right font-medium text-slate-900"></span></div>
+        <div class="flex justify-between gap-3"><span class="text-slate-500">Group</span><span id="ttNote" class="max-w-[200px] truncate text-right font-medium text-slate-800"></span></div>
+        <div class="border-t border-slate-100 pt-1">
+          <div class="grid grid-cols-4 gap-2">
+            <div><span class="block text-[9px] text-slate-500">Target</span><span id="ttTarget" class="font-semibold tabular-nums text-slate-900"></span></div>
+            <div><span class="block text-[9px] text-slate-500">Booked</span><span id="ttBooked" class="font-semibold tabular-nums text-slate-900"></span></div>
+            <div><span class="block text-[9px] text-slate-500">Inquiry</span><span id="ttInquiry" class="font-semibold tabular-nums text-slate-900"></span></div>
+            <div><span class="block text-[9px] text-slate-500">Open</span><span id="ttOpen" class="font-semibold tabular-nums text-slate-900"></span></div>
+          </div>
+          <div class="mt-1 flex justify-between gap-3"><span class="text-slate-500">Produced Minutes</span><span id="ttProducedMinutes" class="font-semibold tabular-nums text-slate-900"></span></div>
+          <div class="mt-0.5 flex justify-between gap-3"><span class="text-slate-500">Average monthly target</span><span id="ttMonthlyAvg" class="font-medium tabular-nums text-slate-800"></span></div>
+        </div>
+        <div class="border-t border-slate-100 pt-1.5">
+          <div class="mb-1 grid grid-cols-[44px_repeat(5,minmax(0,1fr))] gap-1 text-[9px] font-semibold uppercase tracking-wide text-slate-400">
+            <span>Month</span><span class="text-right">Tgt</span><span class="text-right">Bk</span><span class="text-right">Inq</span><span class="text-right">Opn</span><span class="text-right">Prod min</span>
+          </div>
+          <div id="ttMonthBreakdown" class="max-h-28 space-y-0.5 overflow-y-auto"></div>
+        </div>
+        <div class="flex justify-between border-t border-slate-100 pt-1"><span class="text-slate-500">Booked % of target</span><span id="ttUtil" class="font-semibold tabular-nums text-slate-900"></span></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-lg text-xs font-semibold shadow-lg"></div>
+  </div>
+
+  <!-- Supabase client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module">
+    import { supabase } from '/js/config.js';
+    window.supabaseClient = supabase;
+    window.supabase = supabase;
+    window.dispatchEvent(new CustomEvent('supabaseReady'));
+  </script>
+  <script src="/js/core/tenant.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="/js/data/order-confirmation.js"></script>
+  <script src="/js/modules/order-confirmation-modal.js"></script>
+  <script src="/js/modules/marketing-capacity-plan.js"></script>
+</body>
+</html>

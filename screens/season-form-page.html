@@ -1,0 +1,29 @@
+<div class="content-section" id="season-form-page" style="display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.72);" onclick="if(event.target===this) closeSeasonForm()">
+  <section role="dialog" aria-modal="true" aria-labelledby="seasonFormTitle" style="width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.25);">
+    <header style="display:flex;justify-content:space-between;align-items:center;padding:20px 22px 10px;">
+      <h2 id="seasonFormTitle" style="margin:0;color:#111827;font-size:20px;">Create New Season</h2>
+      <button type="button" onclick="closeSeasonForm()" aria-label="Close" style="border:0;background:transparent;color:#64748b;font-size:20px;cursor:pointer;">&times;</button>
+    </header>
+    <form id="seasonForm" onsubmit="saveSeason(event)" style="padding:0 22px 20px;">
+      <div style="margin-top:10px;">
+        <label for="seasonName" style="display:block;margin-bottom:7px;color:#1f2937;font-size:13px;font-weight:600;">Season Name <span style="color:#dc2626;">*</span></label>
+        <input type="text" id="seasonName" name="seasonName" maxlength="255" required placeholder="Enter season name" style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;">
+      </div>
+      <div style="margin-top:17px;">
+        <label for="seasonCustomerId" style="display:block;margin-bottom:7px;color:#1f2937;font-size:13px;font-weight:600;">Customer/Buyer (Optional)</label>
+        <select id="seasonCustomerId" name="customer_id" style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;">
+          <option value="">All Buyers</option>
+        </select>
+        <small style="display:block;margin-top:7px;color:#64748b;">Leave as “All Buyers” for common seasons. Select a buyer for exclusive seasons.</small>
+      </div>
+      <div style="margin-top:17px;">
+        <label for="seasonDescription" style="display:block;margin-bottom:7px;color:#1f2937;font-size:13px;font-weight:600;">Description (Optional)</label>
+        <textarea id="seasonDescription" name="description" rows="3" maxlength="2000" placeholder="Enter season description" style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;resize:vertical;"></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+        <button type="button" onclick="closeSeasonForm()" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary"><span id="seasonSubmitButtonText">Create Season</span></button>
+      </div>
+    </form>
+  </section>
+</div>

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Orders — Garment ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-table-wrap { overflow: visible !important; }
+    }
+    /* New Style draft mode: only the Order Details card is shown */
+    .wb-draft-mode .wb-subtabs-bar { display: none !important; }
+    .wb-draft-mode .style-images-card { display: none; }
+    .wb-draft-mode #subtab-style-info { padding-top: 1rem; }
+    /* Draft mode: single compact header strip (status + edit controls moved up) */
+    #wbDraftHeaderControls { display: none; }
+    .wb-draft-mode #wbDraftHeaderControls { display: flex; }
+    .wb-draft-mode #wbDraftHeaderControls .text-\[11px\] { color: #94a3b8; }
+    .wb-draft-mode #wbDraftHeaderControls select {
+      background: #1e293b; color: #fff; border-color: #475569;
+    }
+    .wb-draft-mode .wb-panel-head { padding: 8px 14px !important; }
+    .wb-draft-mode .wb-panel-head p { display: none; }
+    .wb-draft-mode .wb-panel-head h2 { font-size: 13px; }
+    .wb-draft-mode .wb-styleinfo-head { display: none !important; }
+    /* Draft mode: compact order-details form */
+    .wb-draft-mode #subtab-style-info { padding: 10px 14px !important; }
+    .wb-draft-mode .wb-od-card-head { padding: 6px 12px !important; }
+    .wb-draft-mode .wb-od-card-head p { display: none; }
+    .wb-draft-mode .wb-od-card-head h4 { font-size: 12px; }
+    .wb-draft-mode .wb-od-body { padding: 10px 12px !important; }
+    .wb-draft-mode .wb-od-grid { gap: 8px 12px !important; }
+    .wb-draft-mode .wb-od-grid > div > label { margin-bottom: 2px !important; }
+    .wb-draft-mode .wb-od-grid input,
+    .wb-draft-mode .wb-od-grid select,
+    .wb-draft-mode .wb-od-grid textarea {
+      padding-top: 0.3rem !important;
+      padding-bottom: 0.3rem !important;
+    }
+    /* When workbench is open, hide the main list (filters + table) and header card */
+    body.wb-open .v2-main-content { display: none !important; }
+    body.wb-open .v2-header { display: none !important; }
+    /* New Style draft: form stays fixed — no collapse/back buttons */
+    .wb-draft-mode #collapseWorkbenchBtn,
+    .wb-draft-mode #backToListBtn { display: none !important; }
+    /* Full-width responsive structure — no left clipping / right gap */
+    html, body { width: 100%; max-width: 100%; min-width: 0; }
+    body { box-sizing: border-box; overflow-x: hidden; }
+    body *, body *::before, body *::after { box-sizing: border-box; }
+    main > section { min-width: 0; max-width: 100%; }
+    .orders-table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .status-tab-btn { flex-shrink: 0; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-4 right-4 z-50 max-w-md bg-slate-900 text-white text-xs rounded-xl shadow-xl border border-slate-700 px-4 py-3 flex items-center justify-between gap-3 no-print"
+  >
+    <span id="toastMessage" class="font-medium leading-snug"></span>
+    <button id="closeToastBtn" type="button" class="text-slate-400 hover:text-white font-semibold px-1 cursor-pointer" aria-label="Dismiss">✕</button>
+  </div>
+
+  <!-- Header -->
+  <header class="v2-header bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-30 no-print mb-2.5">
+    <div class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 flex-nowrap min-w-0">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-600 text-white text-xs font-extrabold tracking-tight shadow-sm">
+            SO
+          </span>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
+              Style Orders
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+              Enquiries, confirmed orders and style-wise merchandising workspace.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Tabs -->
+      <div class="flex items-center gap-1.5 min-w-0 overflow-x-auto px-1">
+        <button id="tab-Buyer Enquiry" role="tab" aria-selected="false" data-status="Buyer Enquiry" type="button" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer whitespace-nowrap">
+          <span>Buyer Enquiry</span>
+          <span id="badge-Buyer Enquiry" class="px-1.5 py-0.5 rounded-md text-[10px] bg-indigo-100 text-indigo-800 tabular-nums">0</span>
+        </button>
+        <button id="tab-Confirm Order" role="tab" aria-selected="true" data-status="Confirm Order" type="button" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer whitespace-nowrap">
+          <span>Confirm Order</span>
+          <span id="badge-Confirm Order" class="px-1.5 py-0.5 rounded-md text-[10px] bg-indigo-950/40 text-white tabular-nums">0</span>
+        </button>
+        <button id="tab-Completed Order" role="tab" aria-selected="false" data-status="Completed Order" type="button" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer whitespace-nowrap">
+          <span>Completed Order</span>
+          <span id="badge-Completed Order" class="px-1.5 py-0.5 rounded-md text-[10px] bg-sky-100 text-sky-800 tabular-nums">0</span>
+        </button>
+        <button id="tab-Drop Order" role="tab" aria-selected="false" data-status="Drop Order" type="button" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer whitespace-nowrap">
+          <span>Drop Order</span>
+          <span id="badge-Drop Order" class="px-1.5 py-0.5 rounded-md text-[10px] bg-rose-100 text-rose-800 tabular-nums">0</span>
+        </button>
+        <button id="tab-SMS" role="tab" aria-selected="false" data-status="SMS" type="button" class="status-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer whitespace-nowrap">
+          <span>SMS</span>
+          <span id="badge-SMS" class="px-1.5 py-0.5 rounded-md text-[10px] bg-amber-100 text-amber-800 tabular-nums">0</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 flex-nowrap overflow-x-auto max-w-full min-w-0 pb-0.5 ml-auto">
+        <button
+          id="toggleArchivedBtn"
+          type="button"
+          aria-pressed="false"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition cursor-pointer whitespace-nowrap flex-shrink-0"
+        >
+          <span id="archivedDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span>Show Archived</span>
+          <span id="archivedCountBadge" class="px-1.5 py-0.5 rounded-md bg-white text-slate-700 border border-slate-200 text-[10px] font-bold tabular-nums">0</span>
+        </button>
+
+        <button
+          id="restoreDefaultDataBtn"
+          type="button"
+          class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition cursor-pointer whitespace-nowrap flex-shrink-0"
+        >
+          <span>Restore Default Data</span>
+        </button>
+
+        <button
+          id="clearAllStylesBtn"
+          type="button"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition cursor-pointer whitespace-nowrap flex-shrink-0"
+        >
+          <span>Clear All Styles</span>
+        </button>
+
+        <button
+          id="exportExcelBtn"
+          type="button"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer whitespace-nowrap flex-shrink-0"
+        >
+          <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Export Excel</span>
+        </button>
+
+        <button
+          id="exportPdfBtn"
+          type="button"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition cursor-pointer whitespace-nowrap flex-shrink-0"
+        >
+          <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Export PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace -->
+  <main class="flex-1 w-full min-w-0 px-4 md:px-5 py-4 flex flex-col gap-4">
+
+    <!-- Inline Style Workbench -->
+    <section
+      id="inlineWorkbenchPanel"
+      aria-labelledby="workbenchPanelTitle"
+      class="bg-white border border-indigo-200 rounded-2xl shadow-sm overflow-hidden no-print hidden"
+    >
+      <!-- Panel Header -->
+      <div class="wb-panel-head px-5 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">
+            #
+          </span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="workbenchPanelTitle" class="text-sm sm:text-base font-bold tracking-tight text-slate-900">
+                Style Workspace
+              </h2>
+              <span id="workbenchOrderIdBadge" class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-300">
+                Order ID: —
+              </span>
+              <span id="workbenchContextMetaBadge" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-300 font-semibold">
+                No style selected
+              </span>
+              <span id="activeTabSummary" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-300 font-semibold tabular-nums whitespace-nowrap">
+                —
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">
+              All fields, color variants, purchase orders, size groups, shipping invoices and milestones are editable inline.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="newStyleBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>+ New Style</span>
+          </button>
+          <div id="wbDraftHeaderControls" class="items-center gap-2"></div>
+          <button
+            id="backToListBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <span>Back</span>
+          </button>
+          <button
+            id="saveAllWorkbenchBtn"
+            type="button"
+            class="px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition cursor-pointer"
+          >
+            Save Style Record
+          </button>
+          <button
+            id="collapseWorkbenchBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-semibold transition cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Tabs Bar -->
+      <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 wb-subtabs-bar">
+        <div role="tablist" aria-label="Style Workbench Tabs" class="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            role="tab"
+            data-subtab="style-info"
+            aria-selected="true"
+            class="workbench-subtab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition cursor-pointer"
+          >
+            Style Info
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-subtab="color-variants"
+            aria-selected="false"
+            class="workbench-subtab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+          >
+            Color Variants
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-subtab="po-delivery"
+            aria-selected="false"
+            class="workbench-subtab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+          >
+            POs &amp; Del
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-subtab="milestones"
+            aria-selected="false"
+            class="workbench-subtab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+          >
+            Milestones
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-subtab="costing"
+            aria-selected="false"
+            class="workbench-subtab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+          >
+            Costing
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-subtab="approvals"
+            aria-selected="false"
+            class="workbench-subtab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+          >
+            Approvals
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-subtab="bom"
+            aria-selected="false"
+            class="workbench-subtab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+          >
+            BOM
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-subtab="purchase-order"
+            aria-selected="false"
+            class="workbench-subtab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer"
+          >
+            Purchase Order
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-[11px] text-slate-600">
+          <span class="font-semibold">Style:</span>
+          <select
+            id="workbenchStyleSelector"
+            aria-label="Select Style for Workbench"
+            class="px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          ></select>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 1: STYLE INFO -->
+      <div id="subtab-style-info" class="workbench-subpanel p-5 space-y-5">
+        <div class="wb-styleinfo-head flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Style Info</h3>
+            <p class="text-[11px] text-slate-500">
+              Style images and complete order details with live FOB calculations.
+            </p>
+          </div>
+          <div id="wbStyleInfoHeadControls" class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold text-slate-600">Status:</span>
+            <select
+              id="wbStatusTab"
+              class="px-2.5 py-1.5 text-xs bg-indigo-50 border border-indigo-200 rounded-lg font-bold text-indigo-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="Buyer Enquiry">Buyer Enquiry</option>
+              <option value="Confirm Order">Confirm Order</option>
+              <option value="Completed Order">Completed Order</option>
+              <option value="Drop Order">Drop Order</option>
+              <option value="SMS">SMS</option>
+            </select>
+            <button
+              id="wbEditToggleBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white transition cursor-pointer"
+            >
+              Edit Details
+            </button>
+          </div>
+        </div>
+
+        <!-- Style Images -->
+        <div class="style-images-card">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Style Images</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/60" data-img-card="front">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold text-slate-700">Front View</span>
+                <label class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600 text-white cursor-pointer hover:bg-indigo-700">
+                  Upload
+                  <input type="file" accept="image/*" class="hidden" data-style-img-input="front" />
+                </label>
+              </div>
+              <div class="h-36 rounded-lg bg-white border border-dashed border-slate-300 flex items-center justify-center overflow-hidden">
+                <img data-style-img-preview="front" class="hidden w-full h-full object-cover" alt="Front view" />
+                <span data-style-img-placeholder="front" class="text-[11px] text-slate-400 font-medium">No image</span>
+              </div>
+              <div class="mt-2 flex items-center gap-3">
+                <button type="button" data-style-img-remove="front" class="text-[10px] font-semibold text-rose-600 hover:underline cursor-pointer">Remove</button>
+                <button type="button" data-style-img-download="front" class="text-[10px] font-semibold text-indigo-600 hover:underline cursor-pointer">Download</button>
+              </div>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/60" data-img-card="back">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold text-slate-700">Back View</span>
+                <label class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600 text-white cursor-pointer hover:bg-indigo-700">
+                  Upload
+                  <input type="file" accept="image/*" class="hidden" data-style-img-input="back" />
+                </label>
+              </div>
+              <div class="h-36 rounded-lg bg-white border border-dashed border-slate-300 flex items-center justify-center overflow-hidden">
+                <img data-style-img-preview="back" class="hidden w-full h-full object-cover" alt="Back view" />
+                <span data-style-img-placeholder="back" class="text-[11px] text-slate-400 font-medium">No image</span>
+              </div>
+              <div class="mt-2 flex items-center gap-3">
+                <button type="button" data-style-img-remove="back" class="text-[10px] font-semibold text-rose-600 hover:underline cursor-pointer">Remove</button>
+                <button type="button" data-style-img-download="back" class="text-[10px] font-semibold text-indigo-600 hover:underline cursor-pointer">Download</button>
+              </div>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/60" data-img-card="side">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold text-slate-700">Side View</span>
+                <label class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600 text-white cursor-pointer hover:bg-indigo-700">
+                  Upload
+                  <input type="file" accept="image/*" class="hidden" data-style-img-input="side" />
+                </label>
+              </div>
+              <div class="h-36 rounded-lg bg-white border border-dashed border-slate-300 flex items-center justify-center overflow-hidden">
+                <img data-style-img-preview="side" class="hidden w-full h-full object-cover" alt="Side view" />
+                <span data-style-img-placeholder="side" class="text-[11px] text-slate-400 font-medium">No image</span>
+              </div>
+              <div class="mt-2 flex items-center gap-3">
+                <button type="button" data-style-img-remove="side" class="text-[10px] font-semibold text-rose-600 hover:underline cursor-pointer">Remove</button>
+                <button type="button" data-style-img-download="side" class="text-[10px] font-semibold text-indigo-600 hover:underline cursor-pointer">Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Details Grid -->
+        <div class="wb-od-card bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="wb-od-card-head px-4 py-3 bg-slate-50 border-b border-slate-200">
+            <h4 class="text-sm font-extrabold text-slate-900">Order Details &amp; Style Info &amp; Fabric</h4>
+            <p class="text-[11px] text-slate-500 mt-0.5">Complete commercial order details, booking SAM, currency conversion, FOB calculations, and fabric specifications.</p>
+          </div>
+          <div class="wb-od-body p-4">
+          <div class="wb-od-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+            <div>
+              <label for="wbOrderId" class="block text-[11px] font-semibold text-slate-700 mb-1">Order ID</label>
+              <input id="wbOrderId" type="text" class="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbStyleNumber" class="block text-[11px] font-semibold text-slate-700 mb-1">Style Number</label>
+              <input id="wbStyleNumber" type="text" class="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbIndentNo" class="block text-[11px] font-semibold text-slate-700 mb-1">Indent No.</label>
+              <input id="wbIndentNo" type="text" class="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbDepartment" class="block text-[11px] font-semibold text-slate-700 mb-1">Department</label>
+              <select id="wbDepartment" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="">Select department</option></select>
+            </div>
+            <div>
+              <label for="wbCustomer" class="block text-[11px] font-semibold text-slate-700 mb-1">Buyer / Customer</label>
+              <select id="wbCustomer" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="">Select customer</option></select>
+            </div>
+            <div>
+              <label for="wbProductCategory" class="block text-[11px] font-semibold text-slate-700 mb-1">Product Category</label>
+              <select id="wbProductCategory" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">Select product</option>
+                <option>Skirt</option>
+                <option>Dress</option>
+                <option>Shirt</option>
+                <option>Pants</option>
+                <option>T-Shirt</option>
+                <option>Jeans</option>
+              </select>
+            </div>
+            <div>
+              <label for="wbOrderQuantity" class="block text-[11px] font-semibold text-slate-700 mb-1">Order Quantity</label>
+              <input id="wbOrderQuantity" type="number" min="0" step="1" class="w-full px-3 py-2 text-xs font-bold tabular-nums bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbColor" class="block text-[11px] font-semibold text-slate-700 mb-1">Color</label>
+              <input id="wbColor" type="text" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbFobPriceEur" class="block text-[11px] font-semibold text-slate-700 mb-1">FOB Price (EUR)</label>
+              <input id="wbFobPriceEur" type="number" min="0" step="0.01" class="w-full px-3 py-2 text-xs tabular-nums bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbTotalFobEur" class="block text-[11px] font-semibold text-slate-700 mb-1">Total FOB (EUR)</label>
+              <input id="wbTotalFobEur" type="text" readonly class="w-full px-3 py-2 text-xs font-bold tabular-nums bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg" />
+            </div>
+            <div>
+              <label for="wbOrderConfirmationDate" class="block text-[11px] font-semibold text-slate-700 mb-1">Order Confirmation Date</label>
+              <input id="wbOrderConfirmationDate" type="date" class="w-full px-3 py-2 text-xs tabular-nums bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbFobDate" class="block text-[11px] font-semibold text-slate-700 mb-1">FOB Date</label>
+              <input id="wbFobDate" type="date" class="w-full px-3 py-2 text-xs tabular-nums bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbExFactoryDate" class="block text-[11px] font-semibold text-slate-700 mb-1">Ex-Factory Date (auto-calculated)</label>
+              <input id="wbExFactoryDate" type="date" readonly class="w-full px-3 py-2 text-xs tabular-nums bg-slate-100 border border-slate-200 text-slate-700 rounded-lg cursor-not-allowed" />
+              <small id="wbExFactoryDaysHelp" class="block text-[10px] text-slate-500 mt-0.5">Calculated from FOB Date, customer buffer, and matching buyer milestone.</small>
+            </div>
+            <div>
+              <label for="wbDescription" class="block text-[11px] font-semibold text-slate-700 mb-1">Description</label>
+              <input id="wbDescription" type="text" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbStyleType" class="block text-[11px] font-semibold text-slate-700 mb-1">Style Type</label>
+              <select id="wbStyleType" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="">Select style type</option></select>
+            </div>
+            <div>
+              <label for="wbOrderStage" class="block text-[11px] font-semibold text-slate-700 mb-1">Order Stage (auto)</label>
+              <input id="wbOrderStage" type="text" readonly class="w-full px-3 py-2 text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700 rounded-lg cursor-not-allowed" />
+            </div>
+            <div>
+              <label for="wbBookingSam" class="block text-[11px] font-semibold text-slate-700 mb-1">Booking SAM / pc</label>
+              <input id="wbBookingSam" type="text" class="w-full px-3 py-2 text-xs tabular-nums bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbCurrencyRateInr" class="block text-[11px] font-semibold text-slate-700 mb-1">Currency Rate (INR/EUR)</label>
+              <input id="wbCurrencyRateInr" type="number" min="0" step="0.01" class="w-full px-3 py-2 text-xs tabular-nums bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="wbFobPriceInr" class="block text-[11px] font-semibold text-slate-700 mb-1">FOB Price (INR)</label>
+              <input id="wbFobPriceInr" type="text" readonly class="w-full px-3 py-2 text-xs font-bold tabular-nums bg-slate-100 border border-slate-200 text-slate-800 rounded-lg" />
+            </div>
+            <div>
+              <label for="wbTotalFobInr" class="block text-[11px] font-semibold text-slate-700 mb-1">Total FOB (INR)</label>
+              <input id="wbTotalFobInr" type="text" readonly class="w-full px-3 py-2 text-xs font-extrabold tabular-nums bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-lg" />
+            </div>
+            <div>
+              <label for="wbEstPcdDate" class="block text-[11px] font-semibold text-slate-700 mb-1">Est. PCD Date (auto-calculated)</label>
+              <input id="wbEstPcdDate" type="date" readonly class="w-full px-3 py-2 text-xs tabular-nums bg-slate-100 border border-slate-200 text-slate-700 rounded-lg cursor-not-allowed" />
+              <small id="wbPcdCalcHelp" class="block text-[10px] text-slate-500 mt-0.5">Select a style type and FOB date to calculate PCD.</small>
+              <small id="wbPcdDaysHelp" class="block text-[10px] text-slate-500 mt-0.5">Order confirmation to PCD: —</small>
+            </div>
+            <div>
+              <label for="wbSeason" class="block text-[11px] font-semibold text-slate-700 mb-1">Season</label>
+              <select id="wbSeason" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="">Select season</option></select>
+            </div>
+            <div>
+              <label for="wbTeam" class="block text-[11px] font-semibold text-slate-700 mb-1">Team</label>
+              <select id="wbTeam" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="">Select team</option></select>
+            </div>
+            <div>
+              <label for="wbCreatedBy" class="block text-[11px] font-semibold text-slate-700 mb-1">Created By</label>
+              <input id="wbCreatedBy" type="text" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: COLOR VARIANTS -->
+      <div id="subtab-color-variants" class="workbench-subpanel hidden p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Color Variants</h3>
+            <p id="colorHelperNote" class="text-[11px] text-slate-500">Total color quantity: 0 (auto-updated from color variants)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="syncOrderQtyFromColorsBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition cursor-pointer"
+            >
+              Sync Order Qty to Color Qty
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Colors</div>
+            <div id="cvTotalColors" class="text-lg font-extrabold text-slate-900 tabular-nums mt-1">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Color Quantity</div>
+            <div id="cvTotalColorQty" class="text-lg font-extrabold text-indigo-700 tabular-nums mt-1">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Order Quantity</div>
+            <div id="cvOrderQty" class="text-lg font-extrabold text-slate-900 tabular-nums mt-1">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Status</div>
+            <div id="cvStatusBadge" class="text-sm font-extrabold text-amber-700 mt-1">Incomplete</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-3 flex flex-wrap items-end gap-2.5">
+          <div>
+            <label for="newColorName" class="block text-[11px] font-semibold text-slate-700 mb-1">Color Name</label>
+            <input id="newColorName" type="text" placeholder="e.g. Pink" class="px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="newColorHex" class="block text-[11px] font-semibold text-slate-700 mb-1">Swatch</label>
+            <input id="newColorHex" type="color" value="#ec4899" class="h-9 w-14 px-1 py-1 bg-white border border-slate-300 rounded-lg cursor-pointer" />
+          </div>
+          <div>
+            <label for="newColorQty" class="block text-[11px] font-semibold text-slate-700 mb-1">Quantity</label>
+            <input id="newColorQty" type="number" min="0" step="1" placeholder="1500" class="w-28 px-3 py-2 text-xs tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="newColorCode" class="block text-[11px] font-semibold text-slate-700 mb-1">Pantone / Code</label>
+            <input id="newColorCode" type="text" placeholder="e.g. 18-2120 TCX" class="w-36 px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex-1 min-w-[180px]">
+            <label for="newColorNotes" class="block text-[11px] font-semibold text-slate-700 mb-1">Notes</label>
+            <input id="newColorNotes" type="text" placeholder="e.g. Lab dip approved" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <button id="addColorVariantBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer">
+            + Add Color Variant
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider">
+                <th class="py-2.5 px-3">Swatch</th>
+                <th class="py-2.5 px-3">Color Name</th>
+                <th class="py-2.5 px-3">Pantone / Code</th>
+                <th class="py-2.5 px-3">Notes</th>
+                <th class="py-2.5 px-3 text-right">Quantity</th>
+                <th class="py-2.5 px-3 text-right">Share (%)</th>
+                <th class="py-2.5 px-3 text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="colorVariantsTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3: POs & DEL -->
+      <div id="subtab-po-delivery" class="workbench-subpanel hidden p-5 space-y-5">
+        <!-- Size Group -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-4">
+            <div>
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">Select Size Group</span>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                <label for="sizeGroupSelect" class="text-xs font-semibold text-slate-700">Size Group</label>
+                <select id="sizeGroupSelect" class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                <button id="confirmSizeGroupBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white transition cursor-pointer">Confirm Size Group</button>
+                <button id="toggleManageSizeGroupsBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition cursor-pointer">Manage Size Groups</button>
+              </div>
+            </div>
+            <div class="border-l border-slate-300 pl-4">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Sizes Preview</span>
+              <div id="sizesPreviewText" class="text-xs font-mono font-bold text-slate-800 mt-1.5">—</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="addPoShortBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer">+ Add PO</button>
+            <button id="exportPoExcelBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer">Export to Excel</button>
+          </div>
+        </div>
+
+        <!-- Manage Size Groups -->
+        <div id="manageSizeGroupsBox" class="hidden bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-amber-950">Manage Size Groups</h4>
+            <button id="closeManageSizeGroupsBtn" type="button" class="text-[11px] font-bold text-amber-900 hover:underline cursor-pointer">Hide</button>
+          </div>
+          <div class="flex flex-wrap items-end gap-2.5">
+            <div>
+              <label for="newSizeGroupCode" class="block text-[11px] font-semibold text-slate-700 mb-1">Group Code</label>
+              <input id="newSizeGroupCode" type="text" placeholder="e.g. T-80" class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" />
+            </div>
+            <div class="flex-1 min-w-[220px]">
+              <label for="newSizeGroupSizes" class="block text-[11px] font-semibold text-slate-700 mb-1">Sizes (comma separated, up to 8)</label>
+              <input id="newSizeGroupSizes" type="text" placeholder="e.g. 0-3M, 6-9M, 9-12M" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" />
+            </div>
+            <button id="saveNewSizeGroupBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-800 hover:bg-amber-900 text-white cursor-pointer">Save Size Group</button>
+          </div>
+        </div>
+
+        <!-- Purchase Orders -->
+        <div class="space-y-2">
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">Purchase Orders</h4>
+            <p class="text-[11px] text-slate-500">Enter the PO number supplied by the buyer, then expand the PO to add delivery rows by color, date and location.</p>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs min-w-[1040px]">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider">
+                  <th class="py-2.5 px-3">Buyer PO Number</th>
+                  <th class="py-2.5 px-2">FOB Date</th>
+                  <th class="py-2.5 px-2 text-center">Deliveries</th>
+                  <th class="py-2.5 px-2">Currency / Sizes</th>
+                  <th id="poCol0" class="py-2.5 px-2 text-right tabular-nums">0-3M</th>
+                  <th id="poCol1" class="py-2.5 px-2 text-right tabular-nums">6-9M</th>
+                  <th id="poCol2" class="py-2.5 px-2 text-right tabular-nums">9-12M</th>
+                  <th id="poCol3" class="py-2.5 px-2 text-right tabular-nums">12-18M</th>
+                  <th id="poCol4" class="py-2.5 px-2 text-right tabular-nums">18-24M</th>
+                  <th id="poCol5" class="py-2.5 px-2 text-right tabular-nums">-</th>
+                  <th id="poCol6" class="py-2.5 px-2 text-right tabular-nums">-</th>
+                  <th id="poCol7" class="py-2.5 px-2 text-right tabular-nums">-</th>
+                  <th class="py-2.5 px-2 text-right font-extrabold">Order Qty</th>
+                  <th class="py-2.5 px-2 text-right font-extrabold">Color Qty</th>
+                  <th class="py-2.5 px-2 text-right font-extrabold">Amount</th>
+                  <th class="py-2.5 px-2 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="purchaseOrdersTableBody" class="divide-y divide-slate-200"></tbody>
+              <tfoot></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Shipping Invoices -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Shipping Invoices</h4>
+              <p class="text-[11px] text-slate-500">Invoices linked to this style's POs or style number.</p>
+            </div>
+            <button id="addInvoiceBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer">+ Add Invoice</button>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs min-w-[720px]">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider">
+                  <th class="py-2.5 px-3">Invoice No</th>
+                  <th class="py-2.5 px-2">Date</th>
+                  <th class="py-2.5 px-2">PO Reference</th>
+                  <th class="py-2.5 px-2">Style</th>
+                  <th class="py-2.5 px-2">Status</th>
+                  <th class="py-2.5 px-2 text-right">Grand Total</th>
+                  <th class="py-2.5 px-2">Created</th>
+                </tr>
+              </thead>
+              <tbody id="shippingInvoicesTableBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Delivery Tracking -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Delivery Tracking</h4>
+              <p class="text-[11px] text-slate-500">Scheduled deliveries synced from PO delivery rows (po_delivery_schedules).</p>
+            </div>
+            <button id="refreshDeliveryBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition cursor-pointer">Refresh</button>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs min-w-[640px]">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider">
+                  <th class="py-2.5 px-3">PO Number</th>
+                  <th class="py-2.5 px-2">Color</th>
+                  <th class="py-2.5 px-2">Location</th>
+                  <th class="py-2.5 px-2">Delivery Date</th>
+                  <th class="py-2.5 px-2 text-right">Quantity</th>
+                </tr>
+              </thead>
+              <tbody id="deliveryTrackingTableBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 4: MILESTONES -->
+      <div id="subtab-milestones" class="workbench-subpanel hidden p-5 space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="milestoneStyleSelect" aria-label="Select Style Milestone Sheet" class="px-3 py-1.5 text-sm font-extrabold bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                <span id="msStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">confirmed</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">Milestone Sheet</span>
+              </div>
+              <div id="msBuyerSeasonLine" class="text-xs font-medium text-slate-600">—</div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="downloadStyleStatusReportBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer">Download Style Status Report</button>
+              <button id="addMilestoneCheckpointBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 transition cursor-pointer">+ Add Checkpoint</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-3 border-t border-slate-200/80 text-xs">
+            <div class="bg-white border border-slate-200/80 rounded-lg px-3 py-2">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Department</div>
+              <div id="msMetaDepartment" class="font-bold text-slate-800 mt-0.5">—</div>
+            </div>
+            <div class="bg-white border border-slate-200/80 rounded-lg px-3 py-2">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Color</div>
+              <div id="msMetaColor" class="font-bold text-slate-800 mt-0.5">—</div>
+            </div>
+            <div class="bg-white border border-slate-200/80 rounded-lg px-3 py-2">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Order confirmation</div>
+              <div id="msMetaOrderConf" class="font-bold text-slate-800 tabular-nums mt-0.5">—</div>
+            </div>
+            <div class="bg-white border border-slate-200/80 rounded-lg px-3 py-2">
+              <div class="text-[10px] font-bold uppercase text-slate-400">PCD</div>
+              <div id="msMetaPcd" class="font-bold text-slate-800 tabular-nums mt-0.5">—</div>
+            </div>
+            <div class="bg-white border border-slate-200/80 rounded-lg px-3 py-2">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Ex-Factory / FOB</div>
+              <div id="msMetaExFob" class="font-bold text-slate-800 tabular-nums mt-0.5">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-msfilter="All" class="ms-filter-pill px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer">All <span id="msCountAll" class="ml-1 tabular-nums">0</span></button>
+            <button type="button" data-msfilter="Overdue" class="ms-filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 cursor-pointer">Overdue <span id="msCountOverdue" class="ml-1 tabular-nums">0</span></button>
+            <button type="button" data-msfilter="Due Soon" class="ms-filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 cursor-pointer">Due Soon <span id="msCountDueSoon" class="ml-1 tabular-nums">0</span></button>
+            <button type="button" data-msfilter="Pending" class="ms-filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 cursor-pointer">Pending <span id="msCountPending" class="ml-1 tabular-nums">0</span></button>
+            <button type="button" data-msfilter="Completed" class="ms-filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer">Completed <span id="msCountCompleted" class="ml-1 tabular-nums">0</span></button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="msSelectAllCheckbox" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+              <span id="msSelectAllLabel">Select all (0 selected)</span>
+            </label>
+            <button id="msBulkMarkCompletedBtn" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">Mark Selected Completed</button>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold text-slate-900">PPM Readiness</span>
+              <span id="ppmCompleteRatio" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-bold tabular-nums">0/0 Complete</span>
+            </div>
+            <span id="ppmShownText" class="text-[11px] font-semibold text-slate-600 tabular-nums">0 checkpoints shown</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs min-w-[780px]">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider">
+                  <th class="py-2.5 px-3 w-8">Sel</th>
+                  <th class="py-2.5 px-3">Checkpoint</th>
+                  <th class="py-2.5 px-3">Department / Owner</th>
+                  <th class="py-2.5 px-3">Target Date</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 px-3">Completion Date</th>
+                  <th class="py-2.5 px-3">Notes</th>
+                  <th class="py-2.5 px-3 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ppmReadinessTableBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold text-slate-900">Shipment Readiness</span>
+              <span id="shipmentCompleteRatio" class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold tabular-nums">0/0 Complete</span>
+            </div>
+            <span id="shipmentShownText" class="text-[11px] font-semibold text-slate-600 tabular-nums">0 checkpoints shown</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs min-w-[780px]">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider">
+                  <th class="py-2.5 px-3 w-8">Sel</th>
+                  <th class="py-2.5 px-3">Checkpoint</th>
+                  <th class="py-2.5 px-3">Department / Owner</th>
+                  <th class="py-2.5 px-3">Target Date</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 px-3">Completion Date</th>
+                  <th class="py-2.5 px-3">Notes</th>
+                  <th class="py-2.5 px-3 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="shipmentReadinessTableBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB: COSTING -->
+      <div id="subtab-costing" class="workbench-subpanel hidden p-5 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Costing Summary</h4>
+          <div id="costingContent" class="text-sm text-slate-600">Select a style to view costing.</div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB: APPROVALS -->
+      <div id="subtab-approvals" class="workbench-subpanel hidden p-5 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Approvals</h4>
+          <div id="approvalsContent" class="text-sm text-slate-600">Select a style to view approvals.</div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB: BOM -->
+      <div id="subtab-bom" class="workbench-subpanel hidden p-5 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Bill of Materials</h4>
+          <div id="bomContent" class="text-sm text-slate-600">Select a style to view BOM.</div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB: PURCHASE ORDER -->
+      <div id="subtab-purchase-order" class="workbench-subpanel hidden p-5 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Purchase Orders</h4>
+          <div id="purchaseOrderContent" class="text-sm text-slate-600">Select a style to view purchase orders.</div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Filters -->
+    <section aria-label="Search and Filters" class="v2-main-content min-w-0 w-full bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-col gap-2.5 no-print">
+      <div class="flex flex-col xl:flex-row items-stretch xl:items-center gap-2.5">
+        <div class="flex-1 flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <div class="relative flex-1 min-w-[220px]">
+            <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+            </span>
+            <input id="searchStylesInput" type="text" placeholder="Search styles... (Press Enter or click Search)" class="w-full pl-9 pr-8 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="clearSearchBtn" type="button" title="Clear search" class="hidden absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700 text-xs cursor-pointer">✕</button>
+          </div>
+          <button id="searchBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer shrink-0">Search</button>
+          <button id="resetFiltersBtn" type="button" class="hidden px-3 py-2 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition cursor-pointer shrink-0">Reset Filters</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 xl:w-auto">
+          <select id="filterCustomer" aria-label="All Customers" class="px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="ALL">All Customers</option></select>
+          <select id="filterTeam" aria-label="All Teams" class="px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="ALL">All Teams</option></select>
+          <select id="filterSeason" aria-label="All Seasons" class="px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="ALL">All Seasons</option></select>
+          <select id="filterProduct" aria-label="All Products" class="px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="ALL">All Products</option></select>
+          <select id="filterCreatedBy" aria-label="All Created By" class="col-span-2 sm:col-span-1 px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-700 font-semibold focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="ALL">All Created By</option></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Table -->
+    <section class="v2-main-content min-w-0 bg-white border border-slate-200 rounded-2xl shadow-sm flex-1 flex flex-col overflow-hidden">
+      <div class="orders-table-wrap print-table-wrap flex-1 min-w-0">
+        <table id="styleOrdersTable" class="w-full text-left border-collapse min-w-[1100px]">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider select-none">
+              <th class="py-3 px-3 whitespace-nowrap">Style</th>
+              <th class="py-3 px-2.5 whitespace-nowrap">Customer</th>
+              <th class="py-3 px-2.5 whitespace-nowrap">Style Number</th>
+              <th class="py-3 px-2.5 whitespace-nowrap">Indent No.</th>
+              <th class="py-3 px-2.5 whitespace-nowrap">Description</th>
+              <th class="py-3 px-2.5 whitespace-nowrap">Product Category</th>
+              <th class="py-3 px-2.5 whitespace-nowrap text-right">Quantity</th>
+              <th class="py-3 px-2.5 whitespace-nowrap">Color</th>
+              <th class="py-3 px-2.5 whitespace-nowrap">Confirmation Date</th>
+              <th class="py-3 px-2.5 whitespace-nowrap">Ex-Factory Date</th>
+              <th class="py-3 px-2.5 whitespace-nowrap text-right">FOB</th>
+              <th class="py-3 px-2.5 whitespace-nowrap">Created By</th>
+              <th class="py-3 px-3 whitespace-nowrap text-center no-print">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="styleOrdersTableBody" class="divide-y divide-slate-200/80 text-xs"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyOrdersState" class="hidden py-14 px-4 text-center">
+        <p class="text-xs font-bold text-slate-800">No style orders match the active tab or filter criteria.</p>
+        <p class="text-[11px] text-slate-500 mt-1">Click <strong>+ New Style</strong> to open the inline workspace or click <strong>Reset Filters</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Style image hover lightbox -->
+  <div id="styleImgLightbox" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/70 p-6">
+    <div class="relative max-w-3xl w-full">
+      <img id="styleImgLightboxImg" class="w-full max-h-[80vh] object-contain rounded-xl bg-white" alt="Style image preview" />
+      <button type="button" id="styleImgLightboxClose" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-slate-900/70 text-white text-sm font-bold hover:bg-slate-900 cursor-pointer">✕</button>
+      <a id="styleImgLightboxDownload" href="#" download class="absolute bottom-2 right-2 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500">Download</a>
+    </div>
+  </div>
+
+  <!-- Supabase client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module">
+    import { supabase } from '/js/config.js';
+    window.supabaseClient = supabase;
+    window.supabase = supabase;
+    window.dispatchEvent(new CustomEvent('supabaseReady'));
+  </script>
+  <script src="/js/core/tenant.js"></script>
+  <script src="/js/data/order-confirmation.js"></script>
+  <script src="/js/modules/order-confirmation-modal.js"></script>
+  <script src="/js/modules/style-orders-v2.js"></script>
+</body>
+</html>

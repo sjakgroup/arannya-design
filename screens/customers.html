@@ -1,0 +1,104 @@
+<div class="content-section customers-section" id="customers-section" style="display: none;">
+  <header class="customers-page-header">
+    <div>
+      <div class="customers-breadcrumb">
+        <span>Masters</span>
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        <strong>Customers &amp; Buyers</strong>
+      </div>
+      <h1>Customers</h1>
+      <p class="page-subtitle">Manage buyer profiles, terms, and customer records.</p>
+    </div>
+    <div class="customers-page-actions">
+      <button type="button" class="customers-button customers-button--secondary" data-customer-export>
+        <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+        Export CSV
+      </button>
+      <button type="button" class="customers-button customers-button--primary" onclick="openAddCustomerModal()">
+        <i class="fas fa-plus" aria-hidden="true"></i>
+        Add Customer
+      </button>
+    </div>
+  </header>
+
+  <section class="customers-kpis" aria-label="Customer summary">
+    <article class="customers-kpi customers-kpi--active">
+      <span class="customers-kpi-icon"><i class="fas fa-building-circle-check" aria-hidden="true"></i></span>
+      <div><span>Active Customers</span><strong data-customer-kpi="active">—</strong><small>Approved for order booking</small></div>
+    </article>
+    <article class="customers-kpi customers-kpi--total">
+      <span class="customers-kpi-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+      <div><span>Total Customers</span><strong data-customer-kpi="total">—</strong><small>Company customer master</small></div>
+    </article>
+    <article class="customers-kpi customers-kpi--potential">
+      <span class="customers-kpi-icon"><i class="fas fa-user-clock" aria-hidden="true"></i></span>
+      <div><span>Potential Leads</span><strong data-customer-kpi="potential">—</strong><small>Under onboarding or review</small></div>
+    </article>
+    <article class="customers-kpi customers-kpi--countries">
+      <span class="customers-kpi-icon"><i class="fas fa-earth-asia" aria-hidden="true"></i></span>
+      <div><span>Countries</span><strong data-customer-kpi="countries">—</strong><small>Distinct recorded buyer locations</small></div>
+    </article>
+  </section>
+
+  <section class="customers-directory" aria-label="Customer directory">
+    <div class="customers-status-tabs" role="tablist" aria-label="Filter customers by status">
+      <button type="button" class="customer-tab-btn active" data-tab="active" aria-pressed="true" onclick="switchCustomerTab('active')">
+        <span>Active</span><span class="tab-badge" data-customer-count="active">0</span>
+      </button>
+      <button type="button" class="customer-tab-btn" data-tab="potential" aria-pressed="false" onclick="switchCustomerTab('potential')">
+        <span>Potential</span><span class="tab-badge" data-customer-count="potential">0</span>
+      </button>
+      <button type="button" class="customer-tab-btn" data-tab="deactivated" aria-pressed="false" onclick="switchCustomerTab('deactivated')">
+        <span>Deactivated</span><span class="tab-badge" data-customer-count="deactivated">0</span>
+      </button>
+      <button type="button" class="customer-tab-btn" data-tab="blacklisted" aria-pressed="false" onclick="switchCustomerTab('blacklisted')">
+        <span>Blacklisted</span><span class="tab-badge" data-customer-count="blacklisted">0</span>
+      </button>
+    </div>
+
+    <div class="customers-filters">
+      <label class="customers-search">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="visually-hidden">Search customers</span>
+        <input type="search" data-customer-search placeholder="Search by name, code, city, or country">
+      </label>
+      <label>
+        <span class="visually-hidden">Filter by region</span>
+        <select data-customer-region><option value="">All Regions</option></select>
+      </label>
+      <label>
+        <span class="visually-hidden">Filter by country</span>
+        <select data-customer-country><option value="">All Countries</option></select>
+      </label>
+    </div>
+
+    <div class="customers-results-line">
+      <p data-customer-summary aria-live="polite">Loading customer records…</p>
+      <p class="customers-data-status" data-customer-state role="status" hidden></p>
+    </div>
+
+    <div class="customers-table-wrap">
+      <div class="customers-table-frame">
+      <table class="customers-table">
+        <thead>
+          <tr>
+            <th scope="col">Code</th>
+            <th scope="col">Customer Name</th>
+            <th scope="col">City / Hub</th>
+            <th scope="col">Type</th>
+            <th scope="col">Country</th>
+            <th scope="col">Categories</th>
+            <th scope="col">Terms &amp; Lead Time</th>
+            <th scope="col" class="customers-actions-heading">Actions</th>
+          </tr>
+        </thead>
+        <tbody data-customer-rows>
+          <tr><td class="customers-empty" colspan="8">Loading customer records…</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="customers-mobile-cards" data-customer-mobile-cards aria-live="polite"></div>
+  </section>
+</div>

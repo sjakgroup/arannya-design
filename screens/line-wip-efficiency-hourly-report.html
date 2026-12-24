@@ -1,0 +1,217 @@
+<main class="line-wip-report">
+  <div class="line-wip-warning" data-lwip-warning role="status" aria-live="polite" hidden></div>
+  <div class="line-wip-toast" data-lwip-toast role="status" aria-live="polite" hidden>
+    <span data-lwip-toast-text></span>
+    <button type="button" data-lwip-toast-close aria-label="Close notification">Close</button>
+  </div>
+
+  <header class="line-wip-appbar no-print">
+    <div class="line-wip-appbar-inner">
+      <div class="line-wip-app-brand">
+        <span class="line-wip-app-mark" aria-hidden="true">MIS</span>
+        <div class="line-wip-app-labels">
+          <strong data-lwip-company-name></strong>
+          <span>Line WIP, Eff% &amp; Hourly Tracking Report</span>
+        </div>
+      </div>
+      <div class="line-wip-app-status">
+        <span class="line-wip-live-badge">Floor MIS · Live Sync</span>
+        <span class="line-wip-overall-badge">Floor Eff% · <strong data-lwip-overall-efficiency>—</strong></span>
+        <span class="line-wip-date-badge" data-lwip-report-date>—</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="line-wip-report-card">
+    <div class="line-wip-print-header" data-lwip-print-header>
+      <div>
+        <strong data-lwip-print-title></strong>
+        <span>Floor MIS · 1st–12th Hr WIP &amp; Efficiency Sheet</span>
+      </div>
+      <strong data-lwip-print-stamp></strong>
+    </div>
+
+    <div class="line-wip-report-toolbar">
+      <div class="line-wip-report-heading">
+        <h1 data-lwip-title>LINE WIP, EFF% &amp; HOURLY TRACKING REPORT</h1>
+        <p>Live WIP, learning-curve target vs. actual output, and hourly tracking (1st–12th hr) · Hourly actuals are read-only and loaded from production entries.</p>
+      </div>
+
+      <div class="line-wip-filters no-print" aria-label="Report filters and actions">
+        <label class="line-wip-filter">
+          <span>From</span>
+          <input type="date" data-lwip-from aria-label="Start reporting date">
+        </label>
+        <label class="line-wip-filter">
+          <span>To</span>
+          <input type="date" data-lwip-to aria-label="End reporting date">
+        </label>
+        <button type="button" class="line-wip-button" data-lwip-apply-range>Apply</button>
+        <label class="line-wip-filter">
+          <span>Completed Hrs</span>
+          <select data-lwip-completed-hours aria-label="Completed hours">
+            <option value="8">8 hrs</option>
+            <option value="9">9 hrs</option>
+            <option value="10">10 hrs</option>
+            <option value="11" selected>11 hrs</option>
+            <option value="12">12 hrs</option>
+          </select>
+        </label>
+        <label class="line-wip-filter">
+          <span class="line-wip-visually-hidden">Unit</span>
+          <select data-lwip-unit aria-label="Filter by unit">
+            <option value="all">All Units</option>
+          </select>
+        </label>
+        <label class="line-wip-filter">
+          <span class="line-wip-visually-hidden">Buyer</span>
+          <select data-lwip-buyer aria-label="Filter by buyer">
+            <option value="all">All Buyers</option>
+          </select>
+        </label>
+        <label class="line-wip-filter line-wip-search">
+          <span class="line-wip-visually-hidden">Search line, style, buyer, or description</span>
+          <input type="search" data-lwip-search placeholder="Line, style, buyer, desc..." aria-label="Search line, style, buyer, or description">
+        </label>
+        <div class="line-wip-actions">
+          <button type="button" class="line-wip-button" data-lwip-back>Back to Reports</button>
+          <button type="button" class="line-wip-button" data-lwip-reset>Reset</button>
+          <button type="button" class="line-wip-button" data-lwip-export="excel">Download Excel</button>
+          <button type="button" class="line-wip-button" data-lwip-export="csv">Download CSV</button>
+          <button type="button" class="line-wip-button line-wip-button--primary" data-lwip-export="pdf">Download PDF</button>
+          <button type="button" class="line-wip-button line-wip-button--guide" data-lwip-guide-open>
+            <svg class="line-wip-guide-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4.75 5.75A2.75 2.75 0 0 1 7.5 3h12v17h-12a2.75 2.75 0 0 0-2.75 2.75z"></path>
+              <path d="M4.75 5.75v17M8.5 7h7M8.5 10.5h7"></path>
+            </svg>
+            <span>SOP Guide</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="line-wip-fallback no-print" data-lwip-fallback hidden>
+      <span data-lwip-fallback-text></span>
+      <button type="button" data-lwip-fallback-close>Close</button>
+    </div>
+
+    <div class="line-wip-table-scroll" tabindex="0" role="region" aria-label="35-column Line WIP report">
+      <table class="line-wip-table">
+        <thead>
+          <tr class="line-wip-superheader">
+            <th colspan="6">Style Description</th>
+            <th colspan="10">Today Target &amp; Learning Curve</th>
+            <th colspan="19">Hourly Tracking (1st–12th Hr) &amp; Efficiency Summary</th>
+          </tr>
+          <tr class="line-wip-column-header">
+            <th class="line-wip-sticky-col line-wip-sticky-col--one">Line No</th>
+            <th class="line-wip-sticky-col line-wip-sticky-col--two">Style No</th>
+            <th>Buyer</th><th>Description</th><th>Order Qty</th><th>SMV @ 100%</th>
+            <th>Actual MP</th><th>100% Output</th>
+            <th>Plan L Curve Eff%</th><th>Run Day</th><th>Loading Date</th><th>Today Plan Target</th>
+            <th>Prod. Hrs</th><th>Hr Target</th><th>Till Time Avg.</th><th>Target Plan Till Now</th>
+            <th>H1</th><th>H2</th><th>H3</th><th>H4</th><th>H5</th><th>H6</th>
+            <th>H7</th><th>H8</th><th>H9</th><th>H10</th><th>H11</th><th>H12</th>
+            <th>Today Output</th><th>Live Variance</th><th>Target Ach.%</th><th>Avl. Minute</th>
+            <th>Produce Minutes</th><th>Profit/Loss</th><th>SMV Eff.%</th>
+          </tr>
+        </thead>
+        <tbody data-lwip-rows>
+          <tr><td colspan="35" class="line-wip-empty">Loading line tracking data…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <dialog class="line-wip-guide" data-lwip-guide aria-labelledby="line-wip-guide-title">
+    <header class="line-wip-guide-header">
+      <div>
+        <span class="line-wip-guide-eyebrow">FLOOR MIS · STANDARD OPERATING PROCEDURE</span>
+        <h2 id="line-wip-guide-title">Line WIP Report SOP Guide</h2>
+      </div>
+      <button type="button" class="line-wip-guide-close" data-lwip-guide-close aria-label="Close calculation guide">×</button>
+    </header>
+    <div class="line-wip-guide-content">
+      <p class="line-wip-guide-intro">Use this guide to trace report values back to their source and understand the formulas. The worked example uses the first row currently visible after filters are applied.</p>
+
+      <section class="line-wip-guide-section">
+        <h3>How to use this report</h3>
+        <ol class="line-wip-guide-steps">
+          <li>Select the From and To dates, then Apply. Each line is shown separately for every active production day in the range, with date-and-section subtotals.</li>
+          <li>Select the Completed Hrs checkpoint. It caps elapsed hours used in target-to-now and available-minute calculations.</li>
+          <li>Choose a unit or buyer, or search by line, style, buyer, or description. Date-and-section G.Totals and Floor Eff% recalculate for the visible rows.</li>
+          <li>Review today’s plan against hourly output, then check variance and SMV efficiency. Use Download Excel, CSV, or PDF for the filtered result.</li>
+          <li>Hourly actuals are read-only here. Enter or correct them in Daily Actual Input &amp; MIS, save, then refresh this report.</li>
+          <li>If a line is missing, verify its production plan is approved, its allocation covers the selected date, and the correct unit is selected.</li>
+        </ol>
+      </section>
+
+      <section class="line-wip-guide-section">
+        <h3>Where the data comes from</h3>
+        <dl class="line-wip-guide-formulas">
+          <div><dt>Eligible lines</dt><dd>Approved rows from Production Plan Vs Allocation, matched to a line, and active on each report date within the booking start/end window.</dd></div>
+          <div><dt>Style / buyer / order</dt><dd>Approved allocation and linked Style Order details provide style, color, buyer, description, order quantity, and booking SMV.</dd></div>
+          <div><dt>Plan target / efficiency</dt><dd>The saved production plan’s date-wise dailySchedule and learningCurveRows. If date-wise efficiency is unavailable, the booking’s peak plan efficiency is used.</dd></div>
+          <div><dt>Planned manpower / hours</dt><dd>Date-wise role counts or manpowerByDate in the saved plan summary; otherwise the saved base or configured plan manpower. Shift hours come from the date plan, learning curve, or allocation.</dd></div>
+          <div><dt>Hourly actuals</dt><dd>Daily production actuals for the selected date and matching unit, allocation, floor, and line. If no entry is saved, hourly output is zero and actual manpower defaults to planned manpower.</dd></div>
+          <div><dt>Report grouping</dt><dd>Line WIP line settings can classify a row as LINE or PART_RATE. Unit and floor names come from the manufacturing unit masters.</dd></div>
+        </dl>
+        <p class="line-wip-guide-note">This report does not create bookings or actuals. It reads approved planning data and saved daily tracking entries; use the upstream planning/input screens to change them.</p>
+      </section>
+
+      <section class="line-wip-guide-section">
+        <h3>Row calculations</h3>
+        <dl class="line-wip-guide-formulas">
+          <div><dt>Prod. Hrs</dt><dd>Index of the last hour (H1–H12) with output greater than zero; this is not the count of non-empty hours.</dd></div>
+          <div><dt>Elapsed / Completed Hrs</dt><dd>MIN(Prod. Hrs, Completed Hrs selector)</dd></div>
+          <div><dt>Avl. Minute</dt><dd>Act MP × Elapsed / Completed Hrs × 60</dd></div>
+          <div><dt>100% Out</dt><dd>ROUND((Act MP × Prod Hrs × 60) ÷ SMV)</dd></div>
+          <div><dt>Plan Eff%</dt><dd>Date-wise daily plan efficiency → date-wise learning-curve efficiency → run-day curve efficiency → peak plan efficiency.</dd></div>
+          <div><dt>Today Plan</dt><dd>Date-wise schedule or learning-curve output when saved; otherwise ROUND(100% Out × Plan Eff% ÷ 100).</dd></div>
+          <div><dt>Hr Target</dt><dd>ROUND(Today Plan ÷ planned shift hours, 1 decimal)</dd></div>
+          <div><dt>Target Now</dt><dd>ROUND(Hr Target × Elapsed / Completed Hrs)</dd></div>
+          <div><dt>Till Time Avg.</dt><dd>ROUND(Today Output ÷ MAX(1, Elapsed / Completed Hrs))</dd></div>
+          <div><dt>Today Output</dt><dd>SUM(H1 through H12)</dd></div>
+          <div><dt>Live Variance</dt><dd>Today Output − Target Now</dd></div>
+          <div><dt>Target Ach.%</dt><dd>Target Now &gt; 0 ? (Today Output ÷ Target Now) × 100 : 0</dd></div>
+          <div><dt>Produce Minutes</dt><dd>Today Output × SMV</dd></div>
+          <div><dt>Profit/Loss</dt><dd>Produce Minutes − Avl. Minute</dd></div>
+          <div><dt>SMV Eff.%</dt><dd>Avl. Minute &gt; 0 ? (Produce Minutes ÷ Avl. Minute) × 100 : 0</dd></div>
+        </dl>
+        <p class="line-wip-guide-note">The Completed Hrs selector caps elapsed hours; it does not change the saved hourly values. Capacity output uses Prod. Hrs, while Hr Target uses the planned shift duration. SMV must be greater than zero for 100% Out to be calculated.</p>
+      </section>
+
+      <section class="line-wip-guide-section">
+        <h3>G.Total</h3>
+        <p>Sum additive quantities, hourly outputs, manpower, targets, available/produced minutes, and profit/loss. Recompute percentages from grand-total numerators and denominators:</p>
+        <ul class="line-wip-guide-totals">
+          <li>Plan Eff.% = SUM(Today Plan) ÷ SUM(100% Out) × 100</li>
+          <li>Target Ach.% = SUM(Today Output) ÷ SUM(Target Now) × 100</li>
+          <li>SMV Eff.% = SUM(Produce Minutes) ÷ SUM(Avl. Minute) × 100</li>
+          <li>G.Total Till Time Avg. = For each date and section: ROUND(SUM(Today Output) ÷ MAX(1, SUM(Elapsed Hrs)))</li>
+        </ul>
+      </section>
+
+      <section class="line-wip-guide-section line-wip-guide-example">
+        <h3>Worked example · current visible row</h3>
+        <dl class="line-wip-guide-example-grid">
+          <div><dt>Company</dt><dd data-lwip-guide-example="company">—</dd></div>
+          <div><dt>Line / Date / Run Day</dt><dd data-lwip-guide-example="lineDate">—</dd></div>
+          <div><dt>Style / Buyer / Description</dt><dd data-lwip-guide-example="styleBuyer">—</dd></div>
+          <div><dt>Order Qty / SMV</dt><dd data-lwip-guide-example="orderSmv">—</dd></div>
+          <div><dt>Act MP (Tailors / Checkers / Helpers / Press)</dt><dd data-lwip-guide-example="manpower">—</dd></div>
+          <div><dt>Prod Hrs / Plan Eff%</dt><dd data-lwip-guide-example="hoursEff">—</dd></div>
+          <div><dt>Today Plan / Hr Target / Target Now</dt><dd data-lwip-guide-example="targets">—</dd></div>
+          <div><dt>Hourly output</dt><dd data-lwip-guide-example="hourly">—</dd></div>
+          <div><dt>Today Output / Live Variance / Target Ach.%</dt><dd data-lwip-guide-example="output">—</dd></div>
+          <div><dt>Avl. Minute / Produce Minutes</dt><dd data-lwip-guide-example="minutes">—</dd></div>
+          <div><dt>Profit/Loss / SMV Eff.%</dt><dd data-lwip-guide-example="efficiency">—</dd></div>
+        </dl>
+      </section>
+    </div>
+    <footer class="line-wip-guide-actions">
+      <button type="button" class="line-wip-button" data-lwip-guide-close>Close</button>
+      <button type="button" class="line-wip-button line-wip-button--primary" data-lwip-guide-print>Print / Save PDF</button>
+    </footer>
+  </dialog>
+</main>

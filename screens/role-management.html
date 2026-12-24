@@ -1,0 +1,67 @@
+<div class="content-section" id="role-management-section" style="display: none;">
+      <!-- Single Header Card with Everything -->
+      <div class="card">
+        <div class="card-body">
+          <!-- Page Header Section -->
+          <div class="page-header" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e5e7eb; overflow: visible;">
+            <div>
+              <h1 style="font-size: 28px; font-weight: 600; color: #000000; margin: 0;">Role Management</h1>
+              <p class="page-subtitle" style="font-size: 14px; font-weight: 500; color: #6B7280; margin: 4px 0 0 0;">Manage system roles and their permissions</p>
+            </div>
+            <button class="btn-add-role" style="background: #111827; color: #ffffff; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s ease; flex-shrink: 0; white-space: nowrap;">
+              <i class="fas fa-plus"></i>
+              <span>Add Role</span>
+            </button>
+          </div>
+          
+
+          <!-- Search and Filters Section -->
+          <div class="search-filters-section" style="display: flex; gap: 16px; align-items: center; margin-bottom: 20px;">
+            <div class="search-bar" style="position: relative; flex: 1; max-width: 400px;">
+              <i class="fas fa-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #6b7280;"></i>
+              <input type="text" id="roleSearchInput" placeholder="Search roles..." style="width: 100%; height: 40px; padding: 0 12px 0 40px; border: 1px solid #E5E7EB; border-radius: 8px; font-size: 14px; outline: none; transition: border-color 0.2s ease;">
+            </div>
+            
+            <div class="filters-dropdowns" style="display: flex; gap: 12px;">
+              <select id="statusFilter" class="filter-dropdown" style="height: 40px; padding: 0 12px; border: 1px solid #E5E7EB; border-radius: 8px; background: white; font-size: 14px; outline: none; cursor: pointer; min-width: 150px; appearance: none; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%204%205%22%3E%3Cpath%20fill%3D%22%23666%22%20d%3D%22M2%200L0%202h4zm0%205L0%203h4z%22/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 12px center; background-size: 10px;">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+
+          
+          <!-- Roles Table -->
+          
+          <div class="table-container" style="background: white; border: 1px solid rgba(0, 0, 0, 0.25); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);">
+            <table class="roles-table" style="width: 100%; border-collapse: collapse;">
+              <thead style="background: #f9fafb;">
+                <tr>
+                  <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; border-bottom: 1px solid #e5e7eb; font-size: 14px;">
+                <input type="checkbox" id="selectAllRoles" onchange="toggleAllRoles(this.checked)" style="margin-right: 8px;">
+                Select
+              </th>
+              <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; border-bottom: 1px solid #e5e7eb; font-size: 14px;">Role Name</th>
+                  <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; border-bottom: 1px solid #e5e7eb; font-size: 14px;">Description</th>
+                  <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; border-bottom: 1px solid #e5e7eb; font-size: 14px;">Access Level</th>
+                  <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; border-bottom: 1px solid #e5e7eb; font-size: 14px;">Status</th>
+                  <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: #374151; border-bottom: 1px solid #e5e7eb; font-size: 14px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rolesTableBody">
+                <tr>
+                  <td colspan="6" style="padding: 40px; text-align: center;">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+                      <i class="fas fa-spinner fa-spin" style="font-size: 24px; color: #6b7280;"></i>
+                      <span style="color: #6b7280; font-size: 14px;">Loading roles...</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,6 @@
+/* Role Management — ensure Add Role button is always visible & clickable */
+#role-management-section .btn-add-role {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
